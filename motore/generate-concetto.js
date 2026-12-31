@@ -1,0 +1,523 @@
+// ============================================================
+// Concetto — Generatore Edizioni Quotidiane
+// ============================================================
+// Gira su GitHub Actions ogni giorno (server-side, nessun browser
+// coinvolto: niente problemi di CORS). Per ogni categoria: legge
+// i fatti del giorno da GDELT e dalle fonti aperte (vedi notizie.js), chiede al
+// modello gratuito (vedi ai.js) di sintetizzarli nello
+// stesso formato usato dall'app, salva tutto in edizioni/it/oggi.json,
+// in un archivio datato e in edizioni/it/archivio/indice.json.
+// ============================================================
+
+const fs = require('fs');
+const path = require('path');
+const Q = require('./qualita.js');
+
+const AI = require('./ai.js');
+const { giorno } = require('./giorno.js');
+const I = require('./indicatori.js');
+const B = require('./buone.js');
+const { pagina } = require('./pagina.js');
+const Comandi = require('./comandi.js');
+const N = require('./notizie.js');
+const R = require('./rubriche.js');
+const { delicate } = require('./delicate.js');
+
+// Discese a più livelli (contesto, storia, collegamento): spente nel test A.
+// Per accenderle: variabile DISCESE = si nelle impostazioni di GitHub. Da spente ogni parola colorata ha una sola spiegazione breve.
+const DISCESE = /^s[iì]$/i.test(String(process.env.DISCESE || '').trim());
+
+const TUTTE = [
+  { id: 'italia',    label: 'Italia' },
+  { id: 'esteri',    label: 'Esteri' },
+  { id: 'economia',  label: 'Economia' },
+  { id: 'tecnologia',label: 'Tecnologia' },
+  { id: 'sport',     label: 'Sport' },
+  { id: 'cultura',   label: 'Cultura & Spettacolo' },
+  { id: 'gossip',    label: 'Gossip' },
+  { id: 'ambiente',  label: 'Ambiente' },
+  { id: 'moda',      label: 'Moda & Lifestyle' },
+  { id: 'concettoplus', label: 'Concètto+', kind: 'plus' },
+];
+// SOLO=italia,esteri genera soltanto quelle sezioni (serve alla prova veloce)
+const SOLO = String(process.env.SOLO || '').split(',').map(x => x.trim()).filter(Boolean);
+const SCELTE = SOLO.length ? TUTTE.filter(c => SOLO.includes(c.id)) : TUTTE;
+
+// Il motore si presenta sempre con il proprio nome
+const AGENTE = `Concetto/1.0${process.env.GITHUB_REPOSITORY ? ` (+https://github.com/${process.env.GITHUB_REPOSITORY})` : ''}`;
+// Testate che hanno chiesto di non essere usate: variabile TESTATE_ESCLUSE, nomi o indirizzi separati da virgola
+const ESCLUSE = String(process.env.TESTATE_ESCLUSE || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+
+function buildPrompt(items, isPlus, categoryLabel) {
+  const list = items.map((h, i) => `${i + 1}. ${h.primaPagina ? '★ ' : ''}${isPlus ? `[${h.paese}] ` : ''}${h.title}`).join('\n');
+  const contextLine = isPlus
+    ? 'Ecco un elenco di titoli reali, raccolti in questo momento da testate estere di vari paesi (il paese è tra parentesi quadre) che parlano dell\'Italia:'
+    : `Ecco un elenco di titoli di notizie reali, raccolti in questo momento sulla categoria "${categoryLabel}":`;
+
+  return `Sei un sistema editoriale che sintetizza notizie reali in una singola frase italiana. Oggi è il ${dataRoma(new Date())}.
+
+${contextLine}
+${list}
+
+1. Da questi titoli scegli la notizia più importante. Quelle con ★ sono in prima pagina oggi: preferiscile, se ce ne sono. Non scegliere mai notizie di salute o sanità (malattie, cure, farmaci, ospedali, epidemie).
+2. "frase": scritta con parole tue, senza ricopiare i titoli. UNA sola frase in italiano, breve (12-16 parole, mai più di 16), completa, naturale, con soggetto, verbo e punto finale. Un solo fatto, il più importante: deve restare in mente leggendola una volta. Cifre secondarie, cause e reazioni vanno in "approfondimento", non qui.
+3. "ritagli": 3 o 4 parole o espressioni (UNA, DUE o al massimo TRE parole ciascuna) COPIATE IDENTICHE dalla frase, scegliendo quelle meno usuali o che aprono una storia. Non aggiungerle in fondo alla frase: ci sono già. Ogni ritaglio è un oggetto con:
+   - "text": le parole copiate dalla frase
+   - "type": uno tra "unusual" (parola poco comune o tecnica), "date" (data o riferimento temporale), "name" (nome proprio di persona, organizzazione, luogo), "deepdive" (concetto denso, da approfondire)
+   - "detail": una frase breve (max 20 parole) che spiega quel ritaglio a chi non lo conosce
+${DISCESE ? `   - "contesto": una frase breve (max 25 parole) che dice che cosa c'entra nel fatto di oggi, solo con ciò che dicono i titoli; parla del fatto, mai dell'articolo, dei titoli o della testata
+` : ''}   - "tema": uno tra "geografia", "storia", "scienza", "arte" (anche musica, cinema, spettacolo), "parole" (lingua, termini rari), "societa" (economia, politica, sport)
+${DISCESE ? `   - "voce": il titolo esatto della voce di Wikipedia in italiano su quel ritaglio (per esempio "Consiglio di sicurezza delle Nazioni Unite"); stringa vuota se non sei sicuro
+` : ''}4. "aforisma": una frase breve (max 16 parole), in italiano, che serva a RICORDARE il fatto di oggi. Deve contenere almeno una parola importante della "frase", in modo che rileggendola fra un anno torni in mente la notizia. Niente massime generiche sulla vita. Non attribuirla a nessuno.
+   "gancio": una o due frasi (max 30 parole in tutto) che spiegano perché quell'aforisma aiuta a ricordare questo giorno, solo con ciò che dicono i titoli.
+5. "approfondimento": due frasi (massimo 40 parole in totale) che sviluppano il tema principale.
+6. "fonti": i numeri (massimo 4) dei titoli che hai davvero usato per scrivere la frase.
+7. "foto": UNA o DUE parole IN INGLESE, concrete e generiche, per cercare una fotografia sul tema (per esempio "parliament", "storm clouds", "football stadium"). Mai nomi di persone, di squadre o di marchi.
+
+REGOLA SUI FATTI: usa solo ciò che dicono i titoli. Non aggiungere cifre, date, cause o previsioni che non ci sono. Non indicare la carica di una persona se i titoli non la dicono: le tue conoscenze possono essere superate. Se un titolo è ambiguo, non usarlo.
+
+Rispondi SOLO con un oggetto JSON valido, nessun markdown, nessun backtick, nessun testo introduttivo o finale, in questa forma esatta:
+{"frase":"...","ritagli":[{"text":"...","type":"name","detail":"...",${DISCESE ? '"contesto":"...","voce":"...",' : ''}"tema":"storia"}],"aforisma":"...","gancio":"...","approfondimento":"...","fonti":[1,4],"foto":"..."}
+
+Prima di rispondere controlla che ogni "text" dei ritagli compaia identico dentro "frase".`;
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- Una sola edizione al giorno (data di Roma) ----------
+const ARCHIVIO_GIORNI = 366;   // un anno di memoria: serve ai collegamenti con le edizioni passate
+const INIZIO = Date.now();
+const MINUTI_MASSIMI = 40;   // poi salva quello che ha: il resto lo completa il lancio successivo
+const inTempo = () => Date.now() - INIZIO < MINUTI_MASSIMI * 60000;
+
+
+function dataRoma(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+function oraRoma(d) {
+  return parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hour12: false }).format(d), 10) % 24;
+}
+// Pausa fissa tra una categoria e la successiva (sia in caso di successo che di errore)
+const PAUSA_TRA_CATEGORIE_MS = 8000;
+
+// Trasforma l'elenco di numeri scelti dal modello in fonti cliccabili (testata + link)
+function buildFonti(usedNumbers, items) {
+  const validi = (Array.isArray(usedNumbers) ? usedNumbers : [])
+    .map(Number)
+    .filter(n => Number.isInteger(n) && n >= 1 && n <= items.length)
+    .map(n => items[n - 1]);
+  const scelti = validi;   // mai fonti messe d'ufficio: senza indicazione valida il testo viene rifatto
+  const fonti = [];
+  const viste = new Set();
+  for (const it of scelti) {
+    const url = it.link || it.sourceUrl;
+    const chiave = it.nome || url;
+    if (!url || !chiave || viste.has(chiave)) continue;
+    viste.add(chiave);
+    fonti.push({ nome: it.nome || 'fonte', url, pubblicato: it.data, ...(it.licenza || {}), ...(it.paese ? { paese: it.paese } : {}) });
+    if (fonti.length >= 4) break;
+  }
+  return fonti;
+}
+
+// ---------- Foto illustrativa (Pexels): opzionale, non blocca mai l'edizione ----------
+const PEXELS_KEY = process.env.PEXELS_API_KEY || '';
+
+function pulisciParolaFoto(v) {
+  if (typeof v !== 'string') return '';
+  const parole = v.toLowerCase().replace(/[^a-z\s-]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 3);
+  const testo = parole.join(' ');
+  return testo.length >= 3 ? testo : '';
+}
+
+function hashTesto(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+async function cercaFotoPexels(query, catId) {
+  try {
+    const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=30&orientation=landscape`;
+    const res = await fetch(url, { headers: { Authorization: PEXELS_KEY } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const j = await res.json();
+    const giorno = new Date().toISOString().split('T')[0];
+    const p = Q.scegliFoto(j.photos, query, hashTesto(giorno + catId));
+    if (!p) { console.warn(`  ⚠ Nessuna foto pertinente per "${query}"`); return null; }
+    return {
+      url: p.src.large,
+      alt: p.alt || '',
+      autore: p.photographer || '',
+      autore_url: p.photographer_url || '',
+      pagina: p.url || '',
+    };
+  } catch (err) {
+    console.warn(`  ⚠ Foto non trovata per "${query}": ${err.message}`);
+    return null;
+  }
+}
+
+// ---------- Prima pagina: serve a riconoscere le notizie più importanti ----------
+let PRIMA = [], IMPORTANTI = [], LUTTO = null;
+const TITOLI_USATI = [];   // solo in memoria: i titoli dei giornali non finiscono nei file pubblici
+let ARTICOLI = null, FATTI = [];
+const ITALIANI = () => ARTICOLI.filter(a => !a.paese);
+// Una sola lettura per tutta l'edizione: sezioni, prime pagine, lutto e buone notizie usano gli stessi articoli
+async function leggiNotizie() {
+  if (ARTICOLI) return;
+  ARTICOLI = await N.scarica({ agente: AGENTE, escluse: ESCLUSE });
+  FATTI = N.primaPagina(N.fatti(ITALIANI()), ARTICOLI, Infinity);      // dal più importante al meno
+  const prima = FATTI.slice(0, 40);
+  PRIMA = prima.map(f => f.articoli[0]);
+  IMPORTANTI = N.importanti(prima).map(f => f.articoli[0]);
+  LUTTO = PRIMA.length ? I.lutto(prima.slice(0, 10).flatMap(f => f.articoli.filter(N.nazionale)), ITALIANI().filter(N.nazionale), Q.simili, 200) : null;
+  if (LUTTO) console.log(`Segnale: ${LUTTO.motivo} (${LUTTO.fonti.map(f => f.nome).join(', ')})`);
+  APERTE = await N.fontiAperte({ agente: AGENTE });
+  console.log(`Fatti: ${FATTI.length}, in prima pagina: ${IMPORTANTI.map(i => i.title).join(' | ')}`);
+}
+let APERTE = [];
+
+// Sezione senza abbastanza notizie vere: quel giorno non esce. Non è un errore e non si riprova.
+class SenzaNotizie extends Error {}
+
+async function generateCategory(cat) {
+  console.log(`→ Genero: ${cat.label}`);
+  let items, fatti;
+  if (cat.kind === 'plus') {
+    items = N.dallEstero(ARTICOLI);
+    fatti = items.length;
+  } else {
+    ({ items, fatti } = N.perSezione(FATTI, cat.id, 18, APERTE));
+  }
+  console.log(`  fatti adatti: ${fatti}, titoli: ${items.length}`);
+  if (!ARTICOLI.length && !items.length) throw new Error('GDELT non ha risposto');
+  if (fatti < N.MINIMO && ITALIANI().length < 1500) throw new Error(`GDELT ha risposto solo in parte: ${ITALIANI().length} titoli`);
+  if (fatti < N.MINIMO) throw new SenzaNotizie(`solo ${fatti} fatti adatti`);
+
+  for (const i of items) i.primaPagina = Q.posizione(i.title, PRIMA.slice(0, 15)) >= 0;
+  const promptText = buildPrompt(items, cat.kind === 'plus', cat.label);
+  const parsed = await Q.generaTesto(AI.chiedi, promptText, items, { lang: 'it', oggi: dataRoma(new Date()) });
+
+  parsed.importanza = Q.importanza(parsed.fonti.map(n => items[n - 1].title), PRIMA, cat.id);
+  const titoli = parsed.fonti.map(n => items[n - 1].title), segnali = delicate(titoli);
+  TITOLI_USATI.push(...titoli);
+  const fonti = buildFonti(parsed.fonti, items);
+  if (DISCESE) await Q.aggiungiStoria(parsed.segments);
+  else Q.senzaDiscese(parsed.segments);
+  delete parsed.fonti;
+  const parolaFoto = pulisciParolaFoto(parsed.foto);
+  delete parsed.foto;
+
+  const out = { id: cat.id, label: cat.label, ...parsed, fonti, ...(segnali.length ? { parole_delicate: segnali } : {}) };
+  if (parolaFoto) out.parola_foto = parolaFoto;
+  if (PEXELS_KEY) {
+    // prima il soggetto della notizia, poi quello fisso della sezione; se non c'è nulla di adatto, nessuna foto
+    const foto = (parolaFoto && await cercaFotoPexels(parolaFoto, cat.id)) || await cercaFotoPexels(Q.FOTO_SEZIONE[cat.id], cat.id);
+    if (foto) out.foto = foto;
+  }
+  if (cat.kind === 'plus') {
+    out.paesi = [...new Set(items.map(i => i.paese).filter(Boolean))];
+  }
+  return out;
+}
+
+// Segnale per il workflow: vale true solo se all'ultimo lancio utile (dalle 6) manca ancora qualche sezione
+function scriviEsito({ incompleto }) {
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `incompleto=${incompleto}\n`);
+}
+
+async function main() {
+  const dataDir = path.join(__dirname, '..', 'edizioni', 'it');   // ogni nazione ha la sua cartella
+  const archivioDir = path.join(dataDir, 'archivio');
+  const oggiPath = path.join(dataDir, 'oggi.json');
+
+  // Edizione precedente: serve come ripiego se una categoria non riesce
+  let precedente = null;
+  try { precedente = JSON.parse(fs.readFileSync(oggiPath, 'utf8')); } catch (_) {}
+
+  // Comandi a mano: con Concètto fermo, o dopo un ritorno all'edizione precedente, non si scrive niente
+  const provaSola = String(process.env.RIGENERA || '').toLowerCase() === 'true', st = Comandi.stato();
+  if (!provaSola && (st.fermo || st.salta === dataRoma(new Date()))) {
+    console.log(st.fermo ? 'Concètto è fermo: per ripartire usa «Comandi di Concètto».' : "Oggi vale l'edizione precedente: la prossima esce domani.");
+    scriviEsito({ incompleto: false });
+    return;
+  }
+  // i pezzi ritirati a mano oggi non si rifanno
+  const ritirate = !provaSola && precedente && precedente.data === dataRoma(new Date()) ? precedente.ritirate || [] : [];
+  const CATEGORIES = SCELTE;   // una sezione ritirata resta al suo posto con il solo avviso, quindi non si rifà
+
+  const results = {};
+  // Se l'edizione di oggi esiste già, tiene le sezioni riuscite e rifà solo quelle mancanti.
+  // Così i lanci di recupero non consumano richieste inutili (RIGENERA=true rifà tutto).
+  const rigenera = String(process.env.RIGENERA || '').toLowerCase() === 'true';
+  if (!rigenera && precedente && precedente.versione === 2 && precedente.data === dataRoma(new Date())) {
+    for (const cat of CATEGORIES) {
+      const c = precedente.categorie && precedente.categorie[cat.id];
+      if (c && !c.stale) results[cat.id] = c;
+    }
+  }
+  // sezioni che oggi non hanno abbastanza notizie vere: non escono e non si riprovano
+  const senza = !rigenera && precedente && precedente.data === dataRoma(new Date()) ? [...(precedente.senza_notizie || [])] : [];
+  const giaPronte = Object.keys(results).length;
+  if (CATEGORIES.every(c => results[c.id] || senza.includes(c.id))) {
+    // il comando a mano sul lutto vale anche a edizione già pronta
+    const oggi = precedente.data, c = I.comando(oggi, process.env.LUTTO);
+    if (c.deciso && !!(precedente.indicatori && precedente.indicatori.lutto) !== !!c.valore) {
+      const { lutto: _via, ...g } = precedente.giorno || {};
+      const nuova = { ...precedente, indicatori: I.indicatori(oggi, c.valore), giorno: { ...g, ...(c.valore ? { lutto: c.valore.motivo } : {}) } };
+      for (const f of [oggiPath, path.join(archivioDir, `${oggi}.json`)]) fs.writeFileSync(f, JSON.stringify(nuova, null, 2));
+      fs.writeFileSync(path.join(dataDir, 'oggi.html'), pagina(nuova));
+      console.log(c.valore ? 'Lutto acceso a mano.' : 'Lutto spento a mano.');
+    }
+    console.log("L'edizione di oggi è già completa: non c'è altro da fare.");
+    scriviEsito({ incompleto: false });
+    return;
+  }
+  if (giaPronte) console.log(`Edizione di oggi già iniziata: ${giaPronte} sezioni pronte, completo le altre.`);
+  await leggiNotizie();
+  let daRiprovare = [];
+  const errori = {};
+
+  // Primo passaggio: una categoria alla volta, con pausa SEMPRE (anche dopo un errore)
+  for (const cat of CATEGORIES) {
+    if (results[cat.id] || senza.includes(cat.id)) continue;
+    if (AI.esaurita() || !inTempo()) {
+      errori[cat.id] = { categoria: cat.label, errore: AI.esaurita() ? 'quota AI esaurita' : 'tempo scaduto' };
+      continue;
+    }
+    try {
+      results[cat.id] = await generateCategory(cat);
+    } catch (err) {
+      if (err instanceof SenzaNotizie) { console.log(`– ${cat.label}: oggi non esce, ${err.message}`); senza.push(cat.id); continue; }
+      console.error(`✗ Errore su "${cat.label}":`, err.message);
+      errori[cat.id] = { categoria: cat.label, errore: err.message };
+      daRiprovare.push(cat);
+    }
+    await sleep(PAUSA_TRA_CATEGORIE_MS);
+  }
+
+  // Secondo passaggio: le categorie fallite, dopo una pausa più lunga
+  if (daRiprovare.length && !AI.esaurita() && inTempo()) {
+    console.log(`\nRiprovo ${daRiprovare.length} categorie dopo una pausa di 60s...`);
+    await sleep(60000);
+    for (const cat of daRiprovare) {
+      try {
+        results[cat.id] = await generateCategory(cat);
+        delete errori[cat.id];
+      } catch (err) {
+        console.error(`✗ Ancora errore su "${cat.label}":`, err.message);
+        errori[cat.id] = { categoria: cat.label, errore: err.message };
+      }
+      await sleep(PAUSA_TRA_CATEGORIE_MS);
+    }
+  }
+
+  const nuove = Object.keys(results).length - giaPronte;
+  const ultimoLancio = oraRoma(new Date()) >= 5;   // prima delle 5 una sezione mancante non è un errore: ci riprova il lancio dopo
+  if (nuove === 0 && giaPronte) {
+    console.log('\nNessuna sezione nuova in questo lancio: restano quelle già pronte.');
+    scriviEsito({ incompleto: ultimoLancio });
+    return;
+  }
+  if (nuove === 0) {
+    // Non sovrascrivo l'ultima edizione buona con un file vuoto
+    console.error('\nNessuna categoria generata: lascio invariata l\'edizione precedente.');
+    process.exit(1);
+  }
+
+  // Per le categorie fallite, riuso quella di ieri (segnata come non aggiornata)
+  for (const cat of CATEGORIES) {
+    const prev = precedente && precedente.versione === 2 && precedente.categorie && precedente.categorie[cat.id];
+    if (!results[cat.id] && !senza.includes(cat.id) && prev && !prev.ritirato) {
+      results[cat.id] = { ...prev, autore: Q.FIRMA_AFORISMI, stale: true, stale_da: prev.stale_da || precedente.data, stale_ed: prev.stale_ed || precedente.edizione || '' };
+      console.log(`↺ "${cat.label}": mantenuta la versione precedente.`);
+    }
+  }
+
+  const now = new Date();
+  const dataISO = dataRoma(now);
+  const edizione = 'mattina';
+  const idEdizione = dataISO;
+  const erroriList = Object.values(errori);
+  const leggi = nome => { try { return JSON.parse(fs.readFileSync(path.join(dataDir, nome), 'utf8')); } catch (_) { return null; } };
+  const passate = fs.existsSync(archivioDir)
+    ? fs.readdirSync(archivioDir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f < `${dataISO}.json`).sort().reverse().map(f => leggi(`archivio/${f}`)).filter(Boolean)
+    : [];
+  if (DISCESE) Q.aggiungiCollegamenti(results, dataISO, passate);
+  const voci = !DISCESE ? {} : Q.usaVoci(results, leggi('voci.json'), precedente && precedente.versione === 2 ? precedente.voci : null);
+  const aMano = I.comando(dataISO, process.env.LUTTO);
+  const segnaleLutto = aMano.deciso ? aMano.valore : PRIMA.length ? LUTTO : precedente && precedente.data === dataISO && precedente.indicatori && precedente.indicatori.lutto;
+  // santo e meteo dai servizi, anniversario dal file già controllato, lutto solo se c'è il segnale
+  const primaOggi = precedente && precedente.data === dataISO ? precedente.giorno : null;
+  const { lutto: _l, ...salvato } = primaOggi || {};
+  const delGiorno = (await giorno(dataISO, salvato)) || {};
+  // anniversario: solo se il giorno non ha già una ricorrenza. accadde: un secondo fatto per la fascia "Accadde oggi".
+  if (ritirate.includes('storia')) Object.assign(delGiorno, { accadde: (salvato || {}).accadde });
+  if (!delGiorno.anniversario && !delGiorno.accadde && !ritirate.includes('storia')) {
+    const ieri = passate[0] && passate[0].giorno && passate[0].giorno.anniversario;
+    const gia = passate.flatMap(p => [(p.giorno || {}).anniversario, (p.giorno || {}).accadde]).filter(Boolean).map(a => a.motivo);
+    const prendi = async escluso => {
+      const a = I.anniversario(dataISO, { temaIeri: ieri ? ieri.tema : '', gia, escluso });
+      if (!a) return null;
+      const s = { wiki: a.voce, discesa: a.discesa };
+      delete a.voce;
+      if (DISCESE) await Q.aggiungiStoria([s]); else delete a.discesa;
+      return a;
+    };
+    const festa = I.ricorrenze(dataISO).length > 0;
+    const a = festa ? null : await prendi();
+    if (a) delGiorno.anniversario = a;
+    const b = await prendi(a ? a.motivo : '');
+    if (b) delGiorno.accadde = b;
+  }
+  if (segnaleLutto) delGiorno.lutto = segnaleLutto.motivo;
+  // Solo Buone Notizie!: per ultima, così le sezioni hanno la precedenza sulle richieste all'AI. Nella prova veloce c'è comunque.
+  let buone = precedente && precedente.data === dataISO && !rigenera ? precedente.buone_notizie : null;
+  const dallaStoria = l => l.every(n => n.anno);
+  if (!ritirate.includes('buone') && (!buone || dallaStoria(buone))) {
+    console.log('→ Genero: Solo Buone Notizie!');
+    const giaDette = [...Object.values(results).filter(r => !r.ritirato).map(r => r.frase), ...TITOLI_USATI, ...IMPORTANTI.map(x => x.title),
+      ...passate.slice(0, 7).flatMap(p => (p.buone_notizie || []).map(n => n.titolo))].filter(Boolean);
+    const nuovaBuone = await B.buone({
+      dataISO, giaDette,
+      cerca: q => FATTI.map(f => f.articoli[0]).filter(a => q.every(r => r.test(a.title))),
+      chiedi: AI.esaurita() || !inTempo() ? null : AI.chiedi,
+      giaStoria: [delGiorno.anniversario && delGiorno.anniversario.motivo, delGiorno.accadde && delGiorno.accadde.motivo, ...passate.flatMap(p => (p.buone_notizie || []).filter(n => n.anno).map(n => n.titolo))].filter(Boolean),
+    });
+    if (!buone || !dallaStoria(nuovaBuone)) buone = nuovaBuone;
+  }
+  // ora in cui sono pronte tutte le sezioni di oggi; manca finché l'edizione è incompleta
+  const completa = !SOLO.length && CATEGORIES.every(c => senza.includes(c.id) || (results[c.id] && !results[c.id].stale));
+  // Le notizie di prima pagina, riscritte con parole di Concètto (una richiesta all'AI, due al massimo)
+  let importanti = !rigenera && precedente && precedente.data === dataISO ? precedente.importanti : null;
+  if (!importanti && !ritirate.includes('importanti')) {
+    console.log('→ Genero: Dalle prime pagine');
+    importanti = await B.primePagine(IMPORTANTI, AI.esaurita() || !inTempo() ? null : AI.chiedi);
+  }
+  // Le strisce leggere: Brunch dal Mondo, AI Generation, Il Numero, video, libro. Per ultime: non tolgono richieste alle notizie.
+  const [utente, spazio] = String(process.env.GITHUB_REPOSITORY || 'concetto-mattino/concetto').split('/');
+  const strisce = await R.strisce({
+    dataISO, ritirate, fatti: FATTI, dir: dataDir, agente: AGENTE, base: `https://${utente.toLowerCase()}.github.io/${spazio}/edizioni/it/`,
+    precedente: precedente && precedente.data === dataISO && !rigenera ? precedente : null,
+    giaDette: [...Object.values(results).filter(r => !r.ritirato).map(r => r.frase), ...(buone || []).map(n => n.titolo), ...(importanti || []).map(n => n.titolo)].filter(Boolean),
+    chiedi: () => (AI.esaurita() || !inTempo() ? null : AI.chiedi),
+  });
+  const output = {
+    versione: 2,
+    generato_il: now.toISOString(),
+    data: dataISO,
+    ...(completa ? { completa_il: now.toISOString() } : {}),
+    edizione,
+    id_edizione: idEdizione,
+    indicatori: I.indicatori(dataISO, segnaleLutto),
+    giorno: Object.keys(delGiorno).length ? delGiorno : undefined,
+    ...(buone && buone.length ? { buone_notizie: buone } : {}),
+    ...Q.apertura(results, dataISO, { citazioni: leggi('citazioni.json'), discese: leggi('discese.json') }),
+    ...(Object.keys(voci).length ? { voci } : {}),
+    importanti: importanti && importanti.length ? importanti : undefined,
+    categorie: results,
+    ...strisce,
+    ...(senza.length ? { senza_notizie: senza } : {}),
+    crediti: [{ ...N.CREDITO, per: 'fatti del giorno' }],
+    ...(ritirate.length ? { ritirate, ritirate_il: precedente.ritirate_il } : {}),
+    errori: erroriList.length ? erroriList : undefined
+  };
+  Comandi.applicaRitiri(output);
+  Comandi.conRitirati(output);
+
+  fs.mkdirSync(archivioDir, { recursive: true });
+  fs.writeFileSync(oggiPath, JSON.stringify(output, null, 2));
+  fs.writeFileSync(path.join(dataDir, 'oggi.html'), pagina(output));   // la stessa edizione, leggibile senza script
+  fs.writeFileSync(path.join(archivioDir, `${idEdizione}.json`), JSON.stringify(output, null, 2));
+
+  if (!SOLO.length) Comandi.registra(output);
+  // Registro degli orari, ultimi 60 giorni: a che ora (italiana) l'edizione era completa. Va online pochi minuti dopo.
+  if (!SOLO.length) {
+    const ora = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(now);
+    const registro = ((leggi('orari.json') || {}).giorni || []).filter(g => g.data !== dataISO);
+    registro.push({ data: dataISO, completa: completa ? ora : null, sezioni: TUTTE.filter(c => results[c.id] && !results[c.id].stale).length });
+    fs.writeFileSync(path.join(dataDir, 'orari.json'), JSON.stringify({ giorni: registro.slice(-60) }, null, 2));
+  }
+
+  // Archivio: un anno (oppure svuotato del tutto se richiesto a mano dal workflow)
+  const svuota = String(process.env.SVUOTA_ARCHIVIO || '').toLowerCase() === 'true';
+  const limite = Date.parse(dataISO + 'T00:00:00Z') - ARCHIVIO_GIORNI * 86400000;
+  for (const f of fs.readdirSync(archivioDir)) {
+    if (!/^\d{4}-\d{2}-\d{2}(-sera)?\.json$/.test(f)) continue;
+    const giorno = Date.parse(f.slice(0, 10) + 'T00:00:00Z');
+    const daCancellare = svuota ? f !== `${idEdizione}.json` : giorno < limite;
+    if (daCancellare) {
+      fs.unlinkSync(path.join(archivioDir, f));
+      console.log(`🗑  Archivio: eliminata ${f}`);
+    }
+  }
+
+  R.pulisciLibri(dataDir, [output, ...fs.readdirSync(archivioDir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => leggi(`archivio/${f}`))]);
+
+  // Indice delle edizioni disponibili (serve al sito per le frecce "edizione precedente/successiva")
+  const date = fs.readdirSync(archivioDir)
+    .filter(f => /^\d{4}-\d{2}-\d{2}(-sera)?\.json$/.test(f))
+    .map(f => f.replace('.json', ''))
+    .sort();
+  fs.writeFileSync(path.join(archivioDir, 'indice.json'), JSON.stringify({ date }, null, 2));
+
+  console.log(`\nFatto. ${nuove}/${CATEGORIES.length} categorie generate ora.`);
+  if (erroriList.length) {
+    console.log('Categorie con errori:', erroriList.map(e => e.categoria).join(', '));
+  }
+
+  // Riepilogo leggibile nella pagina del run su GitHub + segnale per il workflow (se qualche sezione è rimasta a ieri)
+  try {
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const righe = [`## Edizione del ${dataISO} (${edizione})`, '', `Sezioni di oggi: **${giaPronte + nuove}/${CATEGORIES.length}** (${nuove} in questo lancio)`, ''];
+      for (const cat of CATEGORIES) {
+        const r = results[cat.id];
+        const stato = senza.includes(cat.id) ? '➖ oggi non esce: poche notizie vere' : !r ? '❌ mancante' : r.stale ? `⚠️ non aggiornata (da ${r.stale_da || 'ieri'})` : '✅ ok';
+        righe.push(`- ${cat.label}: ${stato}`);
+      }
+      righe.push('', '### I testi', '');
+      const { aforisma: af, colore: col, importanti: imp, core } = output;
+      const g = output.giorno || {};
+      if (g.santo || g.meteo) righe.push([g.santo && `Santo: ${g.santo}`, g.meteo && `Meteo: ${g.meteo.luogo}, ${g.meteo.testo}, massima ${g.meteo.gradi}°`].filter(Boolean).join(' · '), '');
+      if (g.anniversario && g.anniversario.motivo) righe.push(`Anniversario: ${g.anniversario.motivo} ([${g.anniversario.fonte.nome}](${g.anniversario.fonte.url}))`, '');
+      if (g.accadde && g.accadde.motivo) righe.push(`Accadde oggi: ${g.accadde.motivo} ([${g.accadde.fonte.nome}](${g.accadde.fonte.url}))`, '');
+      const ind = output.indicatori;
+      righe.push(`Indicatori: ${[...(ind.ricorrenze || []).map(x => x.nome), `${ind.stagione.primo_giorno ? 'primo giorno di ' : ''}${ind.stagione.nome}`, ind.lutto ? `⚠️ ${ind.lutto.motivo}` : 'nessun segnale di lutto'].join(' · ')}`, '');
+      if (af && af.testo) righe.push(`> **${af.testo}** — ${af.firma || af.autore}`, '', `Apre: ${(results[output.apertura] || {}).label || '-'} · Colore: ${col ? `${col.tema} (${col.motivo})` : '-'} · CORE: ${(core || []).join(', ')}`, '');
+      if (output.buone_notizie) righe.push(`### ${B.TITOLO}`, '', ...output.buone_notizie.filter(n => n.fonti).map(n => `- ${n.titolo} ([${n.fonti[0].nome}](${n.fonti[0].url}))${n.anno ? ' (dalla storia)' : ''}`), '');
+      for (const cat of CATEGORIES) {
+        const r = results[cat.id];
+        if (!r || r.stale || r.ritirato) continue;
+        righe.push(`**${cat.label}.** ${r.frase}`, '');
+        for (const x of r.segments.filter(x => x.type !== 'plain')) {
+          righe.push(`- *${x.text}* (${x.tema}): ${x.detail}`);
+          const livelli = (x.voce && voci[x.voce] ? voci[x.voce].discesa : x.discesa) || [];
+          for (const l of livelli) if (l.livello !== 'spiegazione') righe.push(`  - ${l.livello}: ${l.testo}${l.fonte && l.fonte.url ? ` ([${l.fonte.nome}](${l.fonte.url}))` : ''}`);
+        }
+        righe.push('', `Approfondimento: ${r.approfondimento}`, '', `Aforisma: ${r.aforisma}`, '', `Fonti: ${r.fonti.map(f => `[${f.nome}](${f.url})`).join(' · ')}`, '');
+      }
+      const link = l => (l || []).map(f => `[${f.nome}](${f.url})`).join(' · ');
+      righe.push('### Le strisce leggere', '');
+      for (const [id, nome] of Object.entries(R.NOMI)) {
+        if (id === 'entertainment') continue;   // il video si aggiunge solo ai file messi online: vedi video.js
+        const v = id === 'libro' ? output[id] : (output.rubriche || []).find(z => z.id === id);
+        const testo = !v ? 'oggi non esce' : v.ritirato ? 'ritirato' : id === 'libro' ? `*${v.titolo}* di ${v.autore}, ${v.anno}. ${v.descrizione} (${link(v.fonti)})`
+          : `${v.cifra ? `**${v.cifra}${v.unita ? ` ${v.unita}` : ''}** ` : ''}*${v.titolo}* ${v.testo} (${link(v.fonti)})`;
+        righe.push(`- ${nome}: ${testo}`);
+      }
+      righe.push('');
+      if (imp && imp.length) righe.push('### Dalle prime pagine', '', ...imp.map(x => `- ${x.titolo} ([${x.nome}](${x.url}))`));
+      if (erroriList.length) righe.push('', '### Che cosa non è riuscito', '', ...erroriList.map(e => `- ${e.categoria}: ${e.errore}`));
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, righe.join('\n') + '\n');
+    }
+    scriviEsito({ incompleto: erroriList.length > 0 && ultimoLancio });
+  } catch (err) {
+    console.warn('Riepilogo non scritto:', err.message);
+  }
+}
+
+main().catch(err => {
+  console.error('Errore fatale:', err);
+  process.exit(1);
+});

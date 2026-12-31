@@ -1,0 +1,392 @@
+// ============================================================
+// Concètto — Controlli di qualità (usato da generate-concetto.js e generate-mercato.js)
+// ============================================================
+// 1. Sanità: scarta le notizie sanitarie di attualità.
+// 2. Frase: il modello scrive UNA frase intera e, a parte, elenca i ritagli. È questo file
+//    a tagliare la frase: così un ritaglio non può più finire appeso in fondo.
+// 3. Verifica: se la risposta non va bene, si richiede al modello spiegando che cosa correggere.
+// ============================================================
+
+// Firma degli aforismi. Sono scritti dall'IA: niente autori inventati.
+const FIRMA_AFORISMI = 'Concètto';
+
+const TENTATIVI_QUALITA = 2;       // pochi: le AI gratuite reggono poche richieste; ci riprova il lancio dopo
+
+// Lunghezza accettata per la frase (un po' più larga di quella chiesta al modello)
+const LUNGHEZZA = {
+  it: { min: 8, max: 20, ideale: 16 }, fr: { min: 20, max: 50 }, en: { min: 20, max: 50 },
+  de: { min: 18, max: 46 }, ko: { min: 12, max: 36 }, ja: { min: 45, max: 150, caratteri: true },
+};
+
+// Parole con cui una frase non può finire: segno che è rimasta a metà
+const FINALI_SOSPESE = {
+  it: 'di a da in con su per tra fra e o ma che il lo la i gli le un uno una del della dei delle al alla ai alle dal dalla nel nella sul sulla mentre come se',
+  fr: 'de à en dans par pour sur avec et ou mais que qui le la les un une des du au aux tandis comme si',
+  en: 'of to in on at by for with and or but that which the a an as while if from',
+  de: 'von zu in auf mit für und oder aber dass der die das ein eine den dem des während als wenn',
+};
+
+const TIPI = ['unusual', 'date', 'name', 'deepdive'];
+// I sei temi colorati delle discese, in stile Trivial
+const TEMI = ['geografia', 'storia', 'scienza', 'arte', 'parole', 'societa'];
+const TEMA_PER_TIPO = { name: 'societa', date: 'storia', unusual: 'parole', deepdive: 'societa' };
+const SEGNAPOSTO = /\b(deep\s?dive|unusual|plain)\b/i;     // etichette tecniche finite nel testo
+
+// ---------- Notizie sanitarie di attualità: escluse da tutte le sezioni ----------
+// Vale per i titoli in arrivo e per il testo finale. La storia della medicina resta possibile nel livello "storia" e nelle voci.
+// Alcune parole hanno un doppio senso e passano: virus informatico, influenza di un Paese, febbre dell'oro.
+const SANITA = new RegExp([
+  'sanit(?:à|ari[aeio]|arie)(?![\\p{L}])', 'salute(?![\\p{L}])', 'malatti[ae]', 'malat[oaie](?![\\p{L}])', 'ammalat', 'medic[oi](?![\\p{L}])', 'farmac', 'vaccin', 'epidemi', 'pandemi', 'covid', 'contagi', 'focolai',
+  'tumor', 'cancro', 'oncolog', 'infart', 'ictus', 'diabet', 'alzheimer', 'infezion', 'batteri(?:o|ci|che)?(?![\\p{L}])', 'sintom', 'terapi[ae]', 'chemioterapi', 'pronto soccorso', 'ricoverat', 'ospedalier', 'pazienti(?![\\p{L}])',
+  'virus(?!\\s+informatic)', 'influenza\\s+(?:e\\s+covid|aviaria|stagional|suina|k(?![\\p{L}]))', '(?:picco|casi|epidemia|vaccino)\\s+(?:di|d.)\\s*influenza', 'febbre\\s+(?:alta|gialla|emorragica)', 'dengue', 'morbillo', 'chirurg', 'leucemi', 'cure\\s+(?:palliativ|più|mediche|per)', 'miasteni', 'demenza', 'tachicardi',
+  // titoli esteri: inglese, francese, tedesco, giapponese, coreano
+  'health(?:care)?(?![\\p{L}])', 'diseases?(?![\\p{L}])', 'cancer', 'measles', 'outbreak', 'patients(?![\\p{L}])', 'santé(?![\\p{L}])', 'maladie', 'sanitaire', 'gesundheit', 'krankheit', 'krebs(?![\\p{L}])', 'impfung',
+].map(x => `(?<![\\p{L}])${x}`).concat('医療|感染|健康|病気|病院|ワクチン|건강|의료|질병|감염|백신').join('|'), 'iu');
+const sanitaria = t => SANITA.test(String(t || '').replace(/’/g, '\''));
+
+// ---------- Frase e ritagli ----------
+const piana = s => String(s || '').replace(/[’‘]/g, '\'').toLowerCase();
+const pulisci = s => String(s || '').replace(/\s+/g, ' ').trim();
+const contaParole = s => pulisci(s).split(' ').filter(Boolean).length;
+
+// Taglia la frase nei punti indicati dai ritagli. La somma dei pezzi è sempre la frase, identica.
+function tagliaFrase(frase, ritagli, { lang = 'it', maxParole = 3, maxCaratteri = 60 } = {}) {
+  const base = piana(frase);
+  const senzaSpazi = lang === 'ja';
+  const presi = [];
+  for (const r of Array.isArray(ritagli) ? ritagli : []) {
+    const testo = piana(pulisci(r && r.text)).replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '');
+    const detail = pulisci(r && r.detail);
+    if (!testo || !detail || !TIPI.includes(r.type) || SEGNAPOSTO.test(testo)) continue;
+    for (let da = base.indexOf(testo); da !== -1; da = base.indexOf(testo, da + 1)) {
+      let inizio = da, fine = da + testo.length;
+      if (!senzaSpazi) {
+        if (/[\p{L}\p{N}]/u.test(base[inizio - 1] || '') || (lang !== 'ko' && /[\p{L}\p{N}]/u.test(base[fine] || ''))) continue;
+        while (inizio > 0 && !/\s/.test(base[inizio - 1])) inizio--;      // "Inter" diventa "dell'Inter"
+        while (fine < base.length && !/\s/.test(base[fine])) fine++;
+        while (fine > inizio && /[.,;:!?)]/.test(base[fine - 1])) fine--;  // la punteggiatura resta fuori
+      }
+      const pezzo = frase.slice(inizio, fine);
+      if ((!senzaSpazi && contaParole(pezzo) > maxParole) || pezzo.length > maxCaratteri) break;
+      if (presi.some(p => inizio < p.fine && fine > p.inizio)) continue;
+      const contesto = pulisci(r.contesto), voce = pulisci(r.voce);
+      const discesa = [{ livello: 'spiegazione', testo: detail, generato: true }];
+      if (contesto) discesa.push({ livello: 'contesto', testo: contesto, generato: true });
+      presi.push({ inizio, fine, type: r.type, detail, tema: TEMI.includes(r.tema) ? r.tema : TEMA_PER_TIPO[r.type], discesa, ...(voce ? { wiki: voce } : {}) });
+      break;
+    }
+    if (presi.length >= 6) break;
+  }
+  presi.sort((a, b) => a.inizio - b.inizio);
+  const segments = [];
+  let pos = 0;
+  for (const p of presi) {
+    if (p.inizio > pos) segments.push({ text: frase.slice(pos, p.inizio), type: 'plain' });
+    segments.push({ text: frase.slice(p.inizio, p.fine), type: p.type, detail: p.detail, tema: p.tema, discesa: p.discesa, ...(p.wiki ? { wiki: p.wiki } : {}) });
+    pos = p.fine;
+  }
+  if (pos < frase.length) segments.push({ text: frase.slice(pos), type: 'plain' });
+  return segments;
+}
+
+// ---------- Numeri: ogni cifra scritta deve comparire nei titoli (o nella data di oggi) ----------
+const numeri = s => (String(s || '').match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/[.,]/g, ''));
+function numeriInventati(testo, ammessi) {
+  return numeri(testo).filter(n => !ammessi.has(n) && !ammessi.has(n.replace(/(000)+$/, '')));
+}
+
+function leggiJson(raw) {
+  const s = String(raw || '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a === -1 || b <= a) throw new Error('la risposta non contiene un oggetto JSON');
+  return JSON.parse(s.slice(a, b + 1));
+}
+
+// Controlla la risposta. Restituisce { out, gravi, lievi }: con motivi gravi non si pubblica.
+function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {}) {
+  let p;
+  try { p = leggiJson(raw); } catch (err) { return { out: null, gravi: [`JSON non valido (${err.message})`], lievi: [] }; }
+  const gravi = [], lievi = [];
+
+  let frase = pulisci(p.frase);
+  if (!frase) return { out: null, gravi: ['manca il campo "frase"'], lievi };
+  if (!/[.!?…。！？][»”"')]*$/.test(frase)) frase += lang === 'ja' ? '。' : '.';
+
+  const L = LUNGHEZZA[lang] || LUNGHEZZA.it;
+  const n = L.caratteri ? frase.length : contaParole(frase);
+  if (n < L.min || n > L.max) gravi.push(`"frase" è lunga ${n} ${L.caratteri ? 'caratteri' : 'parole'}: deve stare tra ${L.min} e ${L.max}`);
+  else if (L.ideale && n > L.ideale) lievi.push(`"frase" ha ${n} parole: accorciala a ${L.ideale} al massimo e sposta il resto in "approfondimento"`);
+
+  const ultima = piana(frase).replace(/[^\p{L}\p{N}']+$/u, '').split(/[\s']+/).pop();
+  if ((FINALI_SOSPESE[lang] || '').split(' ').includes(ultima)) gravi.push(`"frase" si interrompe su "${ultima}"`);
+
+  // due frasi invece di una (le sigle come "U.S." e le abbreviazioni corte non contano)
+  const interna = lang === 'ja' ? /。(?=.)/ : /[\p{L}\p{N}]{4,}[»”"')]*[.!?…]\s+[«“"']?\p{Lu}/u;
+  if (interna.test(frase)) gravi.push('"frase" contiene più di una frase');
+
+  const aforisma = pulisci(p.aforisma).replace(/^[«“"]+|[»”"]+$/g, '');
+  const approfondimento = pulisci(p.approfondimento);
+  if (!aforisma) gravi.push('manca "aforisma"');
+  if (!approfondimento) gravi.push('manca "approfondimento"');
+  if ([frase, aforisma, approfondimento].some(t => SEGNAPOSTO.test(t))) gravi.push('nel testo sono finite etichette tecniche (deepdive, unusual, plain)');
+
+  if ([frase, aforisma, approfondimento, p.gancio].some(sanitaria)) gravi.push('il testo parla di salute o sanità di attualità: scegli un\'altra notizia dell\'elenco');
+
+  // Bloccante: un testo troppo simile a un titolo non esce
+  for (const [nome, t] of [['frase', frase], ['aforisma', aforisma], ['approfondimento', approfondimento]])
+    if (copiata(t, items)) gravi.push(`"${nome}" ricopia un titolo: riscrivi con parole e ordine tuoi`);
+
+  const ammessi = new Set([...items.flatMap(i => numeri(i.title)), ...numeri(oggi.replace(/-/g, ' ')), ...numeri(oggi.replace(/-0?/g, ' '))]);
+  const spiegaGancio = numeriInventati(p.gancio, ammessi).length || copiata(p.gancio, items) ? '' : pulisci(p.gancio);
+  const inventati = [...numeriInventati(frase, ammessi), ...numeriInventati(approfondimento, ammessi)];
+  if (inventati.length) gravi.push(`numeri che non compaiono nei titoli: ${[...new Set(inventati)].join(', ')}`);
+
+  const fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
+  if (!fonti.length) gravi.push('"fonti" non indica nessun titolo valido dell\'elenco');
+
+  // Un ritaglio con cifre inventate nella spiegazione resta testo normale
+  const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
+    .map(r => (sanitaria(r.contesto) || copiata(r.contesto, items) || /(?:dell'|nell'|l'|un )articolo(?! \d)|nei titoli|i titoli/i.test(piana(r.contesto)) ? { ...r, contesto: '' } : r));
+  const segments = tagliaFrase(frase, ritagli, { lang, maxCaratteri });
+  if (segments.filter(s => s.type !== 'plain').length < 2) lievi.push('meno di due "ritagli" validi: vanno copiati identici dalla frase, massimo tre parole, con "detail"');
+
+  if (lang === 'it' && aforisma && !gancio(aforisma, segments, frase)) lievi.push('"aforisma" non richiama nessuna parola della frase: deve aiutare a ricordare il fatto');
+
+  return { out: { frase, segments, aforisma, autore: FIRMA_AFORISMI, ...(spiegaGancio ? { gancio: spiegaGancio } : {}), approfondimento, fonti, foto: p.foto }, gravi, lievi };
+}
+
+// Vero se nel testo ci sono sette o più parole di fila uguali a quelle di un titolo, oppure un titolo corto (4-6 parole) per intero
+function copiata(frase, items, quante = 7) {
+  const p = t => piana(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean), f = p(frase);
+  const titoli = items.map(i => ` ${p(i.title).join(' ')} `);
+  if (titoli.some(t => t.split(' ').length - 2 >= 4 && t.split(' ').length - 2 < quante && ` ${f.join(' ')} `.includes(t))) return true;
+  for (let i = 0; i + quante <= f.length; i++) if (titoli.some(t => t.includes(` ${f.slice(i, i + quante).join(' ')} `))) return true;
+  return false;
+}
+
+// Chiede la sezione al modello e la ricontrolla; se serve la richiede dicendo che cosa non andava.
+async function generaTesto(chiama, prompt, items, opzioni) {
+  let ripiego = null, motivi = [];
+  for (let t = 1; t <= TENTATIVI_QUALITA; t++) {
+    const testo = t === 1 ? prompt : `${prompt}\n\nLa risposta precedente è stata scartata / previous answer rejected:\n- ${motivi.join('\n- ')}`;
+    const { out, gravi, lievi } = esamina(await chiama(testo), items, opzioni);
+    if (out && !gravi.length && !lievi.length) return out;
+    if (out && !gravi.length) ripiego = out;
+    motivi = [...gravi, ...lievi];
+    console.warn(`  ⚠ qualità, tentativo ${t}/${TENTATIVI_QUALITA}: ${motivi.join('; ')}`);
+  }
+  if (ripiego) return ripiego;
+  throw new Error(`Testo scartato dai controlli: ${motivi.join('; ')}`);
+}
+
+// ---------- Aforisma come gancio di memoria ----------
+const radici = t => piana(t).split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 4).map(w => w.slice(0, Math.max(4, w.length - 2)));
+// Restituisce il ritaglio (o la parola della frase) richiamato dall'aforisma, altrimenti null
+function gancio(aforisma, segments, frase) {
+  const a = radici(aforisma);
+  const tocca = t => radici(t).some(x => a.some(y => x.startsWith(y) || y.startsWith(x)));
+  const r = segments.find(s => s.type !== 'plain' && tocca(s.text));
+  if (r) return r.text;
+  return pulisci(frase).split(' ').map(w => w.replace(/[^\p{L}\p{N}'’]+/gu, '')).find(w => w.length >= 5 && tocca(w)) || null;
+}
+
+// Con le discese in stand-by ogni parola colorata tiene solo la spiegazione breve (detail) e il tema
+function senzaDiscese(segments) {
+  for (const s of segments) { delete s.discesa; delete s.wiki; }
+}
+
+// ---------- Discese: storia (Wikipedia) e collegamenti (archivio) ----------
+// La storia non la scrive l'IA: è l'inizio della voce di Wikipedia, con il link. Se la voce manca o è ambigua, il livello non c'è.
+async function aggiungiStoria(segments, lang = 'it') {
+  for (const s of segments) {
+    if (!s.wiki) continue;
+    const voce = s.wiki;
+    delete s.wiki;
+    try {
+      // Wikipedia limita chi chiama troppo in fretta: si aspetta e si riprova, al massimo tre volte
+      let res;
+      for (let k = 0; k < 3; k++) {
+        res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(voce.replace(/ /g, '_'))}`,
+          { headers: { 'User-Agent': process.env.GITHUB_REPOSITORY ? `Concetto/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY})` : 'Concetto/1.0' }, signal: AbortSignal.timeout(10000) });
+        if (res.status !== 429) break;
+        await new Promise(r => setTimeout(r, 4000 * (k + 1)));
+      }
+      if (!res.ok) continue;
+      const d = await res.json();
+      const url = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+      if (d.type !== 'standard' || !d.extract || !url) continue;
+      const frasi = pulisci(d.extract).split(/(?<=[\p{L}\p{N})»"]{3}\.)\s+(?=\p{Lu})/u);
+      let testo = frasi[0];
+      if (frasi[1] && (testo + frasi[1]).length < 380) testo += ' ' + frasi[1];
+      s.discesa.push({ livello: 'storia', testo, generato: false, fonte: { nome: 'Wikipedia', url, licenza: 'CC BY-SA 4.0', licenza_url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', modifiche: 'testo ridotto' } });
+    } catch (_) { /* la discesa resta senza questo livello */ }
+  }
+}
+
+// Collega ogni parola alla stessa parola in un'edizione passata o in un'altra sezione; se non c'è, a una parola dello stesso tema.
+const chiave = t => piana(t).replace(/^.*'(?=\p{L}{3})/u, '').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+function aggiungiCollegamenti(categorie, dataISO, passate = []) {
+  const voci = ed => Object.entries(ed.categorie || {}).filter(([, c]) => !c.stale).flatMap(([sezione, c]) =>
+    (c.segments || []).filter(s => s.type !== 'plain').map(s => ({ data: ed.data, sezione, label: c.label, s })));
+  const oggi = voci({ data: dataISO, categorie }), prima = passate.flatMap(voci);
+  for (const x of oggi) {
+    const k = chiave(x.s.text);
+    const altre = oggi.filter(y => y.sezione !== x.sezione);
+    const uguale = prima.find(y => chiave(y.s.text) === k) || altre.find(y => chiave(y.s.text) === k);
+    const y = uguale || altre.find(y => y.s.tema === x.s.tema);
+    x.s.discesa = (x.s.discesa || []).filter(l => l.livello !== 'collegamento');
+    if (!y) continue;
+    const dove = y.data === dataISO ? `oggi in ${y.label}` : `nell'edizione del ${y.data.split('-').reverse().join('/')}, in ${y.label}`;
+    x.s.discesa.push({
+      livello: 'collegamento', generato: false, verso: { data: y.data, sezione: y.sezione, parola: y.s.text },
+      testo: uguale ? `La ritrovi ${dove}.` : `Stesso tema: «${y.s.text}», ${dove}.`,
+    });
+  }
+}
+
+// ---------- Voci scritte e controllate a mano (edizioni/<nazione>/voci.json) ----------
+// Se una parola colorata ha già la sua voce, vale quella al posto della discesa generata.
+// [[id|parola]] dentro un testo porta a un'altra voce: si prendono anche quelle collegate.
+// Il livello "contesto" di una voce parla del giorno in cui è stata scritta: si sostituisce con quello di oggi,
+// oppure si toglie. Resta solo se nella raccolta è segnato "stabile": true.
+// precedenti: le voci già usate nell'edizione salvata, per le sezioni che non vengono rifatte.
+function usaVoci(categorie, raccolta, precedenti) {
+  const usate = {};
+  const tutte = raccolta || {}, prima = precedenti || {};
+  const indice = new Map(Object.entries(tutte).map(([id, v]) => [chiave(v.parola), id]));
+  const prendi = id => {
+    if (usate[id] || !(tutte[id] || prima[id])) return;
+    const v = tutte[id] || prima[id];
+    usate[id] = { ...v, discesa: (v.discesa || []).filter(l => l.livello !== 'contesto' || l.stabile) };
+    collegate(usate[id].discesa);
+  };
+  const collegate = discesa => { for (const m of JSON.stringify(discesa).matchAll(/\[\[([^|\]]+)\|/g)) prendi(m[1]); };
+  const parole = Object.values(categorie).flatMap(c => (c.segments || []).filter(s => s.type !== 'plain'));
+  const nuove = [];
+  for (const s of parole.filter(s => !s.voce)) {
+    const id = indice.get(chiave(s.text));
+    if (!id) continue;
+    nuove.push([id, (s.discesa || []).find(l => l.livello === 'contesto')]);
+    s.voce = id;
+    s.tema = tutte[id].tema || s.tema;
+    delete s.discesa;
+  }
+  // prima quelle con il contesto di oggi, poi quelle già salvate, infine le collegate
+  nuove.sort((a, b) => !a[1] - !b[1]);
+  const daCollegare = [];
+  for (const [id, contesto] of nuove) if (!usate[id]) {
+    const v = tutte[id];
+    const discesa = (v.discesa || []).filter(l => l.livello !== 'contesto' || (l.stabile && !contesto));
+    if (contesto) discesa.splice(1, 0, contesto);
+    usate[id] = { ...v, discesa };
+    daCollegare.push(discesa);
+  }
+  for (const s of parole.filter(s => s.voce)) {
+    delete s.discesa;
+    if (!usate[s.voce] && prima[s.voce]) { usate[s.voce] = prima[s.voce]; daCollegare.push(prima[s.voce].discesa || []); }
+  }
+  daCollegare.forEach(collegate);
+  return usate;
+}
+
+// ---------- Colore del giorno ----------
+// Le ricorrenze stanno in indicatori.js. Compleanno e situazione personale li aggiunge il sito, sul dispositivo di chi legge.
+const { ricorrenze } = require('./indicatori.js');
+function coloreDelGiorno(dataISO, parola) {
+  const [g] = ricorrenze(dataISO);
+  if (g) return { tema: g.tema, motivo: g.nome };
+  return parola ? { tema: parola.tema || 'societa', motivo: `La parola che apre l'edizione: ${parola.text}` } : null;
+}
+
+// ---------- Foto pertinenti ----------
+// Pexels descrive ogni foto in "alt": si tengono solo quelle la cui descrizione nomina il soggetto cercato.
+const FOTO_SEZIONE = {
+  italia: 'rome street', esteri: 'world flags', economia: 'stock exchange', tecnologia: 'circuit board', sport: 'sports stadium',
+  cultura: 'theatre stage', gossip: 'red carpet', ambiente: 'forest landscape', moda: 'fashion runway', concettoplus: 'italy landscape',
+};
+const radice = w => w.replace(/(ies|es|s)$/, '').slice(0, 6);
+function scegliFoto(foto, query, seme = 0) {
+  const parole = String(query).toLowerCase().split(/[\s-]+/).filter(w => w.length > 2).map(radice);
+  if (!parole.length) return null;
+  const punti = (foto || [])
+    .filter(p => p && p.alt && p.src && String(p.src.large || '').startsWith('https://images.pexels.com/'))
+    .map(p => {
+      const alt = p.alt.toLowerCase().split(/[^a-z]+/);
+      return { p, n: parole.filter(r => alt.some(a => a.startsWith(r))).length };
+    });
+  const massimo = Math.max(0, ...punti.map(x => x.n));
+  if (massimo < Math.ceil(parole.length / 2)) return null;
+  const buone = punti.filter(x => x.n === massimo).slice(0, 5);   // le più vicine alla ricerca; varia da un giorno all'altro
+  return buone[seme % buone.length].p;
+}
+
+// ---------- Le notizie più importanti del giorno ----------
+// La misura è l'ordine dei fatti in notizie.js: quante testate, soprattutto nazionali, ne parlano. L'AI non c'entra.
+const simili = (a, b) => {
+  const x = new Set(radici(a)), y = new Set(radici(b));
+  const comuni = [...x].filter(w => y.has(w)).length;
+  return comuni >= 3 || (comuni >= 2 && comuni / Math.min(x.size, y.size) >= 0.4);
+};
+const posizione = (titolo, prima) => prima.findIndex(p => simili(p.title, titolo));
+// Da 1 a 100: alta se la notizia della sezione è in prima pagina, bassa se non c'è. Italia ed Esteri partono più avanti.
+function importanza(titoliUsati, prima, id) {
+  const p = titoliUsati.map(t => posizione(t, prima)).filter(i => i >= 0);
+  const base = ['italia', 'esteri'].includes(id) ? 45 : 10;
+  return p.length ? Math.max(base, 20, 100 - Math.min(...p) * 4) : base;
+}
+// ---------- Apertura, core, ripasso, cassettino, discesa: nessuna richiesta in più al modello ----------
+const APERTURE = ['italia', 'esteri', 'economia', 'cultura', 'ambiente', 'tecnologia'];
+const CORE = 5;
+
+// Domanda di ripasso ricavata dai ritagli della stessa frase: la risposta è una spiegazione già scritta, niente di nuovo.
+function creaRipasso(c, seme) {
+  const r = (c.segments || []).filter(s => s.type !== 'plain' && s.detail);
+  const diversi = r.filter((s, i) => r.findIndex(x => x.detail === s.detail) === i);
+  if (diversi.length < 3) return null;
+  const scelto = diversi.find(s => s.type === 'unusual') || diversi.find(s => s.type === 'deepdive') || diversi[0];
+  const opzioni = diversi.filter(s => s !== scelto).slice(0, 2).map(s => s.detail);
+  const giusta = seme % 3;
+  opzioni.splice(giusta, 0, scelto.detail);
+  return { domanda: `Quale spiegazione corrisponde a «${scelto.text}»?`, opzioni, giusta, spiegazione: scelto.detail };
+}
+
+// citazioni e discese: raccolte facoltative, scritte e controllate a mano (citazioni.json e discese.json accanto a oggi.json).
+// Se ci sono, il motore pesca da lì quella adatta alla sezione di apertura; se non ci sono, ne fa a meno.
+function pesca(raccolta, sezione, giorno) {
+  if (!Array.isArray(raccolta)) return null;
+  const adatte = raccolta.filter(x => x && (x.sezione === sezione || (x.temi || []).includes(sezione)));
+  return adatte.length ? adatte[giorno % adatte.length] : null;
+}
+
+function apertura(categorie, dataISO, { citazioni, discese } = {}) {
+  const giorno = Math.floor(Date.parse(dataISO + 'T00:00:00Z') / 86400000);
+  const peso = id => categorie[id].importanza || 0;
+  const ordine = id => APERTURE.indexOf(id) + 1 || 99;
+  // apre la notizia più importante; a parità, l'ordine di APERTURE. Lo sport non entra mai nel CORE.
+  const candidate = Object.keys(categorie).filter(x => x !== 'sport' && !categorie[x].stale && !categorie[x].ritirato).sort((a, b) => peso(b) - peso(a) || ordine(a) - ordine(b));
+  const id = candidate.find(x => APERTURE.includes(x)) || candidate[0] || Object.keys(categorie).find(x => x !== 'sport' && !categorie[x].ritirato);
+  if (!id) return {};
+  const core = [id, ...candidate.filter(x => x !== id)].slice(0, CORE);
+  core.forEach((x, i) => {
+    const r = creaRipasso(categorie[x], giorno + i);
+    if (r) categorie[x].ripasso = r;
+  });
+  const c = categorie[id];
+  const s = c.segments || [];
+  const agg = c.aforisma ? gancio(c.aforisma, s, c.frase || '') : null;
+  const parola = s.find(x => x.type !== 'plain' && x.text === agg) || s.find(x => x.type === 'unusual') || s.find(x => x.type === 'deepdive') || s.find(x => x.type !== 'plain');
+  const cit = pesca(citazioni, id, giorno);
+  const discesa = pesca(discese, id, giorno);
+  return {
+    apertura: id,
+    core,
+    colore: coloreDelGiorno(dataISO, parola),
+    aforisma: cit
+      ? { testo: cit.testo, autore: cit.autore, opera: cit.opera, url: cit.url, generato: false }
+      : { testo: c.aforisma, firma: c.autore, generato: true, ...(agg ? { aggancio: { parola: agg, sezione: id, ...(c.gancio ? { testo: c.gancio } : {}) } } : {}) },
+    ...(parola ? { cassettino: { parola: parola.text, spiegazione: parola.detail, sezione: id } } : {}),
+    ...(discesa ? { discesa: { ...discesa, sezione: id } } : {}),
+  };
+}
+
+module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, generaTesto };

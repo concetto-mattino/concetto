@@ -1,0 +1,6878 @@
+{
+"nazione": "it",
+"fonte": "Wikipedia in italiano, CC BY-SA 4.0. Scelti e in parte riscritti a mano.",
+"giorni": {
+"01-01": [
+{
+"tipo": "evento",
+"anno": 1788,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "The Times",
+"motivo": "1º gennaio 1788. A Londra esce per la prima volta con il nome «The Times» uno dei quotidiani più famosi del mondo.",
+"voce": "The Times",
+"fonte": "https://it.wikipedia.org/wiki/The_Times"
+}
+],
+"01-02": [
+{
+"tipo": "nascita",
+"anno": 1845,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Rodolfo Lanciani",
+"motivo": "Il 2 gennaio 1845 nasceva Rodolfo Lanciani, archeologo e ingegnere italiano.",
+"voce": "Rodolfo Lanciani",
+"fonte": "https://it.wikipedia.org/wiki/Rodolfo_Lanciani"
+}
+],
+"01-03": [
+{
+"tipo": "evento",
+"anno": 1954,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Rai",
+"motivo": "3 gennaio 1954. Cominciano le trasmissioni della televisione italiana e va in onda il primo Telegiornale.",
+"voce": "Rai",
+"fonte": "https://it.wikipedia.org/wiki/Rai"
+},
+{
+"tipo": "nascita",
+"anno": 1892,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "J. R. R. Tolkien",
+"motivo": "Il 3 gennaio 1892 nasceva J. R. R. Tolkien, scrittore, filologo e glottoteta britannico.",
+"voce": "J. R. R. Tolkien",
+"fonte": "https://it.wikipedia.org/wiki/J._R._R._Tolkien"
+}
+],
+"01-04": [
+{
+"tipo": "evento",
+"anno": 1493,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Cristoforo Colombo",
+"motivo": "4 gennaio 1493. Cristoforo Colombo lascia il Nuovo Mondo ponendo fine al suo primo viaggio.",
+"voce": "Cristoforo Colombo",
+"fonte": "https://it.wikipedia.org/wiki/Cristoforo_Colombo"
+},
+{
+"tipo": "conquista",
+"anno": 1948,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Birmania",
+"motivo": "4 gennaio 1948. La Birmania ottiene l’indipendenza dal Regno Unito.",
+"voce": "Birmania",
+"fonte": "https://it.wikipedia.org/wiki/Birmania"
+}
+],
+"01-05": [
+{
+"tipo": "invenzione",
+"anno": 1896,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Raggi X",
+"motivo": "5 gennaio 1896. Un giornale austriaco racconta la scoperta dei raggi X, fatta da Wilhelm Conrad Röntgen.",
+"voce": "Raggi X",
+"fonte": "https://it.wikipedia.org/wiki/Raggi_X"
+},
+{
+"tipo": "simbolo",
+"anno": 1911,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Bioparco di Roma",
+"motivo": "5 gennaio 1911. Inaugurazione del Bioparco di Roma.",
+"voce": "Bioparco di Roma",
+"fonte": "https://it.wikipedia.org/wiki/Bioparco_di_Roma"
+}
+],
+"01-06": [
+{
+"tipo": "conquista",
+"anno": 1907,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Maria Montessori",
+"motivo": "6 gennaio 1907. A Roma, nel quartiere San Lorenzo, Maria Montessori apre la prima Casa dei bambini.",
+"voce": "Maria Montessori",
+"fonte": "https://it.wikipedia.org/wiki/Maria_Montessori"
+}
+],
+"01-07": [
+{
+"tipo": "invenzione",
+"anno": 1610,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Satelliti medicei",
+"motivo": "7 gennaio 1610. Galileo Galilei osserva per la prima volta i satelliti di Giove.",
+"voce": "Satelliti medicei",
+"fonte": "https://it.wikipedia.org/wiki/Satelliti_medicei"
+}
+],
+"01-08": [
+{
+"tipo": "nascita",
+"anno": 1823,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alfred Russel Wallace",
+"motivo": "L’8 gennaio 1823 nasceva Alfred Russel Wallace, naturalista, geografo e biologo britannico.",
+"voce": "Alfred Russel Wallace",
+"fonte": "https://it.wikipedia.org/wiki/Alfred_Russel_Wallace"
+},
+{
+"tipo": "evento",
+"anno": 1324,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Marco Polo",
+"motivo": "8 gennaio 1324. A Venezia muore l’esploratore e commerciante Marco Polo.",
+"voce": "Marco Polo",
+"fonte": "https://it.wikipedia.org/wiki/Marco_Polo"
+},
+{
+"tipo": "nascita",
+"anno": 1947,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "David Bowie",
+"motivo": "L’8 gennaio 1947 nasceva David Bowie, cantautore, polistrumentista e attore britannico.",
+"voce": "David Bowie",
+"fonte": "https://it.wikipedia.org/wiki/David_Bowie"
+}
+],
+"01-09": [
+{
+"tipo": "simbolo",
+"anno": 1951,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Organizzazione delle Nazioni Unite",
+"motivo": "9 gennaio 1951. Inaugurazione a New York della sede ufficiale delle Nazioni Unite.",
+"voce": "Organizzazione delle Nazioni Unite",
+"fonte": "https://it.wikipedia.org/wiki/Organizzazione_delle_Nazioni_Unite"
+},
+{
+"tipo": "nascita",
+"anno": 1928,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Domenico Modugno",
+"motivo": "Il 9 gennaio 1928 nasceva Domenico Modugno, cantautore e attore italiano.",
+"voce": "Domenico Modugno",
+"fonte": "https://it.wikipedia.org/wiki/Domenico_Modugno"
+},
+{
+"tipo": "evento",
+"anno": 1448,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Lotteria",
+"motivo": "9 gennaio 1448. A Milano si tiene la prima lotteria italiana.",
+"voce": "Lotteria",
+"fonte": "https://it.wikipedia.org/wiki/Lotteria"
+}
+],
+"01-10": [
+{
+"tipo": "invenzione",
+"anno": 1863,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Metropolitana di Londra",
+"motivo": "10 gennaio 1863. La prima sezione della Metropolitana di Londra viene aperta (da Paddington a Farringdon Street).",
+"voce": "Metropolitana di Londra",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_Londra"
+},
+{
+"tipo": "evento",
+"anno": 1946,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Assemblea generale delle Nazioni Unite",
+"motivo": "10 gennaio 1946. Prima Assemblea generale delle Nazioni Unite a Londra.",
+"voce": "Assemblea generale delle Nazioni Unite",
+"fonte": "https://it.wikipedia.org/wiki/Assemblea_generale_delle_Nazioni_Unite"
+}
+],
+"01-11": [
+{
+"tipo": "invenzione",
+"anno": 1846,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Ponte della Libertà",
+"motivo": "11 gennaio 1846. Inaugurazione del ponte ferroviario di collegamento fra Venezia e la terraferma.",
+"voce": "Ponte della Libertà",
+"fonte": "https://it.wikipedia.org/wiki/Ponte_della_Libert%C3%A0"
+},
+{
+"tipo": "nascita",
+"anno": 1503,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Parmigianino",
+"motivo": "L’11 gennaio 1503 nasceva Parmigianino, pittore italiano.",
+"voce": "Parmigianino",
+"fonte": "https://it.wikipedia.org/wiki/Parmigianino"
+},
+{
+"tipo": "evento",
+"anno": 1881,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Ballo Excelsior",
+"motivo": "11 gennaio 1881. Teatro alla Scala, Milano: va in scena la prima di «Ballo Excelsior».",
+"voce": "Ballo Excelsior",
+"fonte": "https://it.wikipedia.org/wiki/Ballo_Excelsior"
+}
+],
+"01-12": [
+{
+"tipo": "nascita",
+"anno": 1729,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Lazzaro Spallanzani",
+"motivo": "Il 12 gennaio 1729 nasceva Lazzaro Spallanzani, presbitero e biologo italiano.",
+"voce": "Lazzaro Spallanzani",
+"fonte": "https://it.wikipedia.org/wiki/Lazzaro_Spallanzani"
+},
+{
+"tipo": "evento",
+"anno": 1848,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Rivoluzione siciliana del 1848",
+"motivo": "12 gennaio 1848. Inizia la Rivoluzione siciliana del 1848 da una rivolta contro il Regno delle Due Sicilie scoppiata nella città di Palermo.",
+"voce": "Rivoluzione siciliana del 1848",
+"fonte": "https://it.wikipedia.org/wiki/Rivoluzione_siciliana_del_1848"
+}
+],
+"01-13": [
+{
+"tipo": "invenzione",
+"anno": 1610,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Galileo Galilei",
+"motivo": "13 gennaio 1610. Galileo Galilei scopre Ganimede, uno dei satelliti naturali di Giove.",
+"voce": "Galileo Galilei",
+"fonte": "https://it.wikipedia.org/wiki/Galileo_Galilei"
+},
+{
+"tipo": "invenzione",
+"anno": 1854,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Fisarmonica",
+"motivo": "13 gennaio 1854. La fisarmonica viene brevettata da Anthony Faas.",
+"voce": "Fisarmonica",
+"fonte": "https://it.wikipedia.org/wiki/Fisarmonica"
+}
+],
+"01-14": [
+{
+"tipo": "evento",
+"anno": 1900,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Tosca",
+"motivo": "14 gennaio 1900. La «Tosca» di Giacomo Puccini viene rappresentata per la prima volta a Roma.",
+"voce": "Tosca (opera)",
+"fonte": "https://it.wikipedia.org/wiki/Tosca_(opera)"
+},
+{
+"tipo": "invenzione",
+"anno": 1690,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Clarinetto",
+"motivo": "14 gennaio 1690. A Norimberga in Germania, viene inventato il clarinetto.",
+"voce": "Clarinetto",
+"fonte": "https://it.wikipedia.org/wiki/Clarinetto"
+}
+],
+"01-15": [
+{
+"tipo": "nascita",
+"anno": 1929,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Martin Luther King",
+"motivo": "Il 15 gennaio 1929 nasceva Martin Luther King, attivista, politico e pastore protestante statunitense.",
+"voce": "Martin Luther King",
+"fonte": "https://it.wikipedia.org/wiki/Martin_Luther_King"
+},
+{
+"tipo": "invenzione",
+"anno": 2001,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Wikipedia",
+"motivo": "15 gennaio 2001. Nasce, apparendo su Internet, Wikipedia, un’enciclopedia libera basata su Wiki.",
+"voce": "Wikipedia",
+"fonte": "https://it.wikipedia.org/wiki/Wikipedia"
+}
+],
+"01-16": [
+{
+"tipo": "evento",
+"anno": 1916,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Associazione scouts cattolici italiani",
+"motivo": "16 gennaio 1916. Nasce l’Associazione Scouts Cattolici Italiani.",
+"voce": "Associazione scouts cattolici italiani",
+"fonte": "https://it.wikipedia.org/wiki/Associazione_scouts_cattolici_italiani"
+}
+],
+"01-17": [
+{
+"tipo": "evento",
+"anno": 1929,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Braccio di Ferro",
+"motivo": "17 gennaio 1929. Braccio di Ferro, disegnato da Elzie Crisler Segar, appare per la prima volta in una striscia a fumetti.",
+"voce": "Braccio di Ferro (personaggio)",
+"fonte": "https://it.wikipedia.org/wiki/Braccio_di_Ferro_(personaggio)"
+}
+],
+"01-18": [
+{
+"tipo": "nascita",
+"anno": 1882,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "A. A. Milne",
+"motivo": "Il 18 gennaio 1882 nasceva A. A. Milne, scrittore britannico.",
+"voce": "A. A. Milne",
+"fonte": "https://it.wikipedia.org/wiki/A._A._Milne"
+},
+{
+"tipo": "evento",
+"anno": 1778,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "James Cook",
+"motivo": "18 gennaio 1778. James Cook è il primo europeo a scoprire le Hawaii, cui dà il nome di «Isole Sandwich».",
+"voce": "James Cook",
+"fonte": "https://it.wikipedia.org/wiki/James_Cook"
+}
+],
+"01-19": [
+{
+"tipo": "evento",
+"anno": 1853,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Il trovatore",
+"motivo": "19 gennaio 1853. Prima de «Il trovatore» di Giuseppe Verdi, a Roma.",
+"voce": "Il trovatore",
+"fonte": "https://it.wikipedia.org/wiki/Il_trovatore"
+},
+{
+"tipo": "nascita",
+"anno": 1736,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "James Watt",
+"motivo": "Il 19 gennaio 1736 nasceva James Watt, ingegnere e inventore scozzese.",
+"voce": "James Watt",
+"fonte": "https://it.wikipedia.org/wiki/James_Watt"
+},
+{
+"tipo": "nascita",
+"anno": 1809,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Edgar Allan Poe",
+"motivo": "Il 19 gennaio 1809 nasceva Edgar Allan Poe, scrittore, poeta e critico letterario statunitense.",
+"voce": "Edgar Allan Poe",
+"fonte": "https://it.wikipedia.org/wiki/Edgar_Allan_Poe"
+}
+],
+"01-20": [
+{
+"tipo": "nascita",
+"anno": 1920,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Federico Fellini",
+"motivo": "Il 20 gennaio 1920 nasceva Federico Fellini, regista, sceneggiatore e fumettista italiano.",
+"voce": "Federico Fellini",
+"fonte": "https://it.wikipedia.org/wiki/Federico_Fellini"
+},
+{
+"tipo": "simbolo",
+"anno": 1752,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Reggia di Caserta",
+"motivo": "20 gennaio 1752. Cerimonia della posa della prima pietra per la costruzione della Reggia vanvitelliana di Caserta.",
+"voce": "Reggia di Caserta",
+"fonte": "https://it.wikipedia.org/wiki/Reggia_di_Caserta"
+}
+],
+"01-21": [
+{
+"tipo": "conquista",
+"anno": 2001,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Jutta Kleinschmidt",
+"motivo": "21 gennaio 2001. La tedesca Jutta Kleinschmidt è la prima donna a vincere il Rally Dakar.",
+"voce": "Jutta Kleinschmidt",
+"fonte": "https://it.wikipedia.org/wiki/Jutta_Kleinschmidt"
+}
+],
+"01-22": [
+{
+"tipo": "evento",
+"anno": 1506,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Guardia svizzera pontificia",
+"motivo": "22 gennaio 1506. Arriva a Roma il primo contingente di Guardie Svizzere, composto da 150 uomini.",
+"voce": "Guardia svizzera pontificia",
+"fonte": "https://it.wikipedia.org/wiki/Guardia_svizzera_pontificia"
+},
+{
+"tipo": "invenzione",
+"anno": 1970,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Boeing 747",
+"motivo": "22 gennaio 1970. Primo volo commerciale di un Boeing 747, da New York a Londra in 6 ore.",
+"voce": "Boeing 747",
+"fonte": "https://it.wikipedia.org/wiki/Boeing_747"
+},
+{
+"tipo": "invenzione",
+"anno": 1984,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Macintosh 128K",
+"motivo": "22 gennaio 1984. Viene presentato il primo computer Apple Macintosh, con uno spot durante il XVIII° Superbowl.",
+"voce": "Macintosh 128K",
+"fonte": "https://it.wikipedia.org/wiki/Macintosh_128K"
+}
+],
+"01-23": [
+{
+"tipo": "nascita",
+"anno": 1798,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Ciro Menotti",
+"motivo": "Il 23 gennaio 1798 nasceva Ciro Menotti, patriota italiano.",
+"voce": "Ciro Menotti",
+"fonte": "https://it.wikipedia.org/wiki/Ciro_Menotti"
+},
+{
+"tipo": "nascita",
+"anno": 1862,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "David Hilbert",
+"motivo": "Il 23 gennaio 1862 nasceva David Hilbert, matematico tedesco.",
+"voce": "David Hilbert",
+"fonte": "https://it.wikipedia.org/wiki/David_Hilbert"
+}
+],
+"01-24": [
+{
+"tipo": "invenzione",
+"anno": 1986,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Voyager 2",
+"motivo": "24 gennaio 1986. La sonda spaziale Voyager 2 passa a circa 80.000 chilometri da Urano.",
+"voce": "Voyager 2",
+"fonte": "https://it.wikipedia.org/wiki/Voyager_2"
+},
+{
+"tipo": "evento",
+"anno": 1920,
+"tema": "arte",
+"tono": "sobrio",
+"titolo": "Amedeo Modigliani",
+"motivo": "24 gennaio 1920. Muore a Parigi il pittore italiano Amedeo Modigliani.",
+"voce": "Amedeo Modigliani",
+"fonte": "https://it.wikipedia.org/wiki/Amedeo_Modigliani"
+}
+],
+"01-25": [
+{
+"tipo": "evento",
+"anno": 1817,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "La Cenerentola",
+"motivo": "25 gennaio 1817. Prima rappresentazione de «La Cenerentola» di Gioachino Rossini al Teatro Valle di Roma.",
+"voce": "La Cenerentola",
+"fonte": "https://it.wikipedia.org/wiki/La_Cenerentola"
+},
+{
+"tipo": "evento",
+"anno": 1820,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Gabinetto Vieusseux",
+"motivo": "25 gennaio 1820. Viene inaugurato a Firenze il Gabinetto Vieusseux.",
+"voce": "Gabinetto Vieusseux",
+"fonte": "https://it.wikipedia.org/wiki/Gabinetto_Vieusseux"
+}
+],
+"01-26": [
+{
+"tipo": "evento",
+"anno": 1988,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "The Phantom of the Opera",
+"motivo": "26 gennaio 1988. Il musical «Il Fantasma dell’Opera» viene rappresentato per la prima volta a Broadway.",
+"voce": "The Phantom of the Opera (musical 1986)",
+"fonte": "https://it.wikipedia.org/wiki/The_Phantom_of_the_Opera_(musical_1986)"
+},
+{
+"tipo": "invenzione",
+"anno": 1911,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Glenn Curtiss",
+"motivo": "26 gennaio 1911. Glenn H. Curtiss compie il primo volo in idrovolante negli Stati Uniti.",
+"voce": "Glenn Curtiss",
+"fonte": "https://it.wikipedia.org/wiki/Glenn_Curtiss"
+}
+],
+"01-27": [
+{
+"tipo": "evento",
+"anno": 1861,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Elezioni politiche in Italia del 1861",
+"motivo": "27 gennaio 1861. Si vota per le prime elezioni politiche dell’Italia unita.",
+"voce": "Elezioni politiche in Italia del 1861",
+"fonte": "https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_1861"
+}
+],
+"01-28": [
+{
+"tipo": "invenzione",
+"anno": 1958,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "LEGO",
+"motivo": "28 gennaio 1958. Inventati i celeberrimi «mattoncini» della LEGO.",
+"voce": "LEGO",
+"fonte": "https://it.wikipedia.org/wiki/LEGO"
+},
+{
+"tipo": "simbolo",
+"anno": 1887,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Torre Eiffel",
+"motivo": "28 gennaio 1887. A Parigi cominciano i lavori di costruzione della Torre Eiffel.",
+"voce": "Torre Eiffel",
+"fonte": "https://it.wikipedia.org/wiki/Torre_Eiffel"
+}
+],
+"01-29": [
+{
+"tipo": "invenzione",
+"anno": 1886,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Karl Benz",
+"motivo": "29 gennaio 1886. Karl Benz deposita il brevetto della prima automobile a benzina.",
+"voce": "Karl Benz",
+"fonte": "https://it.wikipedia.org/wiki/Karl_Benz"
+}
+],
+"01-30": [
+{
+"tipo": "nascita",
+"anno": 1925,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Douglas Engelbart",
+"motivo": "Il 30 gennaio 1925 nasceva Douglas Engelbart, inventore e ingegnere statunitense.",
+"voce": "Douglas Engelbart",
+"fonte": "https://it.wikipedia.org/wiki/Douglas_Engelbart"
+},
+{
+"tipo": "evento",
+"anno": 1790,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Lancia di salvataggio",
+"motivo": "30 gennaio 1790. La prima barca specializzata come scialuppa di salvataggio viene provata sul fiume Tyne.",
+"voce": "Lancia di salvataggio",
+"fonte": "https://it.wikipedia.org/wiki/Lancia_di_salvataggio"
+}
+],
+"01-31": [
+{
+"tipo": "invenzione",
+"anno": 1966,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Luna 9",
+"motivo": "31 gennaio 1966. L’Unione Sovietica lancia Luna 9, la prima sonda che si poserà dolcemente sulla Luna.",
+"voce": "Luna 9",
+"fonte": "https://it.wikipedia.org/wiki/Luna_9"
+},
+{
+"tipo": "nascita",
+"anno": 1769,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "André-Jacques Garnerin",
+"motivo": "Il 31 gennaio 1769 nasceva André-Jacques Garnerin, inventore francese.",
+"voce": "André-Jacques Garnerin",
+"fonte": "https://it.wikipedia.org/wiki/Andr%C3%A9-Jacques_Garnerin"
+}
+],
+"02-01": [
+{
+"tipo": "evento",
+"anno": 1896,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "La bohème",
+"motivo": "1º febbraio 1896. A Torino viene rappresentata per la prima volta l’opera di Giacomo Puccini «La bohème».",
+"voce": "La bohème",
+"fonte": "https://it.wikipedia.org/wiki/La_boh%C3%A8me"
+}
+],
+"02-02": [
+{
+"tipo": "evento",
+"anno": 1536,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Buenos Aires",
+"motivo": "2 febbraio 1536. Lo spagnolo Pedro de Mendoza fonda Buenos Aires.",
+"voce": "Buenos Aires",
+"fonte": "https://it.wikipedia.org/wiki/Buenos_Aires"
+}
+],
+"02-03": [
+{
+"tipo": "evento",
+"anno": 1865,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Firenze Capitale",
+"motivo": "3 febbraio 1865. Firenze diventa la nuova capitale d’Italia.",
+"voce": "Firenze Capitale",
+"fonte": "https://it.wikipedia.org/wiki/Firenze_Capitale"
+},
+{
+"tipo": "nascita",
+"anno": 1809,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Felix Mendelssohn",
+"motivo": "Il 3 febbraio 1809 nasceva Felix Mendelssohn, compositore, direttore d’orchestra e pianista tedesco.",
+"voce": "Felix Mendelssohn",
+"fonte": "https://it.wikipedia.org/wiki/Felix_Mendelssohn"
+}
+],
+"02-04": [
+{
+"tipo": "nascita",
+"anno": 1913,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Rosa Parks",
+"motivo": "Il 4 febbraio 1913 nasceva Rosa Parks, attivista statunitense.",
+"voce": "Rosa Parks",
+"fonte": "https://it.wikipedia.org/wiki/Rosa_Parks"
+},
+{
+"tipo": "conquista",
+"anno": 1794,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Prima Repubblica francese",
+"motivo": "4 febbraio 1794. La legislatura francese abolisce la schiavitù in tutti i territori della Repubblica francese.",
+"voce": "Prima Repubblica francese",
+"fonte": "https://it.wikipedia.org/wiki/Prima_Repubblica_francese"
+},
+{
+"tipo": "nascita",
+"anno": 1906,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Clyde Tombaugh",
+"motivo": "Il 4 febbraio 1906 nasceva Clyde Tombaugh, astronomo statunitense.",
+"voce": "Clyde Tombaugh",
+"fonte": "https://it.wikipedia.org/wiki/Clyde_Tombaugh"
+}
+],
+"02-05": [
+{
+"tipo": "evento",
+"anno": 1887,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Otello",
+"motivo": "5 febbraio 1887. Al Teatro alla Scala di Milano prima dell’«Otello» di Giuseppe Verdi.",
+"voce": "Otello (Verdi)",
+"fonte": "https://it.wikipedia.org/wiki/Otello_(Verdi)"
+},
+{
+"tipo": "evento",
+"anno": 1936,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Tempi moderni",
+"motivo": "5 febbraio 1936. Al Teatro Rivoli di New York prima mondiale del film «Tempi moderni» di Charlie Chaplin.",
+"voce": "Tempi moderni",
+"fonte": "https://it.wikipedia.org/wiki/Tempi_moderni"
+}
+],
+"02-06": [
+{
+"tipo": "nascita",
+"anno": 1778,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Ugo Foscolo",
+"motivo": "Il 6 febbraio 1778 nasceva Ugo Foscolo, poeta, scrittore e drammaturgo italiano.",
+"voce": "Ugo Foscolo",
+"fonte": "https://it.wikipedia.org/wiki/Ugo_Foscolo"
+}
+],
+"02-07": [
+{
+"tipo": "nascita",
+"anno": 1812,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Charles Dickens",
+"motivo": "Il 7 febbraio 1812 nasceva Charles Dickens, scrittore e giornalista britannico.",
+"voce": "Charles Dickens",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Dickens"
+},
+{
+"tipo": "conquista",
+"anno": 1971,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Diritto di voto",
+"motivo": "7 febbraio 1971. Le donne ottengono il diritto di voto in Svizzera.",
+"voce": "Diritto di voto",
+"fonte": "https://it.wikipedia.org/wiki/Diritto_di_voto"
+},
+{
+"tipo": "invenzione",
+"anno": 1984,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Bruce McCandless",
+"motivo": "7 febbraio 1984. Gli astronauti Bruce McCandless e Robert Stewart eseguono la prima camminata nello spazio senza «guinzaglio».",
+"voce": "Bruce McCandless",
+"fonte": "https://it.wikipedia.org/wiki/Bruce_McCandless"
+}
+],
+"02-08": [
+{
+"tipo": "nascita",
+"anno": 1888,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Giuseppe Ungaretti",
+"motivo": "L’8 febbraio 1888 nasceva Giuseppe Ungaretti, poeta, scrittore e traduttore italiano.",
+"voce": "Giuseppe Ungaretti",
+"fonte": "https://it.wikipedia.org/wiki/Giuseppe_Ungaretti"
+},
+{
+"tipo": "nascita",
+"anno": 1828,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Jules Verne",
+"motivo": "L’8 febbraio 1828 nasceva Jules Verne, scrittore francese.",
+"voce": "Jules Verne",
+"fonte": "https://it.wikipedia.org/wiki/Jules_Verne"
+}
+],
+"02-09": [
+{
+"tipo": "invenzione",
+"anno": 1955,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Metropolitana di Roma",
+"motivo": "9 febbraio 1955. A Roma Luigi Einaudi inaugura la prima linea metropolitana italiana.",
+"voce": "Metropolitana di Roma",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_Roma"
+},
+{
+"tipo": "evento",
+"anno": 1893,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Falstaff",
+"motivo": "9 febbraio 1893. Prima assoluta dell’opera «Falstaff» di Giuseppe Verdi al Teatro alla Scala di Milano; sarà l’ultimo lavoro operistico del compositore.",
+"voce": "Falstaff (Verdi)",
+"fonte": "https://it.wikipedia.org/wiki/Falstaff_(Verdi)"
+}
+],
+"02-10": [
+{
+"tipo": "invenzione",
+"anno": 1863,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Estintore",
+"motivo": "10 febbraio 1863. Alanson Crane brevetta un estintore.",
+"voce": "Estintore",
+"fonte": "https://it.wikipedia.org/wiki/Estintore"
+}
+],
+"02-11": [
+{
+"tipo": "evento",
+"anno": 1843,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "I Lombardi alla prima crociata",
+"motivo": "11 febbraio 1843. Al Teatro alla Scala debutta l’opera «I Lombardi alla prima crociata» di Giuseppe Verdi.",
+"voce": "I Lombardi alla prima crociata",
+"fonte": "https://it.wikipedia.org/wiki/I_Lombardi_alla_prima_crociata"
+}
+],
+"02-12": [
+{
+"tipo": "evento",
+"anno": 1541,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Santiago del Cile",
+"motivo": "12 febbraio 1541. Pedro de Valdivia fonda Santiago del Cile.",
+"voce": "Santiago del Cile",
+"fonte": "https://it.wikipedia.org/wiki/Santiago_del_Cile"
+}
+],
+"02-13": [
+{
+"tipo": "invenzione",
+"anno": 1895,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Auguste e Louis Lumière",
+"motivo": "13 febbraio 1895. I fratelli Lumière brevettano il cinematografo.",
+"voce": "Auguste e Louis Lumière",
+"fonte": "https://it.wikipedia.org/wiki/Auguste_e_Louis_Lumi%C3%A8re"
+}
+],
+"02-14": [
+{
+"tipo": "evento",
+"anno": 1895,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "L’importanza di chiamarsi Ernesto",
+"motivo": "14 febbraio 1895. A Londra va in scena per la prima volta «L’importanza di chiamarsi Ernesto» di Oscar Wilde.",
+"voce": "L'importanza di chiamarsi Ernesto",
+"fonte": "https://it.wikipedia.org/wiki/L%27importanza_di_chiamarsi_Ernesto"
+}
+],
+"02-15": [
+{
+"tipo": "nascita",
+"anno": 1564,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Galileo Galilei",
+"motivo": "Il 15 febbraio 1564 nasceva Galileo Galilei, fisico, astronomo e filosofo italiano.",
+"voce": "Galileo Galilei",
+"fonte": "https://it.wikipedia.org/wiki/Galileo_Galilei"
+}
+],
+"02-16": [
+{
+"tipo": "invenzione",
+"anno": 1923,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Howard Carter",
+"motivo": "16 febbraio 1923. Howard Carter, lo scopritore della tomba di Tutankhamon, toglie i sigilli alla camera funeraria del faraone.",
+"voce": "Howard Carter",
+"fonte": "https://it.wikipedia.org/wiki/Howard_Carter"
+},
+{
+"tipo": "invenzione",
+"anno": 1937,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Nylon",
+"motivo": "16 febbraio 1937. Wallace Carothers ottiene il brevetto per il nylon.",
+"voce": "Nylon",
+"fonte": "https://it.wikipedia.org/wiki/Nylon"
+}
+],
+"02-17": [
+{
+"tipo": "conquista",
+"anno": 1848,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Chiesa evangelica valdese",
+"motivo": "17 febbraio 1848. Carlo Alberto riconosce ai Valdesi i diritti civili e politici.",
+"voce": "Chiesa evangelica valdese",
+"fonte": "https://it.wikipedia.org/wiki/Chiesa_evangelica_valdese"
+}
+],
+"02-18": [
+{
+"tipo": "nascita",
+"anno": 1745,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alessandro Volta",
+"motivo": "Il 18 febbraio 1745 nasceva Alessandro Volta, chimico e fisico italiano.",
+"voce": "Alessandro Volta",
+"fonte": "https://it.wikipedia.org/wiki/Alessandro_Volta"
+},
+{
+"tipo": "nascita",
+"anno": 1940,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Fabrizio De André",
+"motivo": "Il 18 febbraio 1940 nasceva Fabrizio De André, cantautore italiano.",
+"voce": "Fabrizio De André",
+"fonte": "https://it.wikipedia.org/wiki/Fabrizio_De_Andr%C3%A9"
+},
+{
+"tipo": "invenzione",
+"anno": 1930,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Plutone",
+"motivo": "18 febbraio 1930. Il pianeta nano Plutone viene scoperto da Clyde Tombaugh.",
+"voce": "Plutone (astronomia)",
+"fonte": "https://it.wikipedia.org/wiki/Plutone_(astronomia)"
+}
+],
+"02-19": [
+{
+"tipo": "invenzione",
+"anno": 1878,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Fonografo",
+"motivo": "19 febbraio 1878. Thomas Edison ottiene il brevetto per il fonografo.",
+"voce": "Fonografo",
+"fonte": "https://it.wikipedia.org/wiki/Fonografo"
+},
+{
+"tipo": "conquista",
+"anno": 1861,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Riforma emancipativa del 1861",
+"motivo": "19 febbraio 1861. In Russia viene abolita la servitù della gleba.",
+"voce": "Riforma emancipativa del 1861",
+"fonte": "https://it.wikipedia.org/wiki/Riforma_emancipativa_del_1861"
+}
+],
+"02-20": [
+{
+"tipo": "evento",
+"anno": 1816,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Il barbiere di Siviglia",
+"motivo": "20 febbraio 1816. «Il barbiere di Siviglia» di Gioachino Rossini viene rappresentato per la prima volta al Teatro di Torre Argentina, a Roma.",
+"voce": "Il barbiere di Siviglia (Rossini)",
+"fonte": "https://it.wikipedia.org/wiki/Il_barbiere_di_Siviglia_(Rossini)"
+},
+{
+"tipo": "evento",
+"anno": 1872,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Metropolitan Museum of Art",
+"motivo": "20 febbraio 1872. Viene inaugurato a New York il Metropolitan Museum of Art.",
+"voce": "Metropolitan Museum of Art",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitan_Museum_of_Art"
+},
+{
+"tipo": "conquista",
+"anno": 1958,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Legge Merlin",
+"motivo": "20 febbraio 1958. Viene promulgata la Legge Merlin, che abolisce le case di tolleranza in Italia.",
+"voce": "Legge Merlin",
+"fonte": "https://it.wikipedia.org/wiki/Legge_Merlin"
+}
+],
+"02-21": [
+{
+"tipo": "evento",
+"anno": 1925,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "The New Yorker",
+"motivo": "21 febbraio 1925. Esce il primo numero della rivista «The New Yorker».",
+"voce": "The New Yorker",
+"fonte": "https://it.wikipedia.org/wiki/The_New_Yorker"
+}
+],
+"02-22": [
+{
+"tipo": "evento",
+"anno": 1300,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giubileo universale della Chiesa cattolica",
+"motivo": "22 febbraio 1300. Papa Bonifacio VIII indice il primo Giubileo della storia cristiana.",
+"voce": "Giubileo universale della Chiesa cattolica",
+"fonte": "https://it.wikipedia.org/wiki/Giubileo_universale_della_Chiesa_cattolica"
+},
+{
+"tipo": "nascita",
+"anno": 1857,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Robert Baden-Powell",
+"motivo": "Il 22 febbraio 1857 nasceva Robert Baden-Powell, generale, educatore e scrittore britannico.",
+"voce": "Robert Baden-Powell",
+"fonte": "https://it.wikipedia.org/wiki/Robert_Baden-Powell"
+}
+],
+"02-23": [
+{
+"tipo": "evento",
+"anno": 1455,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Bibbia di Gutenberg",
+"motivo": "23 febbraio 1455. Data tradizionale di pubblicazione della Bibbia di Gutenberg, il primo libro occidentale stampato con caratteri mobili.",
+"voce": "Bibbia di Gutenberg",
+"fonte": "https://it.wikipedia.org/wiki/Bibbia_di_Gutenberg"
+},
+{
+"tipo": "invenzione",
+"anno": 1893,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Rudolf Diesel",
+"motivo": "23 febbraio 1893. Rudolf Diesel deposita il brevetto per il motore Diesel.",
+"voce": "Rudolf Diesel",
+"fonte": "https://it.wikipedia.org/wiki/Rudolf_Diesel"
+},
+{
+"tipo": "nascita",
+"anno": 1685,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Georg Friedrich Händel",
+"motivo": "Il 23 febbraio 1685 nasceva Georg Friedrich Händel, compositore tedesco.",
+"voce": "Georg Friedrich Händel",
+"fonte": "https://it.wikipedia.org/wiki/Georg_Friedrich_H%C3%A4ndel"
+}
+],
+"02-24": [
+{
+"tipo": "evento",
+"anno": 1922,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Enrico IV",
+"motivo": "24 febbraio 1922. Va in scena al Teatro Manzoni di Milano la prima dell’«Enrico IV» di Pirandello.",
+"voce": "Enrico IV (Pirandello)",
+"fonte": "https://it.wikipedia.org/wiki/Enrico_IV_(Pirandello)"
+},
+{
+"tipo": "nascita",
+"anno": 1842,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Arrigo Boito",
+"motivo": "Il 24 febbraio 1842 nasceva Arrigo Boito, letterato, librettista e compositore italiano.",
+"voce": "Arrigo Boito",
+"fonte": "https://it.wikipedia.org/wiki/Arrigo_Boito"
+},
+{
+"tipo": "nascita",
+"anno": 1955,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Steve Jobs",
+"motivo": "Il 24 febbraio 1955 nasceva Steve Jobs, imprenditore e inventore statunitense.",
+"voce": "Steve Jobs",
+"fonte": "https://it.wikipedia.org/wiki/Steve_Jobs"
+}
+],
+"02-25": [
+{
+"tipo": "nascita",
+"anno": 1707,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Carlo Goldoni",
+"motivo": "Il 25 febbraio 1707 nasceva Carlo Goldoni, commediografo e scrittore italiano.",
+"voce": "Carlo Goldoni",
+"fonte": "https://it.wikipedia.org/wiki/Carlo_Goldoni"
+},
+{
+"tipo": "nascita",
+"anno": 1943,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "George Harrison",
+"motivo": "Il 25 febbraio 1943 nasceva George Harrison, cantautore, polistrumentista e compositore britannico.",
+"voce": "George Harrison",
+"fonte": "https://it.wikipedia.org/wiki/George_Harrison"
+}
+],
+"02-26": [
+{
+"tipo": "nascita",
+"anno": 1802,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Victor Hugo",
+"motivo": "Il 26 febbraio 1802 nasceva Victor Hugo, scrittore, poeta e drammaturgo francese.",
+"voce": "Victor Hugo",
+"fonte": "https://it.wikipedia.org/wiki/Victor_Hugo"
+}
+],
+"02-27": [
+{
+"tipo": "nascita",
+"anno": 1902,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "John Steinbeck",
+"motivo": "Il 27 febbraio 1902 nasceva John Steinbeck, scrittore statunitense.",
+"voce": "John Steinbeck",
+"fonte": "https://it.wikipedia.org/wiki/John_Steinbeck"
+},
+{
+"tipo": "invenzione",
+"anno": 1940,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Carbonio-14",
+"motivo": "27 febbraio 1940. Viene scoperto il carbonio-14, un isotopo radioattivo del carbonio.",
+"voce": "Carbonio-14",
+"fonte": "https://it.wikipedia.org/wiki/Carbonio-14"
+}
+],
+"02-28": [
+{
+"tipo": "nascita",
+"anno": 1533,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Michel de Montaigne",
+"motivo": "Il 28 febbraio 1533 nasceva Michel de Montaigne, filosofo, scrittore e politico francese.",
+"voce": "Michel de Montaigne",
+"fonte": "https://it.wikipedia.org/wiki/Michel_de_Montaigne"
+},
+{
+"tipo": "evento",
+"anno": 1297,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Serrata del Maggior Consiglio",
+"motivo": "28 febbraio 1297. Serrata del Maggior Consiglio a Venezia.",
+"voce": "Serrata del Maggior Consiglio",
+"fonte": "https://it.wikipedia.org/wiki/Serrata_del_Maggior_Consiglio"
+}
+],
+"02-29": [
+{
+"tipo": "evento",
+"anno": 1712,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "30 febbraio",
+"motivo": "29 febbraio 1712. In Svezia al 29 febbraio segue il 30 febbraio, per rimettere in ordine il calendario.",
+"voce": "30 febbraio",
+"fonte": "https://it.wikipedia.org/wiki/30_febbraio"
+}
+],
+"03-01": [
+{
+"tipo": "invenzione",
+"anno": 1873,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Remington Arms",
+"motivo": "1º marzo 1873. La E. Remington and Sons inizia la produzione della prima macchina da scrivere da scrivania.",
+"voce": "Remington Arms",
+"fonte": "https://it.wikipedia.org/wiki/Remington_Arms"
+},
+{
+"tipo": "nascita",
+"anno": 1904,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Glenn Miller",
+"motivo": "Il 1º marzo 1904 nasceva Glenn Miller, trombonista, direttore d’orchestra e compositore statunitense.",
+"voce": "Glenn Miller",
+"fonte": "https://it.wikipedia.org/wiki/Glenn_Miller"
+}
+],
+"03-02": [
+{
+"tipo": "invenzione",
+"anno": 1817,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Giovanni Battista Belzoni",
+"motivo": "2 marzo 1817. L’archeologo italiano Giovanni Battista Belzoni scopre l’ingresso della Piramide di Chefren.",
+"voce": "Giovanni Battista Belzoni",
+"fonte": "https://it.wikipedia.org/wiki/Giovanni_Battista_Belzoni"
+},
+{
+"tipo": "evento",
+"anno": 1933,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "King Kong",
+"motivo": "2 marzo 1933. Il film «King Kong» viene presentato per la prima volta a New York.",
+"voce": "King Kong (film 1933)",
+"fonte": "https://it.wikipedia.org/wiki/King_Kong_(film_1933)"
+}
+],
+"03-03": [
+{
+"tipo": "nascita",
+"anno": 1847,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alexander Graham Bell",
+"motivo": "Il 3 marzo 1847 nasceva Alexander Graham Bell, ingegnere, inventore e scienziato britannico.",
+"voce": "Alexander Graham Bell",
+"fonte": "https://it.wikipedia.org/wiki/Alexander_Graham_Bell"
+},
+{
+"tipo": "invenzione",
+"anno": 1972,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Pioneer 10",
+"motivo": "3 marzo 1972. La NASA lancia la sonda spaziale Pioneer 10.",
+"voce": "Pioneer 10",
+"fonte": "https://it.wikipedia.org/wiki/Pioneer_10"
+}
+],
+"03-04": [
+{
+"tipo": "nascita",
+"anno": 1394,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Enrico il Navigatore",
+"motivo": "Il 4 marzo 1394 nasceva Enrico il Navigatore, esploratore portoghese.",
+"voce": "Enrico il Navigatore",
+"fonte": "https://it.wikipedia.org/wiki/Enrico_il_Navigatore"
+},
+{
+"tipo": "conquista",
+"anno": 1917,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Jeannette Rankin",
+"motivo": "4 marzo 1917. Jeannette Rankin del Montana diventa la prima donna a far parte della Camera dei rappresentanti degli Stati Uniti.",
+"voce": "Jeannette Rankin",
+"fonte": "https://it.wikipedia.org/wiki/Jeannette_Rankin"
+}
+],
+"03-05": [
+{
+"tipo": "nascita",
+"anno": 1922,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Pier Paolo Pasolini",
+"motivo": "Il 5 marzo 1922 nasceva Pier Paolo Pasolini, poeta, scrittore e regista italiano.",
+"voce": "Pier Paolo Pasolini",
+"fonte": "https://it.wikipedia.org/wiki/Pier_Paolo_Pasolini"
+},
+{
+"tipo": "nascita",
+"anno": 1910,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Ennio Flaiano",
+"motivo": "Il 5 marzo 1910 nasceva Ennio Flaiano, sceneggiatore, scrittore e giornalista italiano.",
+"voce": "Ennio Flaiano",
+"fonte": "https://it.wikipedia.org/wiki/Ennio_Flaiano"
+}
+],
+"03-06": [
+{
+"tipo": "nascita",
+"anno": 1475,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Michelangelo Buonarroti",
+"motivo": "Il 6 marzo 1475 nasceva Michelangelo Buonarroti, scultore, pittore e architetto italiano.",
+"voce": "Michelangelo Buonarroti",
+"fonte": "https://it.wikipedia.org/wiki/Michelangelo_Buonarroti"
+},
+{
+"tipo": "evento",
+"anno": 1853,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "La traviata",
+"motivo": "6 marzo 1853. «La traviata» di Giuseppe Verdi debutta al Teatro La Fenice di Venezia con uno storico fiasco.",
+"voce": "La traviata",
+"fonte": "https://it.wikipedia.org/wiki/La_traviata"
+}
+],
+"03-07": [
+{
+"tipo": "nascita",
+"anno": 1785,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Alessandro Manzoni",
+"motivo": "Il 7 marzo 1785 nasceva Alessandro Manzoni, scrittore, poeta e drammaturgo italiano.",
+"voce": "Alessandro Manzoni",
+"fonte": "https://it.wikipedia.org/wiki/Alessandro_Manzoni"
+},
+{
+"tipo": "invenzione",
+"anno": 1876,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alexander Graham Bell",
+"motivo": "7 marzo 1876. Alexander Graham Bell ottiene il brevetto per l’invenzione cui dà il nome di «telefono» (brevetto numero 174.464).",
+"voce": "Alexander Graham Bell",
+"fonte": "https://it.wikipedia.org/wiki/Alexander_Graham_Bell"
+}
+],
+"03-08": [
+{
+"tipo": "evento",
+"anno": 1964,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Porta Rosa",
+"motivo": "8 marzo 1964. Negli scavi di Velia, nel Cilento, l’archeologo Mario Napoli scopre la Porta Rosa.",
+"voce": "Porta Rosa",
+"fonte": "https://it.wikipedia.org/wiki/Porta_Rosa"
+}
+],
+"03-09": [
+{
+"tipo": "evento",
+"anno": 1842,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Nabucco",
+"motivo": "9 marzo 1842. Trionfo al Teatro alla Scala di Milano per la prima del «Nabucco» di Giuseppe Verdi.",
+"voce": "Nabucco",
+"fonte": "https://it.wikipedia.org/wiki/Nabucco"
+},
+{
+"tipo": "nascita",
+"anno": 1454,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Amerigo Vespucci",
+"motivo": "Il 9 marzo 1454 nasceva Amerigo Vespucci, navigatore, esploratore e cartografo italiano.",
+"voce": "Amerigo Vespucci",
+"fonte": "https://it.wikipedia.org/wiki/Amerigo_Vespucci"
+},
+{
+"tipo": "nascita",
+"anno": 1934,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Jurij Gagarin",
+"motivo": "Il 9 marzo 1934 nasceva Jurij Gagarin, cosmonauta, aviatore e politico sovietico.",
+"voce": "Jurij Gagarin",
+"fonte": "https://it.wikipedia.org/wiki/Jurij_Gagarin"
+}
+],
+"03-10": [
+{
+"tipo": "evento",
+"anno": 1302,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Dante Alighieri",
+"motivo": "10 marzo 1302. Dante Alighieri viene esiliato da Firenze.",
+"voce": "Dante Alighieri",
+"fonte": "https://it.wikipedia.org/wiki/Dante_Alighieri"
+},
+{
+"tipo": "invenzione",
+"anno": 1977,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "James Elliot",
+"motivo": "10 marzo 1977. L’astronomo James Elliot comunica la scoperta degli anelli di Urano.",
+"voce": "James Elliot",
+"fonte": "https://it.wikipedia.org/wiki/James_Elliot"
+}
+],
+"03-11": [
+{
+"tipo": "evento",
+"anno": 1818,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Mary Shelley",
+"motivo": "11 marzo 1818. Mary Shelley pubblica «Frankenstein».",
+"voce": "Mary Shelley",
+"fonte": "https://it.wikipedia.org/wiki/Mary_Shelley"
+},
+{
+"tipo": "nascita",
+"anno": 1811,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Urbain Le Verrier",
+"motivo": "L’11 marzo 1811 nasceva Urbain Le Verrier, matematico e astronomo francese.",
+"voce": "Urbain Le Verrier",
+"fonte": "https://it.wikipedia.org/wiki/Urbain_Le_Verrier"
+}
+],
+"03-12": [
+{
+"tipo": "invenzione",
+"anno": 1610,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sidereus Nuncius",
+"motivo": "12 marzo 1610. Prima pubblicazione del trattato di astronomia «Sidereus Nuncius», scritto da Galileo Galilei.",
+"voce": "Sidereus Nuncius",
+"fonte": "https://it.wikipedia.org/wiki/Sidereus_Nuncius"
+}
+],
+"03-13": [
+{
+"tipo": "invenzione",
+"anno": 1781,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "William Herschel",
+"motivo": "13 marzo 1781. L’astronomo William Herschel scopre il pianeta Urano.",
+"voce": "William Herschel",
+"fonte": "https://it.wikipedia.org/wiki/William_Herschel"
+},
+{
+"tipo": "invenzione",
+"anno": 1930,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Plutone",
+"motivo": "13 marzo 1930. Comunicata la scoperta del pianeta Plutone.",
+"voce": "Plutone (astronomia)",
+"fonte": "https://it.wikipedia.org/wiki/Plutone_(astronomia)"
+}
+],
+"03-14": [
+{
+"tipo": "evento",
+"anno": 1847,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Macbeth",
+"motivo": "14 marzo 1847. A Firenze va in scena per la prima volta il «Macbeth» di Giuseppe Verdi.",
+"voce": "Macbeth (opera)",
+"fonte": "https://it.wikipedia.org/wiki/Macbeth_(opera)"
+}
+],
+"03-15": [
+{
+"tipo": "invenzione",
+"anno": 1985,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Domain Name System",
+"motivo": "15 marzo 1985. Viene registrato il primo dominio internet, www.symbolics.com.",
+"voce": "Domain Name System",
+"fonte": "https://it.wikipedia.org/wiki/Domain_Name_System"
+},
+{
+"tipo": "evento",
+"anno": 1493,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Primo viaggio di Cristoforo Colombo",
+"motivo": "15 marzo 1493. Giungendo a Palos de la Frontera, Cristoforo Colombo ritorna dal suo primo viaggio nelle Americhe.",
+"voce": "Primo viaggio di Cristoforo Colombo",
+"fonte": "https://it.wikipedia.org/wiki/Primo_viaggio_di_Cristoforo_Colombo"
+}
+],
+"03-16": [
+{
+"tipo": "conquista",
+"anno": 1946,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Nascita della Repubblica Italiana",
+"motivo": "16 marzo 1946. Umberto II firma il decreto che indice il referendum tra monarchia e repubblica.",
+"voce": "Nascita della Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Nascita_della_Repubblica_Italiana"
+},
+{
+"tipo": "evento",
+"anno": 1521,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Ferdinando Magellano",
+"motivo": "16 marzo 1521. Ferdinando Magellano raggiunge le Filippine durante la prima circumnavigazione del globo.",
+"voce": "Ferdinando Magellano",
+"fonte": "https://it.wikipedia.org/wiki/Ferdinando_Magellano"
+}
+],
+"03-17": [
+{
+"tipo": "invenzione",
+"anno": 1852,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "16 Psyche",
+"motivo": "17 marzo 1852. Dall’osservatorio di Capodimonte, a Napoli, Annibale de Gasparis scopre l’asteroide Psyche.",
+"voce": "16 Psyche",
+"fonte": "https://it.wikipedia.org/wiki/16_Psyche"
+}
+],
+"03-18": [
+{
+"tipo": "invenzione",
+"anno": 1965,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Aleksej Archipovič Leonov",
+"motivo": "18 marzo 1965. Il cosmonauta Aleksei Archipovic Leonov lascia per 12 minuti la navetta Voschod 2, diventando la prima persona a camminare nello spazio.",
+"voce": "Aleksej Archipovič Leonov",
+"fonte": "https://it.wikipedia.org/wiki/Aleksej_Archipovi%C4%8D_Leonov"
+},
+{
+"tipo": "nascita",
+"anno": 1858,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Rudolf Diesel",
+"motivo": "Il 18 marzo 1858 nasceva Rudolf Diesel, ingegnere tedesco.",
+"voce": "Rudolf Diesel",
+"fonte": "https://it.wikipedia.org/wiki/Rudolf_Diesel"
+}
+],
+"03-19": [
+{
+"tipo": "simbolo",
+"anno": 1932,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Sydney Harbour Bridge",
+"motivo": "19 marzo 1932. Si inaugura il grande ponte del porto di Sydney.",
+"voce": "Sydney Harbour Bridge",
+"fonte": "https://it.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+}
+],
+"03-20": [
+{
+"tipo": "invenzione",
+"anno": 1800,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Pila di Volta",
+"motivo": "20 marzo 1800. Alessandro Volta rende pubblica l’invenzione della sua pila.",
+"voce": "Pila di Volta",
+"fonte": "https://it.wikipedia.org/wiki/Pila_di_Volta"
+},
+{
+"tipo": "invenzione",
+"anno": 1916,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Relatività generale",
+"motivo": "20 marzo 1916. Albert Einstein pubblica sulla rivista accademica «Annalen der Physik» la sua teoria della relatività generale.",
+"voce": "Relatività generale",
+"fonte": "https://it.wikipedia.org/wiki/Relativit%C3%A0_generale"
+}
+],
+"03-21": [
+{
+"tipo": "evento",
+"anno": 1952,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Alan Freed",
+"motivo": "21 marzo 1952. A Cleveland si tiene quello che è considerato il primo grande concerto di rock and roll.",
+"voce": "Alan Freed",
+"fonte": "https://it.wikipedia.org/wiki/Alan_Freed"
+}
+],
+"03-22": [
+{
+"tipo": "invenzione",
+"anno": 1960,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Laser",
+"motivo": "22 marzo 1960. Arthur Schawlow e Charles Townes ottengono il brevetto del laser.",
+"voce": "Laser",
+"fonte": "https://it.wikipedia.org/wiki/Laser"
+}
+],
+"03-23": [
+{
+"tipo": "invenzione",
+"anno": 1965,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Gemini 3",
+"motivo": "23 marzo 1965. La NASA lancia Gemini 3, il primo velivolo spaziale USA in grado di trasportare due persone: l’equipaggio è formato da Gus Grissom e John W. Young.",
+"voce": "Gemini 3",
+"fonte": "https://it.wikipedia.org/wiki/Gemini_3"
+}
+],
+"03-24": [
+{
+"tipo": "evento",
+"anno": 1721,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Concerti brandeburghesi",
+"motivo": "24 marzo 1721. Johann Sebastian Bach dedica al margravio di Brandeburgo sei concerti, i futuri «Concerti brandeburghesi».",
+"voce": "Concerti brandeburghesi",
+"fonte": "https://it.wikipedia.org/wiki/Concerti_brandeburghesi"
+}
+],
+"03-25": [
+{
+"tipo": "conquista",
+"anno": 1957,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Trattati di Roma",
+"motivo": "25 marzo 1957. A Roma sei Paesi firmano i trattati da cui nascerà l’Unione europea.",
+"voce": "Trattati di Roma",
+"fonte": "https://it.wikipedia.org/wiki/Trattati_di_Roma"
+}
+],
+"03-26": [
+{
+"tipo": "evento",
+"anno": 1923,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Autostrada dei Laghi",
+"motivo": "26 marzo 1923. L’Italia inizia la costruzione di quella che sarà la prima autostrada del mondo, la Milano-Laghi.",
+"voce": "Autostrada dei Laghi",
+"fonte": "https://it.wikipedia.org/wiki/Autostrada_dei_Laghi"
+},
+{
+"tipo": "evento",
+"anno": 1927,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Mille Miglia 1927",
+"motivo": "26 marzo 1927. Prende il via la prima Mille Miglia tra Brescia, Ferrara e Roma.",
+"voce": "Mille Miglia 1927",
+"fonte": "https://it.wikipedia.org/wiki/Mille_Miglia_1927"
+}
+],
+"03-27": [
+{
+"tipo": "evento",
+"anno": 1975,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Fantozzi",
+"motivo": "27 marzo 1975. Esce nei cinema italiani il primo film di «Fantozzi».",
+"voce": "Fantozzi (film)",
+"fonte": "https://it.wikipedia.org/wiki/Fantozzi_(film)"
+}
+],
+"03-28": [
+{
+"tipo": "evento",
+"anno": 1868,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Magenta",
+"motivo": "28 marzo 1868. La nave «Magenta» rientra a Napoli dopo il giro del mondo, il primo della Marina italiana.",
+"voce": "Magenta (pirocorvetta)",
+"fonte": "https://it.wikipedia.org/wiki/Magenta_(pirocorvetta)"
+},
+{
+"tipo": "evento",
+"anno": 1910,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Idrovolante",
+"motivo": "28 marzo 1910. Presso Martigues (Francia) Louis Paulhan diventa il primo uomo a volare su un idrovolante, ideato da Henri Fabre.",
+"voce": "Idrovolante",
+"fonte": "https://it.wikipedia.org/wiki/Idrovolante"
+}
+],
+"03-29": [
+{
+"tipo": "evento",
+"anno": 1795,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Ludwig van Beethoven",
+"motivo": "29 marzo 1795. A Vienna Ludwig van Beethoven, a 24 anni, suona in pubblico un suo concerto per pianoforte.",
+"voce": "Ludwig van Beethoven",
+"fonte": "https://it.wikipedia.org/wiki/Ludwig_van_Beethoven"
+}
+],
+"03-30": [
+{
+"tipo": "nascita",
+"anno": 1853,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Vincent van Gogh",
+"motivo": "Il 30 marzo 1853 nasceva Vincent van Gogh, pittore olandese.",
+"voce": "Vincent van Gogh",
+"fonte": "https://it.wikipedia.org/wiki/Vincent_van_Gogh"
+},
+{
+"tipo": "nascita",
+"anno": 1746,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Francisco Goya",
+"motivo": "Il 30 marzo 1746 nasceva Francisco Goya, pittore e incisore spagnolo.",
+"voce": "Francisco Goya",
+"fonte": "https://it.wikipedia.org/wiki/Francisco_Goya"
+},
+{
+"tipo": "invenzione",
+"anno": 1858,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Matita",
+"motivo": "30 marzo 1858. Hyman Lipman brevetta un tipo di matita dotata al suo fondo di una gommina per cancellare.",
+"voce": "Matita",
+"fonte": "https://it.wikipedia.org/wiki/Matita"
+}
+],
+"03-31": [
+{
+"tipo": "nascita",
+"anno": 1685,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Johann Sebastian Bach",
+"motivo": "Il 31 marzo 1685 nasceva Johann Sebastian Bach, compositore e musicista tedesco.",
+"voce": "Johann Sebastian Bach",
+"fonte": "https://it.wikipedia.org/wiki/Johann_Sebastian_Bach"
+},
+{
+"tipo": "invenzione",
+"anno": 1966,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Luna 10",
+"motivo": "31 marzo 1966. L’Unione Sovietica lancia Luna 10, il primo velivolo spaziale ad entrare nell’orbita lunare.",
+"voce": "Luna 10",
+"fonte": "https://it.wikipedia.org/wiki/Luna_10"
+}
+],
+"04-01": [
+{
+"tipo": "invenzione",
+"anno": 1960,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "TIROS-1",
+"motivo": "1º aprile 1960. Viene lanciato TIROS-1, il primo satellite meteorologico riuscito.",
+"voce": "TIROS-1",
+"fonte": "https://it.wikipedia.org/wiki/TIROS-1"
+}
+],
+"04-02": [
+{
+"tipo": "evento",
+"anno": 1902,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Sala cinematografica",
+"motivo": "2 aprile 1902. A Los Angeles apre l’Electric Theatre, una delle prime sale nate solo per il cinema.",
+"voce": "Sala cinematografica",
+"fonte": "https://it.wikipedia.org/wiki/Sala_cinematografica"
+}
+],
+"04-03": [
+{
+"tipo": "invenzione",
+"anno": 1973,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Martin Cooper",
+"motivo": "3 aprile 1973. Martin Cooper effettua la prima telefonata con un telefono cellulare portatile.",
+"voce": "Martin Cooper",
+"fonte": "https://it.wikipedia.org/wiki/Martin_Cooper"
+},
+{
+"tipo": "evento",
+"anno": 1860,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Pony express",
+"motivo": "3 aprile 1860. Stati Uniti d’America: partenza della prima corsa di un «pony express» da St. Joseph, Missouri a Sacramento, California; sarà completata il 13 aprile.",
+"voce": "Pony express",
+"fonte": "https://it.wikipedia.org/wiki/Pony_express"
+}
+],
+"04-04": [
+{
+"tipo": "evento",
+"anno": 1877,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Mefistofele",
+"motivo": "4 aprile 1877. Al Teatro Apollo di Roma si mette in scena l’opera lirica «Mefistofele» di Arrigo Boito, grande successo dopo il clamoroso fiasco del 5 marzo a Milano.",
+"voce": "Mefistofele (opera)",
+"fonte": "https://it.wikipedia.org/wiki/Mefistofele_(opera)"
+},
+{
+"tipo": "simbolo",
+"anno": 1973,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "World Trade Center",
+"motivo": "4 aprile 1973. A New York si inaugura il World Trade Center, con le Torri Gemelle di Minoru Yamasaki.",
+"voce": "World Trade Center",
+"fonte": "https://it.wikipedia.org/wiki/World_Trade_Center"
+}
+],
+"04-05": [
+{
+"tipo": "nascita",
+"anno": 1801,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Vincenzo Gioberti",
+"motivo": "Il 5 aprile 1801 nasceva Vincenzo Gioberti, presbitero e filosofo italiano.",
+"voce": "Vincenzo Gioberti",
+"fonte": "https://it.wikipedia.org/wiki/Vincenzo_Gioberti"
+},
+{
+"tipo": "invenzione",
+"anno": 1853,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Asteroide",
+"motivo": "5 aprile 1853. Annibale de Gasparis, astronomo e matematico italiano, scopre l’asteroide 24 Themis.",
+"voce": "Asteroide",
+"fonte": "https://it.wikipedia.org/wiki/Asteroide"
+}
+],
+"04-06": [
+{
+"tipo": "evento",
+"anno": 1327,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Francesco Petrarca",
+"motivo": "6 aprile 1327. Ad Avignone Francesco Petrarca vede per la prima volta Laura, la donna del «Canzoniere».",
+"voce": "Francesco Petrarca",
+"fonte": "https://it.wikipedia.org/wiki/Francesco_Petrarca"
+},
+{
+"tipo": "nascita",
+"anno": 1725,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Pasquale Paoli",
+"motivo": "Il 6 aprile 1725 nasceva Pasquale Paoli, politico, patriota e militare italiano.",
+"voce": "Pasquale Paoli",
+"fonte": "https://it.wikipedia.org/wiki/Pasquale_Paoli"
+}
+],
+"04-07": [
+{
+"tipo": "simbolo",
+"anno": 1300,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Divina Commedia",
+"motivo": "7 aprile 1300. Secondo una tradizione, comincia il viaggio di Dante nella «Divina Commedia».",
+"voce": "Divina Commedia",
+"fonte": "https://it.wikipedia.org/wiki/Divina_Commedia"
+},
+{
+"tipo": "invenzione",
+"anno": 1969,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Request for comments",
+"motivo": "7 aprile 1969. Esce il primo RFC, il documento che segna la nascita simbolica di Internet.",
+"voce": "Request for comments",
+"fonte": "https://it.wikipedia.org/wiki/Request_for_comments"
+}
+],
+"04-08": [
+{
+"tipo": "evento",
+"anno": 1876,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "La Gioconda",
+"motivo": "8 aprile 1876. Al Teatro alla Scala di Milano si tiene la prima de «La Gioconda» di Amilcare Ponchielli, su libretto di Arrigo Boito.",
+"voce": "La Gioconda",
+"fonte": "https://it.wikipedia.org/wiki/La_Gioconda"
+},
+{
+"tipo": "evento",
+"anno": 1820,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Venere di Milo",
+"motivo": "8 aprile 1820. La Venere di Milo viene scoperta sull’isola di Milos.",
+"voce": "Venere di Milo",
+"fonte": "https://it.wikipedia.org/wiki/Venere_di_Milo"
+}
+],
+"04-09": [
+{
+"tipo": "nascita",
+"anno": 1821,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Charles Baudelaire",
+"motivo": "Il 9 aprile 1821 nasceva Charles Baudelaire, poeta, scrittore e critico letterario francese.",
+"voce": "Charles Baudelaire",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Baudelaire"
+},
+{
+"tipo": "evento",
+"anno": 1742,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Messiah",
+"motivo": "9 aprile 1742. A Dublino viene rappresentato per la prima volta l’oratorio «Messiah» di Georg Friedrich Händel.",
+"voce": "Messiah",
+"fonte": "https://it.wikipedia.org/wiki/Messiah"
+}
+],
+"04-10": [
+{
+"tipo": "invenzione",
+"anno": 1849,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Walter Hunt",
+"motivo": "10 aprile 1849. Walter Hunt inventa la spilla di sicurezza.",
+"voce": "Walter Hunt",
+"fonte": "https://it.wikipedia.org/wiki/Walter_Hunt"
+},
+{
+"tipo": "nascita",
+"anno": 1920,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Nilde Iotti",
+"motivo": "Il 10 aprile 1920 nasceva Nilde Iotti, politica e partigiana italiana.",
+"voce": "Nilde Iotti",
+"fonte": "https://it.wikipedia.org/wiki/Nilde_Iotti"
+},
+{
+"tipo": "simbolo",
+"anno": 1912,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "RMS Titanic",
+"motivo": "10 aprile 1912. Il transatlantico RMS «Titanic» salpa dal porto di Southampton, iniziando il suo fatale viaggio inaugurale.",
+"voce": "RMS Titanic",
+"fonte": "https://it.wikipedia.org/wiki/RMS_Titanic"
+}
+],
+"04-11": [
+{
+"tipo": "nascita",
+"anno": 1901,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Adriano Olivetti",
+"motivo": "L’11 aprile 1901 nasceva Adriano Olivetti, imprenditore, ingegnere e politico italiano.",
+"voce": "Adriano Olivetti",
+"fonte": "https://it.wikipedia.org/wiki/Adriano_Olivetti"
+},
+{
+"tipo": "evento",
+"anno": 1888,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Concertgebouw",
+"motivo": "11 aprile 1888. Viene inaugurata la sala da concerto Concertgebouw ad Amsterdam.",
+"voce": "Concertgebouw",
+"fonte": "https://it.wikipedia.org/wiki/Concertgebouw"
+}
+],
+"04-12": [
+{
+"tipo": "invenzione",
+"anno": 1849,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "10 Hygiea",
+"motivo": "12 aprile 1849. Annibale de Gasparis scopre Igea, uno dei più grandi asteroidi del Sistema solare.",
+"voce": "10 Hygiea",
+"fonte": "https://it.wikipedia.org/wiki/10_Hygiea"
+}
+],
+"04-13": [
+{
+"tipo": "evento",
+"anno": 1361,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Università degli Studi di Pavia",
+"motivo": "13 aprile 1361. Nasce l’Università di Pavia, con un decreto dell’imperatore Carlo IV.",
+"voce": "Università degli Studi di Pavia",
+"fonte": "https://it.wikipedia.org/wiki/Universit%C3%A0_degli_Studi_di_Pavia"
+}
+],
+"04-14": [
+{
+"tipo": "nascita",
+"anno": 1629,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Christiaan Huygens",
+"motivo": "Il 14 aprile 1629 nasceva Christiaan Huygens, matematico, astronomo e fisico olandese.",
+"voce": "Christiaan Huygens",
+"fonte": "https://it.wikipedia.org/wiki/Christiaan_Huygens"
+},
+{
+"tipo": "invenzione",
+"anno": 1894,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Kinetoscopio",
+"motivo": "14 aprile 1894. USA: Thomas Alva Edison effettua una dimostrazione del cinetoscopio, apparecchio precursore di un proiettore cinematografico.",
+"voce": "Kinetoscopio",
+"fonte": "https://it.wikipedia.org/wiki/Kinetoscopio"
+}
+],
+"04-15": [
+{
+"tipo": "nascita",
+"anno": 1452,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Leonardo da Vinci",
+"motivo": "Il 15 aprile 1452 nasceva Leonardo da Vinci, scienziato, inventore e artista italiano.",
+"voce": "Leonardo da Vinci",
+"fonte": "https://it.wikipedia.org/wiki/Leonardo_da_Vinci"
+}
+],
+"04-16": [
+{
+"tipo": "nascita",
+"anno": 1889,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Charlie Chaplin",
+"motivo": "Il 16 aprile 1889 nasceva Charlie Chaplin, attore, comico e regista britannico.",
+"voce": "Charlie Chaplin",
+"fonte": "https://it.wikipedia.org/wiki/Charlie_Chaplin"
+},
+{
+"tipo": "evento",
+"anno": 1914,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Teatro greco di Siracusa",
+"motivo": "16 aprile 1914. A Siracusa va in scena «Agamennone» di Eschilo: rinasce il teatro classico al Teatro greco.",
+"voce": "Teatro greco di Siracusa",
+"fonte": "https://it.wikipedia.org/wiki/Teatro_greco_di_Siracusa"
+},
+{
+"tipo": "nascita",
+"anno": 1867,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Wilbur Wright",
+"motivo": "Il 16 aprile 1867 nasceva Wilbur Wright, pioniere dell’aviazione con il fratello Orville.",
+"voce": "Fratelli Wright",
+"fonte": "https://it.wikipedia.org/wiki/Fratelli_Wright"
+}
+],
+"04-17": [
+{
+"tipo": "nascita",
+"anno": 1885,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Karen Blixen",
+"motivo": "Il 17 aprile 1885 nasceva Karen Blixen, scrittrice danese.",
+"voce": "Karen Blixen",
+"fonte": "https://it.wikipedia.org/wiki/Karen_Blixen"
+},
+{
+"tipo": "evento",
+"anno": 1924,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Metro-Goldwyn-Mayer",
+"motivo": "17 aprile 1924. Viene fondata la casa di produzione cinematografica statunitense Metro-Goldwyn-Mayer (MGM).",
+"voce": "Metro-Goldwyn-Mayer",
+"fonte": "https://it.wikipedia.org/wiki/Metro-Goldwyn-Mayer"
+}
+],
+"04-18": [
+{
+"tipo": "evento",
+"anno": 1948,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Elezioni politiche in Italia del 1948",
+"motivo": "18 aprile 1948. In Italia si vota per il primo Parlamento della Repubblica.",
+"voce": "Elezioni politiche in Italia del 1948",
+"fonte": "https://it.wikipedia.org/wiki/Elezioni_politiche_in_Italia_del_1948"
+}
+],
+"04-19": [
+{
+"tipo": "evento",
+"anno": 1987,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "I Simpson",
+"motivo": "19 aprile 1987. La famiglia de «I Simpson» fa la sua prima apparizione con un cortometraggio animato intitolato «Good Night» e trasmesso all’interno del «Tracey Ullman Show».",
+"voce": "I Simpson",
+"fonte": "https://it.wikipedia.org/wiki/I_Simpson"
+},
+{
+"tipo": "nascita",
+"anno": 1785,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Karl Drais",
+"motivo": "Il 19 aprile 1785 nasceva Karl Drais, inventore tedesco.",
+"voce": "Karl Drais",
+"fonte": "https://it.wikipedia.org/wiki/Karl_Drais"
+}
+],
+"04-20": [
+{
+"tipo": "invenzione",
+"anno": 1972,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Apollo 16",
+"motivo": "20 aprile 1972. L’Apollo 16 si posa sulla superficie della Luna.",
+"voce": "Apollo 16",
+"fonte": "https://it.wikipedia.org/wiki/Apollo_16"
+},
+{
+"tipo": "evento",
+"anno": 1865,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Banca Popolare di Bologna e Ferrara",
+"motivo": "20 aprile 1865. Viene fondata a Bologna la Banca Popolare di Credito, prima banca popolare italiana.",
+"voce": "Banca Popolare di Bologna e Ferrara",
+"fonte": "https://it.wikipedia.org/wiki/Banca_Popolare_di_Bologna_e_Ferrara"
+}
+],
+"04-21": [
+{
+"tipo": "evento",
+"anno": 1900,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Salone dell’automobile di Torino",
+"motivo": "21 aprile 1900. A Torino si apre il primo Salone dell’automobile.",
+"voce": "Salone dell'automobile di Torino",
+"fonte": "https://it.wikipedia.org/wiki/Salone_dell%27automobile_di_Torino"
+}
+],
+"04-22": [
+{
+"tipo": "evento",
+"anno": 1516,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Orlando furioso",
+"motivo": "22 aprile 1516. A Ferrara esce la prima edizione dell’«Orlando furioso» di Ludovico Ariosto.",
+"voce": "Orlando furioso",
+"fonte": "https://it.wikipedia.org/wiki/Orlando_furioso"
+}
+],
+"04-23": [
+{
+"tipo": "evento",
+"anno": 2005,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "YouTube",
+"motivo": "23 aprile 2005. Viene caricato il primo video su YouTube.",
+"voce": "YouTube",
+"fonte": "https://it.wikipedia.org/wiki/YouTube"
+}
+],
+"04-24": [
+{
+"tipo": "evento",
+"anno": 1704,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Giornale",
+"motivo": "24 aprile 1704. Nord America: viene pubblicato il primo giornale delle Tredici colonie, il «Boston, Massachusetts – News-Letter».",
+"voce": "Giornale",
+"fonte": "https://it.wikipedia.org/wiki/Giornale"
+}
+],
+"04-25": [
+{
+"tipo": "evento",
+"anno": 1719,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Robinson Crusoe",
+"motivo": "25 aprile 1719. Esce in Inghilterra il romanzo «Robinson Crusoe» di Daniel Defoe.",
+"voce": "Robinson Crusoe",
+"fonte": "https://it.wikipedia.org/wiki/Robinson_Crusoe"
+}
+],
+"04-26": [
+{
+"tipo": "nascita",
+"anno": 1798,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Eugène Delacroix",
+"motivo": "Il 26 aprile 1798 nasceva Eugène Delacroix, artista e pittore francese.",
+"voce": "Eugène Delacroix",
+"fonte": "https://it.wikipedia.org/wiki/Eug%C3%A8ne_Delacroix"
+},
+{
+"tipo": "tragedia",
+"anno": 1478,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Congiura dei Pazzi",
+"motivo": "26 aprile 1478. Firenze, Congiura dei Pazzi contro Lorenzo de’ Medici: Giuliano, il fratello del «Magnifico», viene ucciso nella cattedrale di Santa Maria del Fiore.",
+"voce": "Congiura dei Pazzi",
+"fonte": "https://it.wikipedia.org/wiki/Congiura_dei_Pazzi"
+}
+],
+"04-27": [
+{
+"tipo": "nascita",
+"anno": 1791,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Samuel Morse",
+"motivo": "Il 27 aprile 1791 nasceva Samuel Morse, pittore, inventore e storico statunitense.",
+"voce": "Samuel Morse",
+"fonte": "https://it.wikipedia.org/wiki/Samuel_Morse"
+},
+{
+"tipo": "invenzione",
+"anno": 2005,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Airbus A380",
+"motivo": "27 aprile 2005. L’Airbus A380 effettua il suo primo volo da Tolosa.",
+"voce": "Airbus A380",
+"fonte": "https://it.wikipedia.org/wiki/Airbus_A380"
+}
+],
+"04-28": [
+{
+"tipo": "evento",
+"anno": 1140,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Cappella Palatina",
+"motivo": "28 aprile 1140. Consacrazione della Cappella Palatina del Palazzo Reale di Palermo.",
+"voce": "Cappella Palatina (Palermo)",
+"fonte": "https://it.wikipedia.org/wiki/Cappella_Palatina_(Palermo)"
+},
+{
+"tipo": "nascita",
+"anno": 1926,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Harper Lee",
+"motivo": "Il 28 aprile 1926 nasceva Harper Lee, scrittrice statunitense.",
+"voce": "Harper Lee",
+"fonte": "https://it.wikipedia.org/wiki/Harper_Lee"
+}
+],
+"04-29": [
+{
+"tipo": "evento",
+"anno": 1955,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giovanni Gronchi",
+"motivo": "29 aprile 1955. Giovanni Gronchi viene eletto presidente della Repubblica.",
+"voce": "Giovanni Gronchi",
+"fonte": "https://it.wikipedia.org/wiki/Giovanni_Gronchi"
+}
+],
+"04-30": [
+{
+"tipo": "evento",
+"anno": 1789,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "George Washington",
+"motivo": "30 aprile 1789. A New York George Washington giura come primo presidente degli Stati Uniti.",
+"voce": "George Washington",
+"fonte": "https://it.wikipedia.org/wiki/George_Washington"
+}
+],
+"05-01": [
+{
+"tipo": "evento",
+"anno": 1786,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Le nozze di Figaro",
+"motivo": "1º maggio 1786. A Vienna vanno in scena per la prima volta «Le nozze di Figaro» di Mozart.",
+"voce": "Le nozze di Figaro",
+"fonte": "https://it.wikipedia.org/wiki/Le_nozze_di_Figaro"
+}
+],
+"05-02": [
+{
+"tipo": "simbolo",
+"anno": 1969,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Queen Elizabeth 2",
+"motivo": "2 maggio 1969. Il transatlantico britannico «Queen Elizabeth 2» parte per il suo viaggio inaugurale verso New York.",
+"voce": "Queen Elizabeth 2",
+"fonte": "https://it.wikipedia.org/wiki/Queen_Elizabeth_2"
+},
+{
+"tipo": "evento",
+"anno": 1868,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Azione Cattolica",
+"motivo": "2 maggio 1868. Pio IX approva lo statuto della Gioventù cattolica italiana, futura Azione Cattolica.",
+"voce": "Azione Cattolica",
+"fonte": "https://it.wikipedia.org/wiki/Azione_Cattolica"
+}
+],
+"05-03": [
+{
+"tipo": "conquista",
+"anno": 1791,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Costituzione polacca di maggio",
+"motivo": "3 maggio 1791. La Polonia approva una delle prime costituzioni scritte moderne d’Europa.",
+"voce": "Costituzione polacca di maggio",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_polacca_di_maggio"
+}
+],
+"05-04": [
+{
+"tipo": "evento",
+"anno": 1979,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Margaret Thatcher",
+"motivo": "4 maggio 1979. Margaret Thatcher è la prima donna a diventare primo ministro del Regno Unito.",
+"voce": "Margaret Thatcher",
+"fonte": "https://it.wikipedia.org/wiki/Margaret_Thatcher"
+}
+],
+"05-05": [
+{
+"tipo": "simbolo",
+"anno": 1948,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Emblema della Repubblica Italiana",
+"motivo": "5 maggio 1948. La Repubblica Italiana adotta il suo emblema, con la stella, l’ingranaggio, l’ulivo e la quercia.",
+"voce": "Emblema della Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Emblema_della_Repubblica_Italiana"
+},
+{
+"tipo": "nascita",
+"anno": 1864,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Nellie Bly",
+"motivo": "Il 5 maggio 1864 nasceva Nellie Bly, giornalista e scrittrice statunitense.",
+"voce": "Nellie Bly",
+"fonte": "https://it.wikipedia.org/wiki/Nellie_Bly"
+}
+],
+"05-06": [
+{
+"tipo": "nascita",
+"anno": 1856,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sigmund Freud",
+"motivo": "Il 6 maggio 1856 nasceva Sigmund Freud, neurologo, psicoanalista e filosofo austriaco.",
+"voce": "Sigmund Freud",
+"fonte": "https://it.wikipedia.org/wiki/Sigmund_Freud"
+},
+{
+"tipo": "invenzione",
+"anno": 1851,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Frigorifero",
+"motivo": "6 maggio 1851. Viene brevettato il frigorifero.",
+"voce": "Frigorifero",
+"fonte": "https://it.wikipedia.org/wiki/Frigorifero"
+}
+],
+"05-07": [
+{
+"tipo": "evento",
+"anno": 1824,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Sinfonia n. 9",
+"motivo": "7 maggio 1824. Per la prima volta viene eseguita la «Nona sinfonia» di Ludwig van Beethoven, alla Porta di Carinzia a Vienna.",
+"voce": "Sinfonia n. 9 (Beethoven)",
+"fonte": "https://it.wikipedia.org/wiki/Sinfonia_n._9_(Beethoven)"
+},
+{
+"tipo": "nascita",
+"anno": 1840,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Pëtr Il’ič Čajkovskij",
+"motivo": "Il 7 maggio 1840 nasceva Pëtr Il’ič Čajkovskij, compositore russo.",
+"voce": "Pëtr Il'ič Čajkovskij",
+"fonte": "https://it.wikipedia.org/wiki/P%C3%ABtr_Il%27i%C4%8D_%C4%8Cajkovskij"
+}
+],
+"05-08": [
+{
+"tipo": "conquista",
+"anno": 1996,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione del Sudafrica",
+"motivo": "8 maggio 1996. In Sudafrica l’Assemblea costituente approva la nuova Costituzione.",
+"voce": "Costituzione del Sudafrica",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_del_Sudafrica"
+}
+],
+"05-09": [
+{
+"tipo": "evento",
+"anno": 1921,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Sei personaggi in cerca d’autore",
+"motivo": "9 maggio 1921. A Roma debutta «Sei personaggi in cerca d’autore» di Luigi Pirandello.",
+"voce": "Sei personaggi in cerca d'autore",
+"fonte": "https://it.wikipedia.org/wiki/Sei_personaggi_in_cerca_d%27autore"
+}
+],
+"05-10": [
+{
+"tipo": "evento",
+"anno": 1534,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Jacques Cartier",
+"motivo": "10 maggio 1534. Jacques Cartier scopre Terranova.",
+"voce": "Jacques Cartier",
+"fonte": "https://it.wikipedia.org/wiki/Jacques_Cartier"
+},
+{
+"tipo": "evento",
+"anno": 1503,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Cristoforo Colombo",
+"motivo": "10 maggio 1503. Cristoforo Colombo scopre le Isole Cayman e le battezza «Las Tortugas» a causa delle numerose tartarughe marine che vi sono presenti.",
+"voce": "Cristoforo Colombo",
+"fonte": "https://it.wikipedia.org/wiki/Cristoforo_Colombo"
+}
+],
+"05-11": [
+{
+"tipo": "invenzione",
+"anno": 1916,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Relatività generale",
+"motivo": "11 maggio 1916. Esce l’articolo in cui Albert Einstein espone la teoria della relatività generale.",
+"voce": "Relatività generale",
+"fonte": "https://it.wikipedia.org/wiki/Relativit%C3%A0_generale"
+}
+],
+"05-12": [
+{
+"tipo": "evento",
+"anno": 1832,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "L’elisir d’amore",
+"motivo": "12 maggio 1832. Al Teatro della Cannobiana di Milano prima rappresentazione de «L’elisir d’amore» di Gaetano Donizetti.",
+"voce": "L'elisir d'amore",
+"fonte": "https://it.wikipedia.org/wiki/L%27elisir_d%27amore"
+},
+{
+"tipo": "evento",
+"anno": 1797,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Repubblica di Venezia",
+"motivo": "12 maggio 1797. Il Maggior Consiglio di Venezia abdica e la città viene consegnata a Napoleone Bonaparte; l’ultimo doge Ludovico Manin è costretto ad abdicare.",
+"voce": "Repubblica di Venezia",
+"fonte": "https://it.wikipedia.org/wiki/Repubblica_di_Venezia"
+}
+],
+"05-13": [
+{
+"tipo": "invenzione",
+"anno": 1897,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Guglielmo Marconi",
+"motivo": "13 maggio 1897. Guglielmo Marconi invia il primo messaggio radio della storia.",
+"voce": "Guglielmo Marconi",
+"fonte": "https://it.wikipedia.org/wiki/Guglielmo_Marconi"
+},
+{
+"tipo": "conquista",
+"anno": 1978,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Legge Basaglia",
+"motivo": "13 maggio 1978. In Italia entra in vigore la «Legge Basaglia», che abolisce i manicomi.",
+"voce": "Legge Basaglia",
+"fonte": "https://it.wikipedia.org/wiki/Legge_Basaglia"
+}
+],
+"05-14": [
+{
+"tipo": "invenzione",
+"anno": 1973,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Skylab",
+"motivo": "14 maggio 1973. Viene lanciata «Skylab», la prima stazione spaziale degli USA.",
+"voce": "Skylab",
+"fonte": "https://it.wikipedia.org/wiki/Skylab"
+},
+{
+"tipo": "conquista",
+"anno": 1787,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione degli Stati Uniti d’America",
+"motivo": "14 maggio 1787. Filadelfia: i delegati iniziano a riunirsi per scrivere una nuova costituzione per gli Stati Uniti d’America.",
+"voce": "Costituzione degli Stati Uniti d'America",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_degli_Stati_Uniti_d%27America"
+}
+],
+"05-15": [
+{
+"tipo": "nascita",
+"anno": 1859,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Pierre Curie",
+"motivo": "Il 15 maggio 1859 nasceva Pierre Curie, fisico e matematico francese.",
+"voce": "Pierre Curie",
+"fonte": "https://it.wikipedia.org/wiki/Pierre_Curie"
+},
+{
+"tipo": "simbolo",
+"anno": 1939,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Fiat Mirafiori",
+"motivo": "15 maggio 1939. Viene inaugurato a Torino lo stabilimento Fiat Mirafiori.",
+"voce": "Fiat Mirafiori",
+"fonte": "https://it.wikipedia.org/wiki/Fiat_Mirafiori"
+}
+],
+"05-16": [
+{
+"tipo": "evento",
+"anno": 1897,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Teatro Massimo Vittorio Emanuele",
+"motivo": "16 maggio 1897. Inaugurazione del Teatro Massimo di Palermo con il «Falstaff» di Giuseppe Verdi.",
+"voce": "Teatro Massimo Vittorio Emanuele",
+"fonte": "https://it.wikipedia.org/wiki/Teatro_Massimo_Vittorio_Emanuele"
+},
+{
+"tipo": "evento",
+"anno": 1792,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Gran Teatro La Fenice",
+"motivo": "16 maggio 1792. Inaugurazione del Gran Teatro la Fenice di Venezia con l’opera di Giovanni Paisiello «I giuochi d’Agrigento».",
+"voce": "Gran Teatro La Fenice",
+"fonte": "https://it.wikipedia.org/wiki/Gran_Teatro_La_Fenice"
+},
+{
+"tipo": "invenzione",
+"anno": 1884,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Angelo Moriondo",
+"motivo": "16 maggio 1884. Angelo Moriondo deposita il brevetto per la macchina del caffè espresso.",
+"voce": "Angelo Moriondo",
+"fonte": "https://it.wikipedia.org/wiki/Angelo_Moriondo"
+}
+],
+"05-17": [
+{
+"tipo": "evento",
+"anno": 1969,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Venera 5 e 6",
+"motivo": "17 maggio 1969. Programma Venera: il Venera 6 sovietico inizia la discesa nell’atmosfera di Venere riuscendo a inviare dei dati prima di venire schiacciato dalla pressione.",
+"voce": "Venera 5 e 6",
+"fonte": "https://it.wikipedia.org/wiki/Venera_5_e_6"
+},
+{
+"tipo": "evento",
+"anno": 1673,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Louis Jolliet",
+"motivo": "17 maggio 1673. Louis Jolliet e Jacques Marquette iniziano l’esplorazione del fiume Mississippi.",
+"voce": "Louis Jolliet",
+"fonte": "https://it.wikipedia.org/wiki/Louis_Jolliet"
+}
+],
+"05-18": [
+{
+"tipo": "conquista",
+"anno": 1953,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Jacqueline Cochran",
+"motivo": "18 maggio 1953. Jacqueline Cochran è la prima donna a superare in volo la barriera del suono.",
+"voce": "Jacqueline Cochran",
+"fonte": "https://it.wikipedia.org/wiki/Jacqueline_Cochran"
+}
+],
+"05-19": [
+{
+"tipo": "evento",
+"anno": 1802,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Napoleone Bonaparte",
+"motivo": "19 maggio 1802. Il primo console Napoleone Bonaparte istituisce la «Légion d’Honneur».",
+"voce": "Napoleone Bonaparte",
+"fonte": "https://it.wikipedia.org/wiki/Napoleone_Bonaparte"
+}
+],
+"05-20": [
+{
+"tipo": "conquista",
+"anno": 1970,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Statuto dei lavoratori",
+"motivo": "20 maggio 1970. In Italia viene promulgato lo Statuto dei lavoratori.",
+"voce": "Statuto dei lavoratori",
+"fonte": "https://it.wikipedia.org/wiki/Statuto_dei_lavoratori"
+},
+{
+"tipo": "evento",
+"anno": 1570,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Abraham Ortelius",
+"motivo": "20 maggio 1570. Ad Anversa Abraham Ortelius pubblica quello che è considerato il primo atlante moderno.",
+"voce": "Abraham Ortelius",
+"fonte": "https://it.wikipedia.org/wiki/Abraham_Ortelius"
+}
+],
+"05-21": [
+{
+"tipo": "invenzione",
+"anno": 1927,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Charles Lindbergh",
+"motivo": "21 maggio 1927. Charles Lindbergh completa il primo volo transatlantico senza scalo in solitaria.",
+"voce": "Charles Lindbergh",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Lindbergh"
+},
+{
+"tipo": "invenzione",
+"anno": 1845,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Thomas Hancock",
+"motivo": "21 maggio 1845. In Inghilterra, Thomas Hancock brevetta la gomma vulcanizzata, migliorando il processo conosciuto da secoli dai Nativi americani.",
+"voce": "Thomas Hancock",
+"fonte": "https://it.wikipedia.org/wiki/Thomas_Hancock"
+}
+],
+"05-22": [
+{
+"tipo": "conquista",
+"anno": 1848,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Martinica",
+"motivo": "22 maggio 1848. In Martinica viene abolita la schiavitù.",
+"voce": "Martinica",
+"fonte": "https://it.wikipedia.org/wiki/Martinica"
+}
+],
+"05-23": [
+{
+"tipo": "simbolo",
+"anno": 1099,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Duomo di Modena",
+"motivo": "23 maggio 1099. Comincia la costruzione del Duomo di Modena.",
+"voce": "Duomo di Modena",
+"fonte": "https://it.wikipedia.org/wiki/Duomo_di_Modena"
+}
+],
+"05-24": [
+{
+"tipo": "invenzione",
+"anno": 1844,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Codice Morse",
+"motivo": "24 maggio 1844. Parte il primo messaggio telegrafico in codice Morse: «What hath God wrought».",
+"voce": "Codice Morse",
+"fonte": "https://it.wikipedia.org/wiki/Codice_Morse"
+},
+{
+"tipo": "evento",
+"anno": 1671,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Le furberie di Scapino",
+"motivo": "24 maggio 1671. Viene rappresentata per la prima volta al Palais-Royal di Parigi la commedia «Les fourberies de Scapin» di Molière.",
+"voce": "Le furberie di Scapino",
+"fonte": "https://it.wikipedia.org/wiki/Le_furberie_di_Scapino"
+}
+],
+"05-25": [
+{
+"tipo": "evento",
+"anno": 1992,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Oscar Luigi Scalfaro",
+"motivo": "25 maggio 1992. Oscar Luigi Scalfaro viene eletto presidente della Repubblica.",
+"voce": "Oscar Luigi Scalfaro",
+"fonte": "https://it.wikipedia.org/wiki/Oscar_Luigi_Scalfaro"
+}
+],
+"05-26": [
+{
+"tipo": "nascita",
+"anno": 1951,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sally Ride",
+"motivo": "Il 26 maggio 1951 nasceva Sally Ride, astronauta statunitense.",
+"voce": "Sally Ride",
+"fonte": "https://it.wikipedia.org/wiki/Sally_Ride"
+},
+{
+"tipo": "evento",
+"anno": 1595,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Filippo Neri",
+"motivo": "26 maggio 1595. Muore a Roma San Filippo Neri, fondatore dell’oratorio.",
+"voce": "Filippo Neri",
+"fonte": "https://it.wikipedia.org/wiki/Filippo_Neri"
+}
+],
+"05-27": [
+{
+"tipo": "invenzione",
+"anno": 1930,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Richard Drew",
+"motivo": "27 maggio 1930. Lo statunitense Richard Drew inventa il nastro adesivo.",
+"voce": "Richard Drew",
+"fonte": "https://it.wikipedia.org/wiki/Richard_Drew"
+},
+{
+"tipo": "simbolo",
+"anno": 1936,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "RMS Queen Mary",
+"motivo": "27 maggio 1936. La RMS «Queen Mary» inizia il suo viaggio inaugurale.",
+"voce": "RMS Queen Mary",
+"fonte": "https://it.wikipedia.org/wiki/RMS_Queen_Mary"
+}
+],
+"05-28": [
+{
+"tipo": "evento",
+"anno": 1955,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Maria Callas",
+"motivo": "28 maggio 1955. Maria Callas canta «La traviata» al Teatro alla Scala di Milano.",
+"voce": "Maria Callas",
+"fonte": "https://it.wikipedia.org/wiki/Maria_Callas"
+}
+],
+"05-29": [
+{
+"tipo": "conquista",
+"anno": 1953,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Everest",
+"motivo": "29 maggio 1953. Edmund Hillary e Tenzing Norgay raggiungono per primi la cima dell’Everest.",
+"voce": "Everest",
+"fonte": "https://it.wikipedia.org/wiki/Everest"
+}
+],
+"05-30": [
+{
+"tipo": "invenzione",
+"anno": 1988,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Agenzia spaziale italiana",
+"motivo": "30 maggio 1988. Viene fondata l’Agenzia spaziale italiana.",
+"voce": "Agenzia spaziale italiana",
+"fonte": "https://it.wikipedia.org/wiki/Agenzia_spaziale_italiana"
+},
+{
+"tipo": "nascita",
+"anno": 1909,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Benny Goodman",
+"motivo": "Il 30 maggio 1909 nasceva Benny Goodman, clarinettista e compositore statunitense.",
+"voce": "Benny Goodman",
+"fonte": "https://it.wikipedia.org/wiki/Benny_Goodman"
+}
+],
+"05-31": [
+{
+"tipo": "nascita",
+"anno": 1819,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Walt Whitman",
+"motivo": "Il 31 maggio 1819 nasceva Walt Whitman, poeta, scrittore e giornalista statunitense.",
+"voce": "Walt Whitman",
+"fonte": "https://it.wikipedia.org/wiki/Walt_Whitman"
+},
+{
+"tipo": "invenzione",
+"anno": 1884,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "John Harvey Kellogg",
+"motivo": "31 maggio 1884. John Harvey Kellogg brevetta i corn flakes.",
+"voce": "John Harvey Kellogg",
+"fonte": "https://it.wikipedia.org/wiki/John_Harvey_Kellogg"
+}
+],
+"06-01": [
+{
+"tipo": "invenzione",
+"anno": 1869,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Thomas Edison",
+"motivo": "1º giugno 1869. Thomas Edison ottiene il brevetto per una macchina elettrica che registra i voti.",
+"voce": "Thomas Edison",
+"fonte": "https://it.wikipedia.org/wiki/Thomas_Edison"
+}
+],
+"06-02": [
+{
+"tipo": "invenzione",
+"anno": 1858,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "C/1858 L1 Donati",
+"motivo": "2 giugno 1858. Da Firenze Giovanni Battista Donati avvista la cometa che porterà il suo nome.",
+"voce": "C/1858 L1 Donati",
+"fonte": "https://it.wikipedia.org/wiki/C%2F1858_L1_Donati"
+}
+],
+"06-03": [
+{
+"tipo": "evento",
+"anno": 1965,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Gemini 4",
+"motivo": "3 giugno 1965. Edward White è il primo statunitense a uscire da una navicella e fluttuare nello spazio.",
+"voce": "Gemini 4",
+"fonte": "https://it.wikipedia.org/wiki/Gemini_4"
+}
+],
+"06-04": [
+{
+"tipo": "invenzione",
+"anno": 1783,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Fratelli Montgolfier",
+"motivo": "4 giugno 1783. I fratelli Montgolfier fanno alzare in pubblico la loro mongolfiera, ancora senza passeggeri.",
+"voce": "Fratelli Montgolfier",
+"fonte": "https://it.wikipedia.org/wiki/Fratelli_Montgolfier"
+}
+],
+"06-05": [
+{
+"tipo": "evento",
+"anno": 1224,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Università degli Studi di Napoli Federico II",
+"motivo": "5 giugno 1224. Federico II fonda l’Università di Napoli.",
+"voce": "Università degli Studi di Napoli Federico II",
+"fonte": "https://it.wikipedia.org/wiki/Universit%C3%A0_degli_Studi_di_Napoli_Federico_II"
+}
+],
+"06-06": [
+{
+"tipo": "nascita",
+"anno": 1606,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Pierre Corneille",
+"motivo": "Il 6 giugno 1606 nasceva Pierre Corneille, drammaturgo e scrittore francese.",
+"voce": "Pierre Corneille",
+"fonte": "https://it.wikipedia.org/wiki/Pierre_Corneille"
+},
+{
+"tipo": "nascita",
+"anno": 1868,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Robert Falcon Scott",
+"motivo": "Il 6 giugno 1868 nasceva Robert Falcon Scott, marinaio e esploratore britannico.",
+"voce": "Robert Falcon Scott",
+"fonte": "https://it.wikipedia.org/wiki/Robert_Falcon_Scott"
+}
+],
+"06-07": [
+{
+"tipo": "evento",
+"anno": 1874,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Teatro Politeama",
+"motivo": "7 giugno 1874. Inaugurazione del Teatro Politeama di Palermo con «I Capuleti e i Montecchi» di Vincenzo Bellini.",
+"voce": "Teatro Politeama (Palermo)",
+"fonte": "https://it.wikipedia.org/wiki/Teatro_Politeama_(Palermo)"
+}
+],
+"06-08": [
+{
+"tipo": "invenzione",
+"anno": 1995,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "PHP",
+"motivo": "8 giugno 1995. Rasmus Lerdorf rende pubblica la prima versione del PHP, un linguaggio con cui si costruiscono siti web.",
+"voce": "PHP",
+"fonte": "https://it.wikipedia.org/wiki/PHP"
+}
+],
+"06-09": [
+{
+"tipo": "nascita",
+"anno": 1781,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "George Stephenson",
+"motivo": "Il 9 giugno 1781 nasceva George Stephenson, ingegnere britannico.",
+"voce": "George Stephenson",
+"fonte": "https://it.wikipedia.org/wiki/George_Stephenson"
+},
+{
+"tipo": "simbolo",
+"anno": 1588,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Ponte di Rialto",
+"motivo": "9 giugno 1588. Posa della prima pietra del nuovo Ponte di Rialto a Venezia.",
+"voce": "Ponte di Rialto",
+"fonte": "https://it.wikipedia.org/wiki/Ponte_di_Rialto"
+},
+{
+"tipo": "evento",
+"anno": 1889,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Monumento a Giordano Bruno",
+"motivo": "9 giugno 1889. Si inaugura a Roma, in Campo de’ Fiori, il monumento a Giordano Bruno, opera di Ettore Ferrari.",
+"voce": "Monumento a Giordano Bruno",
+"fonte": "https://it.wikipedia.org/wiki/Monumento_a_Giordano_Bruno"
+}
+],
+"06-10": [
+{
+"tipo": "simbolo",
+"anno": 1829,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Regata Oxford-Cambridge",
+"motivo": "10 giugno 1829. Prima regata Oxford-Cambridge, la gara di canottaggio tra le università di Oxford e Cambridge.",
+"voce": "Regata Oxford-Cambridge",
+"fonte": "https://it.wikipedia.org/wiki/Regata_Oxford-Cambridge"
+}
+],
+"06-11": [
+{
+"tipo": "nascita",
+"anno": 1864,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Richard Strauss",
+"motivo": "L’11 giugno 1864 nasceva Richard Strauss, compositore e direttore d’orchestra tedesco.",
+"voce": "Richard Strauss",
+"fonte": "https://it.wikipedia.org/wiki/Richard_Strauss"
+}
+],
+"06-12": [
+{
+"tipo": "nascita",
+"anno": 1929,
+"tema": "parole",
+"tono": "sobrio",
+"titolo": "Anna Frank",
+"motivo": "Il 12 giugno 1929 nasceva Anna Frank, autrice del «Diario».",
+"voce": "Anna Frank",
+"fonte": "https://it.wikipedia.org/wiki/Anna_Frank"
+},
+{
+"tipo": "invenzione",
+"anno": 1897,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Coltellino svizzero",
+"motivo": "12 giugno 1897. Karl Elsener brevetta il «coltello dell’ufficiale», ovvero l’oggetto poi diventato noto come coltellino svizzero.",
+"voce": "Coltellino svizzero",
+"fonte": "https://it.wikipedia.org/wiki/Coltellino_svizzero"
+}
+],
+"06-13": [
+{
+"tipo": "conquista",
+"anno": 1946,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Nascita della Repubblica Italiana",
+"motivo": "13 giugno 1946. Italia: Umberto II di Savoia lascia l’Italia dopo il referendum istituzionale del 2 giugno.",
+"voce": "Nascita della Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Nascita_della_Repubblica_Italiana"
+}
+],
+"06-14": [
+{
+"tipo": "invenzione",
+"anno": 1919,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alcock e Brown",
+"motivo": "14 giugno 1919. Alcock e Brown partono da St. John’s (Terranova) per il primo volo transatlantico senza scalo.",
+"voce": "Alcock e Brown",
+"fonte": "https://it.wikipedia.org/wiki/Alcock_e_Brown"
+},
+{
+"tipo": "nascita",
+"anno": 1811,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Harriet Beecher Stowe",
+"motivo": "Il 14 giugno 1811 nasceva Harriet Beecher Stowe, scrittrice e attivista statunitense.",
+"voce": "Harriet Beecher Stowe",
+"fonte": "https://it.wikipedia.org/wiki/Harriet_Beecher_Stowe"
+}
+],
+"06-15": [
+{
+"tipo": "evento",
+"anno": 1959,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Codice della strada",
+"motivo": "15 giugno 1959. In Italia viene emanato il primo Testo unico del Codice della strada.",
+"voce": "Codice della strada (Italia)",
+"fonte": "https://it.wikipedia.org/wiki/Codice_della_strada_(Italia)"
+},
+{
+"tipo": "invenzione",
+"anno": 1844,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Charles Goodyear",
+"motivo": "15 giugno 1844. Charles Goodyear ottiene un brevetto per il suo processo di rafforzamento della gomma.",
+"voce": "Charles Goodyear",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Goodyear"
+}
+],
+"06-16": [
+{
+"tipo": "invenzione",
+"anno": 1963,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Valentina Tereškova",
+"motivo": "16 giugno 1963. Valentina Tereškova diventa la prima donna nello spazio.",
+"voce": "Valentina Tereškova",
+"fonte": "https://it.wikipedia.org/wiki/Valentina_Tere%C5%A1kova"
+}
+],
+"06-17": [
+{
+"tipo": "nascita",
+"anno": 1882,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Igor’ Fëdorovič Stravinskij",
+"motivo": "Il 17 giugno 1882 nasceva Igor’ Fëdorovič Stravinskij, compositore e direttore d’orchestra russo.",
+"voce": "Igor' Fëdorovič Stravinskij",
+"fonte": "https://it.wikipedia.org/wiki/Igor%27_F%C3%ABdorovi%C4%8D_Stravinskij"
+},
+{
+"tipo": "conquista",
+"anno": 1944,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Islanda",
+"motivo": "17 giugno 1944. L’Islanda diventa indipendente dalla Danimarca e si proclama una repubblica.",
+"voce": "Islanda",
+"fonte": "https://it.wikipedia.org/wiki/Islanda"
+}
+],
+"06-18": [
+{
+"tipo": "conquista",
+"anno": 1946,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Repubblica Italiana",
+"motivo": "18 giugno 1946. Proclamazione ufficiale della Repubblica Italiana.",
+"voce": "Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Repubblica_Italiana"
+},
+{
+"tipo": "invenzione",
+"anno": 1983,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sally Ride",
+"motivo": "18 giugno 1983. Sally Ride diventa la prima donna americana nello spazio con la missione STS-7.",
+"voce": "Sally Ride",
+"fonte": "https://it.wikipedia.org/wiki/Sally_Ride"
+}
+],
+"06-19": [
+{
+"tipo": "nascita",
+"anno": 1623,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Blaise Pascal",
+"motivo": "Il 19 giugno 1623 nasceva Blaise Pascal, matematico, fisico e filosofo francese.",
+"voce": "Blaise Pascal",
+"fonte": "https://it.wikipedia.org/wiki/Blaise_Pascal"
+},
+{
+"tipo": "simbolo",
+"anno": 1946,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Bandiera d’Italia",
+"motivo": "19 giugno 1946. Il Tricolore senza stemma sabaudo diventa la bandiera della Repubblica Italiana.",
+"voce": "Bandiera d'Italia",
+"fonte": "https://it.wikipedia.org/wiki/Bandiera_d%27Italia"
+},
+{
+"tipo": "conquista",
+"anno": 1865,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Proclama di emancipazione",
+"motivo": "19 giugno 1865. Oltre due anni dopo il Proclama di emancipazione, gli schiavi di Galveston (Texas) vengono finalmente informati della loro libertà.",
+"voce": "Proclama di emancipazione",
+"fonte": "https://it.wikipedia.org/wiki/Proclama_di_emancipazione"
+}
+],
+"06-20": [
+{
+"tipo": "invenzione",
+"anno": 1819,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "SS Savannah",
+"motivo": "20 giugno 1819. La nave «Savannah», con vele e motore a vapore, arriva a Liverpool dopo avere attraversato l’Atlantico.",
+"voce": "SS Savannah",
+"fonte": "https://it.wikipedia.org/wiki/SS_Savannah"
+}
+],
+"06-21": [
+{
+"tipo": "invenzione",
+"anno": 2004,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "SpaceShipOne",
+"motivo": "21 giugno 2004. SpaceShipOne porta un pilota nello spazio: è il primo volo di questo tipo pagato da privati.",
+"voce": "SpaceShipOne",
+"fonte": "https://it.wikipedia.org/wiki/SpaceShipOne"
+}
+],
+"06-22": [
+{
+"tipo": "nascita",
+"anno": 1805,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giuseppe Mazzini",
+"motivo": "Il 22 giugno 1805 nasceva Giuseppe Mazzini, patriota, politico e filosofo italiano.",
+"voce": "Giuseppe Mazzini",
+"fonte": "https://it.wikipedia.org/wiki/Giuseppe_Mazzini"
+},
+{
+"tipo": "simbolo",
+"anno": 1925,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Torre solare",
+"motivo": "22 giugno 1925. Inaugurata la prima torre solare italiana all’Osservatorio di Arcetri.",
+"voce": "Torre solare",
+"fonte": "https://it.wikipedia.org/wiki/Torre_solare"
+}
+],
+"06-23": [
+{
+"tipo": "nascita",
+"anno": 1912,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alan Turing",
+"motivo": "Il 23 giugno 1912 nasceva Alan Turing, matematico, logico e crittografo britannico.",
+"voce": "Alan Turing",
+"fonte": "https://it.wikipedia.org/wiki/Alan_Turing"
+}
+],
+"06-24": [
+{
+"tipo": "nascita",
+"anno": 1789,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Silvio Pellico",
+"motivo": "Il 24 giugno 1789 nasceva Silvio Pellico, scrittore, poeta e patriota italiano.",
+"voce": "Silvio Pellico",
+"fonte": "https://it.wikipedia.org/wiki/Silvio_Pellico"
+},
+{
+"tipo": "evento",
+"anno": 1965,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "The Beatles",
+"motivo": "24 giugno 1965. I Beatles si esibiscono per la prima volta in Italia in due concerti al Velodromo Vigorelli di Milano.",
+"voce": "The Beatles",
+"fonte": "https://it.wikipedia.org/wiki/The_Beatles"
+}
+],
+"06-25": [
+{
+"tipo": "nascita",
+"anno": 1852,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Antoni Gaudí",
+"motivo": "Il 25 giugno 1852 nasceva Antoni Gaudí, architetto spagnolo.",
+"voce": "Antoni Gaudí",
+"fonte": "https://it.wikipedia.org/wiki/Antoni_Gaud%C3%AD"
+},
+{
+"tipo": "nascita",
+"anno": 1903,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "George Orwell",
+"motivo": "Il 25 giugno 1903 nasceva George Orwell, scrittore, giornalista e saggista britannico.",
+"voce": "George Orwell",
+"fonte": "https://it.wikipedia.org/wiki/George_Orwell"
+},
+{
+"tipo": "evento",
+"anno": 1946,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Assemblea Costituente",
+"motivo": "25 giugno 1946. In Italia si insedia l’Assemblea Costituente, con Giuseppe Saragat alla presidenza.",
+"voce": "Assemblea Costituente (Italia)",
+"fonte": "https://it.wikipedia.org/wiki/Assemblea_Costituente_(Italia)"
+}
+],
+"06-26": [
+{
+"tipo": "nascita",
+"anno": 1730,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Charles Messier",
+"motivo": "Il 26 giugno 1730 nasceva Charles Messier, astronomo francese.",
+"voce": "Charles Messier",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Messier"
+}
+],
+"06-27": [
+{
+"tipo": "nascita",
+"anno": 1880,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Helen Keller",
+"motivo": "Il 27 giugno 1880 nasceva Helen Keller, scrittrice, attivista e insegnante statunitense.",
+"voce": "Helen Keller",
+"fonte": "https://it.wikipedia.org/wiki/Helen_Keller"
+},
+{
+"tipo": "invenzione",
+"anno": 1894,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Karl Benz",
+"motivo": "27 giugno 1894. Karl Benz riceve il suo brevetto per il motore a combustione interna.",
+"voce": "Karl Benz",
+"fonte": "https://it.wikipedia.org/wiki/Karl_Benz"
+},
+{
+"tipo": "evento",
+"anno": 1954,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Centrale nucleare di Obninsk",
+"motivo": "27 giugno 1954. Viene messa in funzione a Obninsk, nei pressi di Mosca, la prima centrale nucleare del mondo.",
+"voce": "Centrale nucleare di Obninsk",
+"fonte": "https://it.wikipedia.org/wiki/Centrale_nucleare_di_Obninsk"
+}
+],
+"06-28": [
+{
+"tipo": "invenzione",
+"anno": 1846,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Adolphe Sax",
+"motivo": "28 giugno 1846. Adolphe Sax inventa il sassofono.",
+"voce": "Adolphe Sax",
+"fonte": "https://it.wikipedia.org/wiki/Adolphe_Sax"
+},
+{
+"tipo": "nascita",
+"anno": 1867,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Luigi Pirandello",
+"motivo": "Il 28 giugno 1867 nasceva Luigi Pirandello, drammaturgo, scrittore e poeta italiano.",
+"voce": "Luigi Pirandello",
+"fonte": "https://it.wikipedia.org/wiki/Luigi_Pirandello"
+},
+{
+"tipo": "invenzione",
+"anno": 1883,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Centrale Santa Radegonda",
+"motivo": "28 giugno 1883. A Milano, in Via Santa Radegonda, viene inaugurata la prima centrale elettrica europea.",
+"voce": "Centrale Santa Radegonda",
+"fonte": "https://it.wikipedia.org/wiki/Centrale_Santa_Radegonda"
+},
+{
+"tipo": "nascita",
+"anno": 1577,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Peter Paul Rubens",
+"motivo": "Il 28 giugno 1577 nasceva Peter Paul Rubens, pittore fiammingo.",
+"voce": "Peter Paul Rubens",
+"fonte": "https://it.wikipedia.org/wiki/Peter_Paul_Rubens"
+}
+],
+"06-29": [
+{
+"tipo": "nascita",
+"anno": 1798,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Giacomo Leopardi",
+"motivo": "Il 29 giugno 1798 nasceva Giacomo Leopardi, poeta, filosofo e scrittore italiano.",
+"voce": "Giacomo Leopardi",
+"fonte": "https://it.wikipedia.org/wiki/Giacomo_Leopardi"
+},
+{
+"tipo": "nascita",
+"anno": 1929,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Oriana Fallaci",
+"motivo": "Il 29 giugno 1929 nasceva Oriana Fallaci, giornalista e scrittrice italiana.",
+"voce": "Oriana Fallaci",
+"fonte": "https://it.wikipedia.org/wiki/Oriana_Fallaci"
+}
+],
+"06-30": [
+{
+"tipo": "evento",
+"anno": 1936,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Via col vento",
+"motivo": "30 giugno 1936. Negli Stati Uniti esce il romanzo «Via col vento» di Margaret Mitchell.",
+"voce": "Via col vento (romanzo)",
+"fonte": "https://it.wikipedia.org/wiki/Via_col_vento_(romanzo)"
+}
+],
+"07-01": [
+{
+"tipo": "simbolo",
+"anno": 1931,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Stazione di Milano Centrale",
+"motivo": "1º luglio 1931. Inaugurazione ufficiale della Stazione di Milano Centrale.",
+"voce": "Stazione di Milano Centrale",
+"fonte": "https://it.wikipedia.org/wiki/Stazione_di_Milano_Centrale"
+},
+{
+"tipo": "nascita",
+"anno": 1646,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Gottfried Wilhelm von Leibniz",
+"motivo": "Il 1º luglio 1646 nasceva Gottfried Wilhelm von Leibniz, filosofo, matematico e scienziato tedesco.",
+"voce": "Gottfried Wilhelm von Leibniz",
+"fonte": "https://it.wikipedia.org/wiki/Gottfried_Wilhelm_von_Leibniz"
+},
+{
+"tipo": "evento",
+"anno": 1861,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "L’Osservatore Romano",
+"motivo": "1º luglio 1861. A Roma esce il primo numero de «L’Osservatore Romano».",
+"voce": "L'Osservatore Romano",
+"fonte": "https://it.wikipedia.org/wiki/L%27Osservatore_Romano"
+}
+],
+"07-02": [
+{
+"tipo": "invenzione",
+"anno": 1897,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Guglielmo Marconi",
+"motivo": "2 luglio 1897. A Londra Guglielmo Marconi ottiene il brevetto per la sua telegrafia senza fili.",
+"voce": "Guglielmo Marconi",
+"fonte": "https://it.wikipedia.org/wiki/Guglielmo_Marconi"
+}
+],
+"07-03": [
+{
+"tipo": "guerra",
+"anno": 1849,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Repubblica Romana",
+"motivo": "3 luglio 1849. Roma, che si era ribellata durante la prima guerra d’indipendenza, cade per mano degli eserciti stranieri.",
+"voce": "Repubblica Romana (1849)",
+"fonte": "https://it.wikipedia.org/wiki/Repubblica_Romana_(1849)"
+}
+],
+"07-04": [
+{
+"tipo": "nascita",
+"anno": 1807,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giuseppe Garibaldi",
+"motivo": "Il 4 luglio 1807 nasceva Giuseppe Garibaldi, patriota, militare e politico italiano.",
+"voce": "Giuseppe Garibaldi",
+"fonte": "https://it.wikipedia.org/wiki/Giuseppe_Garibaldi"
+},
+{
+"tipo": "invenzione",
+"anno": 1997,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Mars Pathfinder",
+"motivo": "4 luglio 1997. La sonda spaziale Pathfinder della NASA atterra sulla superficie di Marte.",
+"voce": "Mars Pathfinder",
+"fonte": "https://it.wikipedia.org/wiki/Mars_Pathfinder"
+},
+{
+"tipo": "conquista",
+"anno": 1776,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Dichiarazione d’indipendenza degli Stati Uniti d’America",
+"motivo": "4 luglio 1776. Le colonie americane approvano la Dichiarazione d’indipendenza: nascono gli Stati Uniti.",
+"voce": "Dichiarazione d'indipendenza degli Stati Uniti d'America",
+"fonte": "https://it.wikipedia.org/wiki/Dichiarazione_d%27indipendenza_degli_Stati_Uniti_d%27America"
+}
+],
+"07-05": [
+{
+"tipo": "evento",
+"anno": 1947,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Premio Strega",
+"motivo": "5 luglio 1947. Ennio Flaiano vince il primo Premio Strega con «Tempo di uccidere».",
+"voce": "Premio Strega",
+"fonte": "https://it.wikipedia.org/wiki/Premio_Strega"
+},
+{
+"tipo": "simbolo",
+"anno": 1810,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Arena del Sole",
+"motivo": "5 luglio 1810. A Bologna viene inaugurata l’Arena del Sole.",
+"voce": "Arena del Sole",
+"fonte": "https://it.wikipedia.org/wiki/Arena_del_Sole"
+}
+],
+"07-06": [
+{
+"tipo": "nascita",
+"anno": 1907,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Frida Kahlo",
+"motivo": "Il 6 luglio 1907 nasceva Frida Kahlo, pittrice messicana.",
+"voce": "Frida Kahlo",
+"fonte": "https://it.wikipedia.org/wiki/Frida_Kahlo"
+},
+{
+"tipo": "invenzione",
+"anno": 1919,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "R33",
+"motivo": "6 luglio 1919. Il dirigibile britannico R-34 atterra a New York, completando la prima traversata dell’Oceano Atlantico in dirigibile.",
+"voce": "R33 (dirigibile)",
+"fonte": "https://it.wikipedia.org/wiki/R33_(dirigibile)"
+}
+],
+"07-07": [
+{
+"tipo": "nascita",
+"anno": 1901,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Vittorio De Sica",
+"motivo": "Il 7 luglio 1901 nasceva Vittorio De Sica, attore, regista e sceneggiatore italiano.",
+"voce": "Vittorio De Sica",
+"fonte": "https://it.wikipedia.org/wiki/Vittorio_De_Sica"
+},
+{
+"tipo": "evento",
+"anno": 1647,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Masaniello",
+"motivo": "7 luglio 1647. Scoppia a Napoli la rivolta di Masaniello contro il vicereame spagnolo.",
+"voce": "Masaniello",
+"fonte": "https://it.wikipedia.org/wiki/Masaniello"
+}
+],
+"07-08": [
+{
+"tipo": "conquista",
+"anno": 1904,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Storia dell’istruzione in Italia",
+"motivo": "8 luglio 1904. In Italia la legge Orlando porta l’obbligo scolastico fino a 12 anni.",
+"voce": "Storia dell'istruzione in Italia",
+"fonte": "https://it.wikipedia.org/wiki/Storia_dell%27istruzione_in_Italia"
+},
+{
+"tipo": "nascita",
+"anno": 1851,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Arthur Evans",
+"motivo": "L’8 luglio 1851 nasceva Arthur Evans, archeologo britannico.",
+"voce": "Arthur Evans",
+"fonte": "https://it.wikipedia.org/wiki/Arthur_Evans"
+}
+],
+"07-09": [
+{
+"tipo": "nascita",
+"anno": 1933,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Oliver Sacks",
+"motivo": "Il 9 luglio 1933 nasceva Oliver Sacks, neurologo e scrittore britannico.",
+"voce": "Oliver Sacks",
+"fonte": "https://it.wikipedia.org/wiki/Oliver_Sacks"
+},
+{
+"tipo": "conquista",
+"anno": 1816,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Argentina",
+"motivo": "9 luglio 1816. L’Argentina dichiara l’indipendenza dalla Spagna.",
+"voce": "Argentina",
+"fonte": "https://it.wikipedia.org/wiki/Argentina"
+}
+],
+"07-10": [
+{
+"tipo": "invenzione",
+"anno": 1962,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Telstar",
+"motivo": "10 luglio 1962. Telstar, il primo satellite per telecomunicazioni del mondo, viene lanciato in orbita.",
+"voce": "Telstar",
+"fonte": "https://it.wikipedia.org/wiki/Telstar"
+},
+{
+"tipo": "nascita",
+"anno": 1888,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Giorgio de Chirico",
+"motivo": "Il 10 luglio 1888 nasceva Giorgio de Chirico, pittore, scultore e scrittore italiano.",
+"voce": "Giorgio de Chirico",
+"fonte": "https://it.wikipedia.org/wiki/Giorgio_de_Chirico"
+},
+{
+"tipo": "nascita",
+"anno": 1856,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Nikola Tesla",
+"motivo": "Il 10 luglio 1856 nasceva Nikola Tesla, inventore, fisico e ingegnere austro-ungarico.",
+"voce": "Nikola Tesla",
+"fonte": "https://it.wikipedia.org/wiki/Nikola_Tesla"
+}
+],
+"07-11": [
+{
+"tipo": "invenzione",
+"anno": 1848,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Stazione di Londra Waterloo",
+"motivo": "11 luglio 1848. Apre a Londra la stazione ferroviaria di Waterloo.",
+"voce": "Stazione di Londra Waterloo",
+"fonte": "https://it.wikipedia.org/wiki/Stazione_di_Londra_Waterloo"
+}
+],
+"07-12": [
+{
+"tipo": "nascita",
+"anno": 1884,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Amedeo Modigliani",
+"motivo": "Il 12 luglio 1884 nasceva Amedeo Modigliani, pittore e scultore italiano.",
+"voce": "Amedeo Modigliani",
+"fonte": "https://it.wikipedia.org/wiki/Amedeo_Modigliani"
+},
+{
+"tipo": "conquista",
+"anno": 1963,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Marsala",
+"motivo": "12 luglio 1963. Grazie al decreto legge n. 930, il Marsala è il primo vino italiano a ricevere il riconoscimento DOC.",
+"voce": "Marsala (vino)",
+"fonte": "https://it.wikipedia.org/wiki/Marsala_(vino)"
+}
+],
+"07-13": [
+{
+"tipo": "evento",
+"anno": 1859,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "La Nazione",
+"motivo": "13 luglio 1859. A Firenze esce il primo numero del quotidiano «La Nazione».",
+"voce": "La Nazione",
+"fonte": "https://it.wikipedia.org/wiki/La_Nazione"
+}
+],
+"07-14": [
+{
+"tipo": "invenzione",
+"anno": 1965,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Mariner 4",
+"motivo": "14 luglio 1965. La sonda statunitense Mariner 4 raggiunge per la prima volta Marte: invierà alla Terra un totale di 21 foto.",
+"voce": "Mariner 4",
+"fonte": "https://it.wikipedia.org/wiki/Mariner_4"
+},
+{
+"tipo": "conquista",
+"anno": 1865,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Cervino",
+"motivo": "14 luglio 1865. Una cordata guidata da Edward Whymper raggiunge per la prima volta la cima del Cervino.",
+"voce": "Cervino",
+"fonte": "https://it.wikipedia.org/wiki/Cervino"
+}
+],
+"07-15": [
+{
+"tipo": "nascita",
+"anno": 1606,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Rembrandt",
+"motivo": "Il 15 luglio 1606 nasceva Rembrandt, pittore e incisore olandese.",
+"voce": "Rembrandt",
+"fonte": "https://it.wikipedia.org/wiki/Rembrandt"
+},
+{
+"tipo": "conquista",
+"anno": 1877,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Legge Coppino",
+"motivo": "15 luglio 1877. In Italia la legge Coppino rende obbligatoria la scuola elementare dai sei ai nove anni.",
+"voce": "Legge Coppino",
+"fonte": "https://it.wikipedia.org/wiki/Legge_Coppino"
+}
+],
+"07-16": [
+{
+"tipo": "evento",
+"anno": 1965,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Traforo del Monte Bianco",
+"motivo": "16 luglio 1965. Viene inaugurato il Traforo del Monte Bianco alla presenza di Giuseppe Saragat e Charles de Gaulle, presidenti rispettivamente di Italia e Francia.",
+"voce": "Traforo del Monte Bianco",
+"fonte": "https://it.wikipedia.org/wiki/Traforo_del_Monte_Bianco"
+},
+{
+"tipo": "nascita",
+"anno": 1872,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Roald Amundsen",
+"motivo": "Il 16 luglio 1872 nasceva Roald Amundsen, esploratore norvegese.",
+"voce": "Roald Amundsen",
+"fonte": "https://it.wikipedia.org/wiki/Roald_Amundsen"
+},
+{
+"tipo": "invenzione",
+"anno": 1969,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Apollo 11",
+"motivo": "16 luglio 1969. Programma Apollo: parte l’Apollo 11, che porterà l’uomo sulla Luna.",
+"voce": "Apollo 11",
+"fonte": "https://it.wikipedia.org/wiki/Apollo_11"
+}
+],
+"07-17": [
+{
+"tipo": "conquista",
+"anno": 1975,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Programma test Apollo-Sojuz",
+"motivo": "17 luglio 1975. Una navetta statunitense e una sovietica si agganciano in orbita, in piena guerra fredda.",
+"voce": "Programma test Apollo-Sojuz",
+"fonte": "https://it.wikipedia.org/wiki/Programma_test_Apollo-Sojuz"
+}
+],
+"07-18": [
+{
+"tipo": "nascita",
+"anno": 1918,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Nelson Mandela",
+"motivo": "Il 18 luglio 1918 nasceva Nelson Mandela, politico e attivista.",
+"voce": "Nelson Mandela",
+"fonte": "https://it.wikipedia.org/wiki/Nelson_Mandela"
+},
+{
+"tipo": "invenzione",
+"anno": 1898,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Marie Curie",
+"motivo": "18 luglio 1898. Marie e Pierre Curie annunciano la scoperta di un nuovo elemento e propongono di chiamarlo «polonio».",
+"voce": "Marie Curie",
+"fonte": "https://it.wikipedia.org/wiki/Marie_Curie"
+}
+],
+"07-19": [
+{
+"tipo": "tragedia",
+"anno": 1992,
+"tema": "storia",
+"tono": "sobrio",
+"titolo": "Strage di via D’Amelio",
+"motivo": "19 luglio 1992. A Palermo la mafia uccide il giudice Paolo Borsellino e cinque agenti della scorta.",
+"voce": "Strage di via D'Amelio",
+"fonte": "https://it.wikipedia.org/wiki/Strage_di_via_D%27Amelio"
+}
+],
+"07-20": [
+{
+"tipo": "evento",
+"anno": 1865,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Corpo delle capitanerie di porto - Guardia costiera",
+"motivo": "20 luglio 1865. Nasce in Italia il Corpo delle capitanerie di porto.",
+"voce": "Corpo delle capitanerie di porto - Guardia costiera",
+"fonte": "https://it.wikipedia.org/wiki/Corpo_delle_capitanerie_di_porto_-_Guardia_costiera"
+}
+],
+"07-21": [
+{
+"tipo": "invenzione",
+"anno": 1969,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Neil Armstrong",
+"motivo": "21 luglio 1969. Alle ore 02:56 UTC, Neil Armstrong diventa il primo essere umano a compiere un passo sulla Luna.",
+"voce": "Neil Armstrong",
+"fonte": "https://it.wikipedia.org/wiki/Neil_Armstrong"
+},
+{
+"tipo": "evento",
+"anno": 1858,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Accordi di Plombières",
+"motivo": "21 luglio 1858. A Plombières si incontrano in segreto Cavour e Napoleone III.",
+"voce": "Accordi di Plombières",
+"fonte": "https://it.wikipedia.org/wiki/Accordi_di_Plombi%C3%A8res"
+}
+],
+"07-22": [
+{
+"tipo": "evento",
+"anno": 1598,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Il mercante di Venezia",
+"motivo": "22 luglio 1598. «Il mercante di Venezia» di Shakespeare entra nel registro delle opere da stampare.",
+"voce": "Il mercante di Venezia",
+"fonte": "https://it.wikipedia.org/wiki/Il_mercante_di_Venezia"
+}
+],
+"07-23": [
+{
+"tipo": "invenzione",
+"anno": 2003,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Interferometro VIRGO",
+"motivo": "23 luglio 2003. A Cascina (Pisa) si inaugura l’esperimento VIRGO, destinato alla rilevazione delle onde gravitazionali.",
+"voce": "Interferometro VIRGO",
+"fonte": "https://it.wikipedia.org/wiki/Interferometro_VIRGO"
+},
+{
+"tipo": "invenzione",
+"anno": 1829,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Macchina per scrivere",
+"motivo": "23 luglio 1829. Negli Stati Uniti d’America, William Burt brevetta la prima macchina per scrivere.",
+"voce": "Macchina per scrivere",
+"fonte": "https://it.wikipedia.org/wiki/Macchina_per_scrivere"
+}
+],
+"07-24": [
+{
+"tipo": "evento",
+"anno": 1911,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Machu Picchu",
+"motivo": "24 luglio 1911. Hiram Bingham riscopre Machu Picchu, «la città perduta degli Inca».",
+"voce": "Machu Picchu",
+"fonte": "https://it.wikipedia.org/wiki/Machu_Picchu"
+},
+{
+"tipo": "nascita",
+"anno": 1783,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Simón Bolívar",
+"motivo": "Il 24 luglio 1783 nasceva Simón Bolívar, generale, patriota e rivoluzionario venezuelano.",
+"voce": "Simón Bolívar",
+"fonte": "https://it.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar"
+}
+],
+"07-25": [
+{
+"tipo": "invenzione",
+"anno": 1909,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Louis Blériot",
+"motivo": "25 luglio 1909. Louis Blériot compie il primo volo in aeroplano attraverso La Manica, da Calais a Dover in 37 minuti.",
+"voce": "Louis Blériot",
+"fonte": "https://it.wikipedia.org/wiki/Louis_Bl%C3%A9riot"
+},
+{
+"tipo": "invenzione",
+"anno": 1920,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Radio",
+"motivo": "25 luglio 1920. Telecomunicazioni: prima trasmissione radio bidirezionale transatlantica.",
+"voce": "Radio (elettronica)",
+"fonte": "https://it.wikipedia.org/wiki/Radio_(elettronica)"
+}
+],
+"07-26": [
+{
+"tipo": "invenzione",
+"anno": 1963,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Orbita geosincrona",
+"motivo": "26 luglio 1963. Syncom 2, il primo satellite geosincrono del mondo, viene lanciato da Cape Canaveral su un vettore Delta B.",
+"voce": "Orbita geosincrona",
+"fonte": "https://it.wikipedia.org/wiki/Orbita_geosincrona"
+},
+{
+"tipo": "nascita",
+"anno": 1928,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Stanley Kubrick",
+"motivo": "Il 26 luglio 1928 nasceva Stanley Kubrick, regista, sceneggiatore e produttore cinematografico statunitense.",
+"voce": "Stanley Kubrick",
+"fonte": "https://it.wikipedia.org/wiki/Stanley_Kubrick"
+}
+],
+"07-27": [
+{
+"tipo": "nascita",
+"anno": 1835,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Giosuè Carducci",
+"motivo": "Il 27 luglio 1835 nasceva Giosuè Carducci, poeta, scrittore e critico letterario italiano.",
+"voce": "Giosuè Carducci",
+"fonte": "https://it.wikipedia.org/wiki/Giosu%C3%A8_Carducci"
+},
+{
+"tipo": "evento",
+"anno": 1929,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Gli indifferenti",
+"motivo": "27 luglio 1929. Esce nelle librerie italiane «Gli indifferenti», il primo romanzo di Alberto Moravia.",
+"voce": "Gli indifferenti",
+"fonte": "https://it.wikipedia.org/wiki/Gli_indifferenti"
+},
+{
+"tipo": "invenzione",
+"anno": 1866,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Telegrafo",
+"motivo": "27 luglio 1866. È completato il cavo telegrafico sotto l’Atlantico, tra Irlanda e Terranova.",
+"voce": "Telegrafo",
+"fonte": "https://it.wikipedia.org/wiki/Telegrafo"
+}
+],
+"07-28": [
+{
+"tipo": "simbolo",
+"anno": 1904,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Tempio Maggiore di Roma",
+"motivo": "28 luglio 1904. Roma: inaugurazione della sinagoga, il Tempio Maggiore.",
+"voce": "Tempio Maggiore di Roma",
+"fonte": "https://it.wikipedia.org/wiki/Tempio_Maggiore_di_Roma"
+},
+{
+"tipo": "conquista",
+"anno": 1821,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Perù",
+"motivo": "28 luglio 1821. Il Perù dichiara l’indipendenza dalla Spagna.",
+"voce": "Perù",
+"fonte": "https://it.wikipedia.org/wiki/Per%C3%B9"
+}
+],
+"07-29": [
+{
+"tipo": "evento",
+"anno": 1954,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "La Compagnia dell’Anello",
+"motivo": "29 luglio 1954. Esce nel Regno Unito «La Compagnia dell’Anello» di J. R. R. Tolkien.",
+"voce": "La Compagnia dell'Anello (romanzo)",
+"fonte": "https://it.wikipedia.org/wiki/La_Compagnia_dell%27Anello_(romanzo)"
+}
+],
+"07-30": [
+{
+"tipo": "simbolo",
+"anno": 1792,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "La Marsigliese",
+"motivo": "30 luglio 1792. I volontari di Marsiglia entrano a Parigi cantando il futuro inno francese, «La Marsigliese».",
+"voce": "La Marsigliese",
+"fonte": "https://it.wikipedia.org/wiki/La_Marsigliese"
+}
+],
+"07-31": [
+{
+"tipo": "nascita",
+"anno": 1919,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Primo Levi",
+"motivo": "Il 31 luglio 1919 nasceva Primo Levi, scrittore, chimico e partigiano italiano.",
+"voce": "Primo Levi",
+"fonte": "https://it.wikipedia.org/wiki/Primo_Levi"
+},
+{
+"tipo": "evento",
+"anno": 1498,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Trinidad",
+"motivo": "31 luglio 1498. Durante il suo terzo viaggio nell’emisfero occidentale, Cristoforo Colombo diventa il primo europeo a scoprire l’Isola di Trinidad.",
+"voce": "Trinidad (isola)",
+"fonte": "https://it.wikipedia.org/wiki/Trinidad_(isola)"
+}
+],
+"08-01": [
+{
+"tipo": "conquista",
+"anno": 1834,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Schiavismo",
+"motivo": "1º agosto 1834. La schiavitù viene abolita nell’Impero britannico.",
+"voce": "Schiavismo",
+"fonte": "https://it.wikipedia.org/wiki/Schiavismo"
+},
+{
+"tipo": "evento",
+"anno": 1865,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Il Sole",
+"motivo": "1º agosto 1865. In Italia esce il primo numero de «Il Sole 24 Ore».",
+"voce": "Il Sole (quotidiano)",
+"fonte": "https://it.wikipedia.org/wiki/Il_Sole_(quotidiano)"
+}
+],
+"08-02": [
+{
+"tipo": "invenzione",
+"anno": 1870,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Tower Subway",
+"motivo": "2 agosto 1870. A Londra apre il Tower Subway, un tunnel ferroviario sotto il Tamigi.",
+"voce": "Tower Subway",
+"fonte": "https://it.wikipedia.org/wiki/Tower_Subway"
+}
+],
+"08-03": [
+{
+"tipo": "evento",
+"anno": 1778,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "L’Europa riconosciuta",
+"motivo": "3 agosto 1778. Inaugurazione del Teatro alla Scala con l’opera «L’Europa riconosciuta» di Antonio Salieri.",
+"voce": "L'Europa riconosciuta",
+"fonte": "https://it.wikipedia.org/wiki/L%27Europa_riconosciuta"
+},
+{
+"tipo": "evento",
+"anno": 1492,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Cristoforo Colombo",
+"motivo": "3 agosto 1492. Mezz’ora prima dell’alba, Cristoforo Colombo salpa da Palos per il suo primo viaggio verso quelle che crede essere le Indie.",
+"voce": "Cristoforo Colombo",
+"fonte": "https://it.wikipedia.org/wiki/Cristoforo_Colombo"
+}
+],
+"08-04": [
+{
+"tipo": "nascita",
+"anno": 1792,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Percy Bysshe Shelley",
+"motivo": "Il 4 agosto 1792 nasceva Percy Bysshe Shelley, poeta britannico.",
+"voce": "Percy Bysshe Shelley",
+"fonte": "https://it.wikipedia.org/wiki/Percy_Bysshe_Shelley"
+},
+{
+"tipo": "simbolo",
+"anno": 1984,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Burkina Faso",
+"motivo": "4 agosto 1984. La repubblica africana dell’Alto Volta cambia il proprio nome in Burkina Faso.",
+"voce": "Burkina Faso",
+"fonte": "https://it.wikipedia.org/wiki/Burkina_Faso"
+}
+],
+"08-05": [
+{
+"tipo": "invenzione",
+"anno": 1914,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Semaforo",
+"motivo": "5 agosto 1914. A Cleveland (Ohio) viene installato il primo semaforo elettrico.",
+"voce": "Semaforo",
+"fonte": "https://it.wikipedia.org/wiki/Semaforo"
+},
+{
+"tipo": "nascita",
+"anno": 1930,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Neil Armstrong",
+"motivo": "Il 5 agosto 1930 nasceva Neil Armstrong, astronauta e aviatore statunitense.",
+"voce": "Neil Armstrong",
+"fonte": "https://it.wikipedia.org/wiki/Neil_Armstrong"
+},
+{
+"tipo": "simbolo",
+"anno": 1884,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Statua della Libertà",
+"motivo": "5 agosto 1884. A New York si posa la prima pietra della Statua della Libertà.",
+"voce": "Statua della Libertà",
+"fonte": "https://it.wikipedia.org/wiki/Statua_della_Libert%C3%A0"
+}
+],
+"08-06": [
+{
+"tipo": "invenzione",
+"anno": 1991,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Tim Berners-Lee",
+"motivo": "6 agosto 1991. Grazie al lavoro di Tim Berners-Lee, il sito web info.cern.ch del CERN di Ginevra apre al pubblico, segnando l’effettivo debutto del World Wide Web.",
+"voce": "Tim Berners-Lee",
+"fonte": "https://it.wikipedia.org/wiki/Tim_Berners-Lee"
+},
+{
+"tipo": "nascita",
+"anno": 1928,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Andy Warhol",
+"motivo": "Il 6 agosto 1928 nasceva Andy Warhol, artista, pittore e regista statunitense.",
+"voce": "Andy Warhol",
+"fonte": "https://it.wikipedia.org/wiki/Andy_Warhol"
+}
+],
+"08-07": [
+{
+"tipo": "evento",
+"anno": 1420,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Cupola di Santa Maria del Fiore",
+"motivo": "7 agosto 1420. Filippo Brunelleschi inizia la costruzione della cupola di Santa Maria del Fiore a Firenze.",
+"voce": "Cupola di Santa Maria del Fiore",
+"fonte": "https://it.wikipedia.org/wiki/Cupola_di_Santa_Maria_del_Fiore"
+}
+],
+"08-08": [
+{
+"tipo": "conquista",
+"anno": 1806,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Leggi eversive della feudalità",
+"motivo": "8 agosto 1806. Nel Regno di Napoli è abolito il feudalesimo come istituzione giuridica.",
+"voce": "Leggi eversive della feudalità",
+"fonte": "https://it.wikipedia.org/wiki/Leggi_eversive_della_feudalit%C3%A0"
+},
+{
+"tipo": "invenzione",
+"anno": 1876,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ciclostile",
+"motivo": "8 agosto 1876. Thomas Edison ottiene un brevetto per il suo mimeografo.",
+"voce": "Ciclostile",
+"fonte": "https://it.wikipedia.org/wiki/Ciclostile"
+}
+],
+"08-09": [
+{
+"tipo": "simbolo",
+"anno": 1173,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Torre di Pisa",
+"motivo": "9 agosto 1173. Cominciano i lavori per costruire la Torre di Pisa.",
+"voce": "Torre di Pisa",
+"fonte": "https://it.wikipedia.org/wiki/Torre_di_Pisa"
+},
+{
+"tipo": "nascita",
+"anno": 1776,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Amedeo Avogadro",
+"motivo": "Il 9 agosto 1776 nasceva Amedeo Avogadro, fisico e chimico italiano.",
+"voce": "Amedeo Avogadro",
+"fonte": "https://it.wikipedia.org/wiki/Amedeo_Avogadro"
+}
+],
+"08-10": [
+{
+"tipo": "conquista",
+"anno": 1793,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Museo del Louvre",
+"motivo": "10 agosto 1793. A Parigi il Louvre apre al pubblico come museo.",
+"voce": "Museo del Louvre",
+"fonte": "https://it.wikipedia.org/wiki/Museo_del_Louvre"
+}
+],
+"08-11": [
+{
+"tipo": "conquista",
+"anno": 1944,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Battaglia di Firenze",
+"motivo": "11 agosto 1944. Dopo l’insurrezione partigiana, Firenze è liberata dall’occupazione tedesca.",
+"voce": "Battaglia di Firenze",
+"fonte": "https://it.wikipedia.org/wiki/Battaglia_di_Firenze"
+}
+],
+"08-12": [
+{
+"tipo": "invenzione",
+"anno": 1851,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Isaac Merritt Singer",
+"motivo": "12 agosto 1851. Isaac Merritt Singer ottiene il brevetto per la sua macchina da cucito.",
+"voce": "Isaac Merritt Singer",
+"fonte": "https://it.wikipedia.org/wiki/Isaac_Merritt_Singer"
+},
+{
+"tipo": "evento",
+"anno": 1845,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Alzira",
+"motivo": "12 agosto 1845. Al Teatro San Carlo si svolge la prima dell’opera lirica «Alzira» di Giuseppe Verdi.",
+"voce": "Alzira (Verdi)",
+"fonte": "https://it.wikipedia.org/wiki/Alzira_(Verdi)"
+}
+],
+"08-13": [
+{
+"tipo": "evento",
+"anno": 1942,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Bambi",
+"motivo": "13 agosto 1942. Esce negli Stati Uniti «Bambi», il cartone animato di Walt Disney.",
+"voce": "Bambi",
+"fonte": "https://it.wikipedia.org/wiki/Bambi"
+}
+],
+"08-14": [
+{
+"tipo": "evento",
+"anno": 1962,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Traforo del Monte Bianco",
+"motivo": "14 agosto 1962. Il gruppo di scavo francese e quello italiano si incontrano a metà strada durante la costruzione del traforo del Monte Bianco.",
+"voce": "Traforo del Monte Bianco",
+"fonte": "https://it.wikipedia.org/wiki/Traforo_del_Monte_Bianco"
+}
+],
+"08-15": [
+{
+"tipo": "simbolo",
+"anno": 1248,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Duomo di Colonia",
+"motivo": "15 agosto 1248. Viene posta la prima pietra del Duomo di Colonia.",
+"voce": "Duomo di Colonia",
+"fonte": "https://it.wikipedia.org/wiki/Duomo_di_Colonia"
+}
+],
+"08-16": [
+{
+"tipo": "invenzione",
+"anno": 1858,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "James Buchanan",
+"motivo": "16 agosto 1858. Il primo telegramma ufficiale attraversa l’Atlantico: è della regina Vittoria al presidente Buchanan.",
+"voce": "James Buchanan",
+"fonte": "https://it.wikipedia.org/wiki/James_Buchanan"
+}
+],
+"08-17": [
+{
+"tipo": "invenzione",
+"anno": 1840,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ferrovia Milano-Monza",
+"motivo": "17 agosto 1840. Inaugurazione della Ferrovia Milano-Monza.",
+"voce": "Ferrovia Milano-Monza",
+"fonte": "https://it.wikipedia.org/wiki/Ferrovia_Milano-Monza"
+},
+{
+"tipo": "invenzione",
+"anno": 1970,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Venera 7",
+"motivo": "17 agosto 1970. Programma Venera, viene lanciata la Venera 7: diventerà la prima sonda spaziale a trasmettere dati da un altro pianeta.",
+"voce": "Venera 7",
+"fonte": "https://it.wikipedia.org/wiki/Venera_7"
+}
+],
+"08-18": [
+{
+"tipo": "conquista",
+"anno": 1920,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "XIX emendamento della Costituzione degli Stati Uniti d’America",
+"motivo": "18 agosto 1920. Negli Stati Uniti è ratificato il XIX emendamento: le donne ottengono il diritto di voto.",
+"voce": "XIX emendamento della Costituzione degli Stati Uniti d'America",
+"fonte": "https://it.wikipedia.org/wiki/XIX_emendamento_della_Costituzione_degli_Stati_Uniti_d%27America"
+},
+{
+"tipo": "invenzione",
+"anno": 1868,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Jules Janssen",
+"motivo": "18 agosto 1868. L’astronomo francese Pierre Jules César Janssen scopre l’elio.",
+"voce": "Jules Janssen",
+"fonte": "https://it.wikipedia.org/wiki/Jules_Janssen"
+},
+{
+"tipo": "nascita",
+"anno": 1750,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Antonio Salieri",
+"motivo": "Il 18 agosto 1750 nasceva Antonio Salieri, compositore italiano.",
+"voce": "Antonio Salieri",
+"fonte": "https://it.wikipedia.org/wiki/Antonio_Salieri"
+}
+],
+"08-19": [
+{
+"tipo": "simbolo",
+"anno": 1419,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Spedale degli Innocenti",
+"motivo": "19 agosto 1419. A Firenze cominciano i lavori dello Spedale degli Innocenti di Filippo Brunelleschi.",
+"voce": "Spedale degli Innocenti",
+"fonte": "https://it.wikipedia.org/wiki/Spedale_degli_Innocenti"
+}
+],
+"08-20": [
+{
+"tipo": "invenzione",
+"anno": 1975,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Viking 1",
+"motivo": "20 agosto 1975. Programma Viking: la NASA lancia la sonda planetaria Viking 1 in direzione di Marte.",
+"voce": "Viking 1",
+"fonte": "https://it.wikipedia.org/wiki/Viking_1"
+},
+{
+"tipo": "nascita",
+"anno": 1561,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Jacopo Peri",
+"motivo": "Il 20 agosto 1561 nasceva Jacopo Peri, compositore, organista e tenore italiano.",
+"voce": "Jacopo Peri",
+"fonte": "https://it.wikipedia.org/wiki/Jacopo_Peri"
+}
+],
+"08-21": [
+{
+"tipo": "evento",
+"anno": 1911,
+"tema": "arte",
+"tono": "sobrio",
+"titolo": "Gioconda",
+"motivo": "21 agosto 1911. Vincenzo Peruggia ruba la «Gioconda» dal Museo del Louvre.",
+"voce": "Gioconda",
+"fonte": "https://it.wikipedia.org/wiki/Gioconda"
+}
+],
+"08-22": [
+{
+"tipo": "invenzione",
+"anno": 1989,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Anelli di Nettuno",
+"motivo": "22 agosto 1989. Viene scoperto il primo anello di Nettuno.",
+"voce": "Anelli di Nettuno",
+"fonte": "https://it.wikipedia.org/wiki/Anelli_di_Nettuno"
+}
+],
+"08-23": [
+{
+"tipo": "invenzione",
+"anno": 1966,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Lunar Orbiter 1",
+"motivo": "23 agosto 1966. Il Lunar Orbiter 1 scatta le prime fotografie della Terra da un’orbita attorno alla Luna.",
+"voce": "Lunar Orbiter 1",
+"fonte": "https://it.wikipedia.org/wiki/Lunar_Orbiter_1"
+},
+{
+"tipo": "invenzione",
+"anno": 1962,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Telstar",
+"motivo": "23 agosto 1962. Primo collegamento televisivo in diretta fra l’America e l’Europa, tramite il satellite Telstar.",
+"voce": "Telstar",
+"fonte": "https://it.wikipedia.org/wiki/Telstar"
+}
+],
+"08-24": [
+{
+"tipo": "evento",
+"anno": 1862,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Lira italiana",
+"motivo": "24 agosto 1862. La lira italiana diventa la moneta unica del Regno d’Italia.",
+"voce": "Lira italiana",
+"fonte": "https://it.wikipedia.org/wiki/Lira_italiana"
+}
+],
+"08-25": [
+{
+"tipo": "evento",
+"anno": 1609,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Galileo Galilei",
+"motivo": "25 agosto 1609. Galileo Galilei presenta il suo primo telescopio al Senato di Venezia.",
+"voce": "Galileo Galilei",
+"fonte": "https://it.wikipedia.org/wiki/Galileo_Galilei"
+},
+{
+"tipo": "conquista",
+"anno": 1256,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Liber Paradisus",
+"motivo": "25 agosto 1256. A Bologna il «Liber Paradisus» libera i servi della gleba e abolisce la schiavitù nel Comune.",
+"voce": "Liber Paradisus",
+"fonte": "https://it.wikipedia.org/wiki/Liber_Paradisus"
+},
+{
+"tipo": "invenzione",
+"anno": 1981,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Voyager 2",
+"motivo": "25 agosto 1981. La sonda spaziale Voyager 2 raggiunge Saturno.",
+"voce": "Voyager 2",
+"fonte": "https://it.wikipedia.org/wiki/Voyager_2"
+}
+],
+"08-26": [
+{
+"tipo": "conquista",
+"anno": 1789,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Dichiarazione dei diritti dell’uomo e del cittadino",
+"motivo": "26 agosto 1789. In Francia viene approvata la Dichiarazione dei diritti dell’uomo e del cittadino.",
+"voce": "Dichiarazione dei diritti dell'uomo e del cittadino",
+"fonte": "https://it.wikipedia.org/wiki/Dichiarazione_dei_diritti_dell%27uomo_e_del_cittadino"
+}
+],
+"08-27": [
+{
+"tipo": "invenzione",
+"anno": 1859,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Petrolio",
+"motivo": "27 agosto 1859. Il petrolio viene scoperto a Titusville (Pennsylvania). È il primo pozzo petrolifero redditizio del mondo.",
+"voce": "Petrolio",
+"fonte": "https://it.wikipedia.org/wiki/Petrolio"
+},
+{
+"tipo": "nascita",
+"anno": 1770,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Georg Wilhelm Friedrich Hegel",
+"motivo": "Il 27 agosto 1770 nasceva Georg Wilhelm Friedrich Hegel, filosofo e teologo tedesco.",
+"voce": "Georg Wilhelm Friedrich Hegel",
+"fonte": "https://it.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel"
+}
+],
+"08-28": [
+{
+"tipo": "conquista",
+"anno": 1963,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "I have a dream",
+"motivo": "28 agosto 1963. A Washington Martin Luther King pronuncia il discorso «I have a dream».",
+"voce": "I have a dream",
+"fonte": "https://it.wikipedia.org/wiki/I_have_a_dream"
+},
+{
+"tipo": "nascita",
+"anno": 1749,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Johann Wolfgang von Goethe",
+"motivo": "Il 28 agosto 1749 nasceva Johann Wolfgang von Goethe, scrittore, poeta e drammaturgo tedesco.",
+"voce": "Johann Wolfgang von Goethe",
+"fonte": "https://it.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+}
+],
+"08-29": [
+{
+"tipo": "invenzione",
+"anno": 1831,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Michael Faraday",
+"motivo": "29 agosto 1831. Michael Faraday scopre l’induzione elettromagnetica.",
+"voce": "Michael Faraday",
+"fonte": "https://it.wikipedia.org/wiki/Michael_Faraday"
+},
+{
+"tipo": "invenzione",
+"anno": 1885,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Gottlieb Daimler",
+"motivo": "29 agosto 1885. Gottlieb Daimler brevetta la prima motocicletta.",
+"voce": "Gottlieb Daimler",
+"fonte": "https://it.wikipedia.org/wiki/Gottlieb_Daimler"
+}
+],
+"08-30": [
+{
+"tipo": "nascita",
+"anno": 1797,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Mary Shelley",
+"motivo": "Il 30 agosto 1797 nasceva Mary Shelley, scrittrice, saggista e filosofa britannica.",
+"voce": "Mary Shelley",
+"fonte": "https://it.wikipedia.org/wiki/Mary_Shelley"
+},
+{
+"tipo": "nascita",
+"anno": 1748,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Jacques-Louis David",
+"motivo": "Il 30 agosto 1748 nasceva Jacques-Louis David, pittore e politico francese.",
+"voce": "Jacques-Louis David",
+"fonte": "https://it.wikipedia.org/wiki/Jacques-Louis_David"
+}
+],
+"08-31": [
+{
+"tipo": "nascita",
+"anno": 1870,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Maria Montessori",
+"motivo": "Il 31 agosto 1870 nasceva Maria Montessori, pedagogista, medico e educatrice italiana.",
+"voce": "Maria Montessori",
+"fonte": "https://it.wikipedia.org/wiki/Maria_Montessori"
+},
+{
+"tipo": "invenzione",
+"anno": 1891,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Kinetoscopio",
+"motivo": "31 agosto 1891. Thomas Edison brevetta il kinetoscopio, strumento sviluppato da William Kennedy Laurie Dickson.",
+"voce": "Kinetoscopio",
+"fonte": "https://it.wikipedia.org/wiki/Kinetoscopio"
+}
+],
+"09-01": [
+{
+"tipo": "invenzione",
+"anno": 1981,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "IBM",
+"motivo": "1º settembre 1981. L’IBM lancia sul mercato il primo personal computer: il «5150», basato su processore «Intel 8088».",
+"voce": "IBM",
+"fonte": "https://it.wikipedia.org/wiki/IBM"
+},
+{
+"tipo": "invenzione",
+"anno": 1979,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Pioneer 11",
+"motivo": "1º settembre 1979. La sonda spaziale statunitense Pioneer 11 diventa la prima a visitare Saturno passando sul pianeta ad una distanza di 21.000 km.",
+"voce": "Pioneer 11",
+"fonte": "https://it.wikipedia.org/wiki/Pioneer_11"
+}
+],
+"09-02": [
+{
+"tipo": "conquista",
+"anno": 1990,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Convenzione internazionale sui diritti dell’infanzia",
+"motivo": "2 settembre 1990. Entra in vigore la Convenzione internazionale sui diritti dell’infanzia.",
+"voce": "Convenzione internazionale sui diritti dell'infanzia",
+"fonte": "https://it.wikipedia.org/wiki/Convenzione_internazionale_sui_diritti_dell%27infanzia"
+},
+{
+"tipo": "invenzione",
+"anno": 1882,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "William Nicholson Jennings",
+"motivo": "2 settembre 1882. A Filadelfia, il fotografo William Nicholson Jennings riesce a fotografare per la prima volta un fulmine.",
+"voce": "William Nicholson Jennings",
+"fonte": "https://it.wikipedia.org/wiki/William_Nicholson_Jennings"
+}
+],
+"09-03": [
+{
+"tipo": "conquista",
+"anno": 1791,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Assemblea nazionale costituente",
+"motivo": "3 settembre 1791. Approvazione da parte dell’Assemblea nazionale costituente francese della costituzione che sancisce la nascita della monarchia costituzionale.",
+"voce": "Assemblea nazionale costituente",
+"fonte": "https://it.wikipedia.org/wiki/Assemblea_nazionale_costituente"
+}
+],
+"09-04": [
+{
+"tipo": "invenzione",
+"anno": 1888,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "George Eastman",
+"motivo": "4 settembre 1888. George Eastman registra il marchio Kodak e deposita un brevetto per la fotocamera che utilizza il rullino.",
+"voce": "George Eastman (imprenditore)",
+"fonte": "https://it.wikipedia.org/wiki/George_Eastman_(imprenditore)"
+},
+{
+"tipo": "invenzione",
+"anno": 1882,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Thomas Edison",
+"motivo": "4 settembre 1882. Thomas Edison inaugura a New York la prima rete d’illuminazione elettrica al mondo.",
+"voce": "Thomas Edison",
+"fonte": "https://it.wikipedia.org/wiki/Thomas_Edison"
+}
+],
+"09-05": [
+{
+"tipo": "nascita",
+"anno": 1827,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Goffredo Mameli",
+"motivo": "Il 5 settembre 1827 nasceva Goffredo Mameli, poeta e patriota italiano.",
+"voce": "Goffredo Mameli",
+"fonte": "https://it.wikipedia.org/wiki/Goffredo_Mameli"
+},
+{
+"tipo": "invenzione",
+"anno": 1977,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Voyager 1",
+"motivo": "5 settembre 1977. Programma Voyager: la sonda Voyager 1 viene lanciata dopo un breve ritardo.",
+"voce": "Voyager 1",
+"fonte": "https://it.wikipedia.org/wiki/Voyager_1"
+}
+],
+"09-06": [
+{
+"tipo": "nascita",
+"anno": 1925,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Andrea Camilleri",
+"motivo": "Il 6 settembre 1925 nasceva Andrea Camilleri, scrittore, sceneggiatore e regista italiano.",
+"voce": "Andrea Camilleri",
+"fonte": "https://it.wikipedia.org/wiki/Andrea_Camilleri"
+},
+{
+"tipo": "evento",
+"anno": 1522,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Victoria",
+"motivo": "6 settembre 1522. La nave «Victoria», della spedizione di Magellano, torna in Spagna dopo il primo giro del mondo.",
+"voce": "Victoria (nave)",
+"fonte": "https://it.wikipedia.org/wiki/Victoria_(nave)"
+}
+],
+"09-07": [
+{
+"tipo": "conquista",
+"anno": 1822,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Indipendenza del Brasile",
+"motivo": "7 settembre 1822. Il Brasile dichiara l’indipendenza dal Portogallo.",
+"voce": "Indipendenza del Brasile",
+"fonte": "https://it.wikipedia.org/wiki/Indipendenza_del_Brasile"
+}
+],
+"09-08": [
+{
+"tipo": "simbolo",
+"anno": 1504,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "David",
+"motivo": "8 settembre 1504. A Firenze, in piazza della Signoria, si svela il «David» di Michelangelo.",
+"voce": "David (Michelangelo)",
+"fonte": "https://it.wikipedia.org/wiki/David_(Michelangelo)"
+}
+],
+"09-09": [
+{
+"tipo": "nascita",
+"anno": 1908,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Cesare Pavese",
+"motivo": "Il 9 settembre 1908 nasceva Cesare Pavese, scrittore, poeta e traduttore italiano.",
+"voce": "Cesare Pavese",
+"fonte": "https://it.wikipedia.org/wiki/Cesare_Pavese"
+}
+],
+"09-10": [
+{
+"tipo": "evento",
+"anno": 1919,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Trattato di Saint-Germain-en-Laye",
+"motivo": "10 settembre 1919. Il Trattato di Saint-Germain ridisegna i confini dell’Austria dopo la Prima guerra mondiale.",
+"voce": "Trattato di Saint-Germain-en-Laye (1919)",
+"fonte": "https://it.wikipedia.org/wiki/Trattato_di_Saint-Germain-en-Laye_(1919)"
+}
+],
+"09-11": [
+{
+"tipo": "invenzione",
+"anno": 1795,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Tram",
+"motivo": "11 settembre 1795. A Crich, in Inghilterra, parte il primo prototipo di tranvia a cavalli, ad opera di Benjamin Outram.",
+"voce": "Tram",
+"fonte": "https://it.wikipedia.org/wiki/Tram"
+}
+],
+"09-12": [
+{
+"tipo": "conquista",
+"anno": 1848,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione svizzera del 1848",
+"motivo": "12 settembre 1848. La Confederazione elvetica adotta ufficialmente la prima costituzione federale e si trasforma in uno Stato liberale moderno.",
+"voce": "Costituzione svizzera del 1848",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_svizzera_del_1848"
+}
+],
+"09-13": [
+{
+"tipo": "simbolo",
+"anno": 1867,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Galleria Vittorio Emanuele II",
+"motivo": "13 settembre 1867. La Galleria Vittorio Emanuele II viene inaugurata a Milano; i lavori di completamento finiranno però nel 1877.",
+"voce": "Galleria Vittorio Emanuele II",
+"fonte": "https://it.wikipedia.org/wiki/Galleria_Vittorio_Emanuele_II"
+},
+{
+"tipo": "nascita",
+"anno": 1819,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Clara Schumann",
+"motivo": "Il 13 settembre 1819 nasceva Clara Schumann, pianista e compositrice tedesca.",
+"voce": "Clara Schumann",
+"fonte": "https://it.wikipedia.org/wiki/Clara_Schumann"
+}
+],
+"09-14": [
+{
+"tipo": "nascita",
+"anno": 1760,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Luigi Cherubini",
+"motivo": "Il 14 settembre 1760 nasceva Luigi Cherubini, compositore italiano.",
+"voce": "Luigi Cherubini",
+"fonte": "https://it.wikipedia.org/wiki/Luigi_Cherubini"
+},
+{
+"tipo": "invenzione",
+"anno": 1886,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Macchina per scrivere",
+"motivo": "14 settembre 1886. Brevettato il nastro della macchina per scrivere.",
+"voce": "Macchina per scrivere",
+"fonte": "https://it.wikipedia.org/wiki/Macchina_per_scrivere"
+}
+],
+"09-15": [
+{
+"tipo": "nascita",
+"anno": 1890,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Agatha Christie",
+"motivo": "Il 15 settembre 1890 nasceva Agatha Christie, scrittrice e drammaturga britannica.",
+"voce": "Agatha Christie",
+"fonte": "https://it.wikipedia.org/wiki/Agatha_Christie"
+},
+{
+"tipo": "invenzione",
+"anno": 1830,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ferrovia Liverpool-Manchester",
+"motivo": "15 settembre 1830. In Gran Bretagna viene inaugurata la ferrovia Liverpool-Manchester, la prima linea ferroviaria del mondo.",
+"voce": "Ferrovia Liverpool-Manchester",
+"fonte": "https://it.wikipedia.org/wiki/Ferrovia_Liverpool-Manchester"
+}
+],
+"09-16": [
+{
+"tipo": "tragedia",
+"anno": 1904,
+"tema": "societa",
+"tono": "sobrio",
+"titolo": "Sciopero generale del 1904",
+"motivo": "16 settembre 1904. In Italia comincia il primo sciopero generale, dopo la strage dei minatori di Buggerru.",
+"voce": "Sciopero generale del 1904",
+"fonte": "https://it.wikipedia.org/wiki/Sciopero_generale_del_1904"
+}
+],
+"09-17": [
+{
+"tipo": "conquista",
+"anno": 1787,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione degli Stati Uniti d’America",
+"motivo": "17 settembre 1787. A Filadelfia viene firmata la Costituzione degli Stati Uniti.",
+"voce": "Costituzione degli Stati Uniti d'America",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_degli_Stati_Uniti_d%27America"
+},
+{
+"tipo": "evento",
+"anno": 1980,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Solidarność",
+"motivo": "17 settembre 1980. In Polonia viene fondato il sindacato Solidarność.",
+"voce": "Solidarność",
+"fonte": "https://it.wikipedia.org/wiki/Solidarno%C5%9B%C4%87"
+}
+],
+"09-18": [
+{
+"tipo": "evento",
+"anno": 1851,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "The New York Times",
+"motivo": "18 settembre 1851. Il «New York Times» inizia le pubblicazioni.",
+"voce": "The New York Times",
+"fonte": "https://it.wikipedia.org/wiki/The_New_York_Times"
+}
+],
+"09-19": [
+{
+"tipo": "conquista",
+"anno": 1893,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Suffragio femminile",
+"motivo": "19 settembre 1893. La Nuova Zelanda è il primo Stato autonomo a riconoscere il voto alle donne.",
+"voce": "Suffragio femminile",
+"fonte": "https://it.wikipedia.org/wiki/Suffragio_femminile"
+},
+{
+"tipo": "evento",
+"anno": 1991,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Mummia del Similaun",
+"motivo": "19 settembre 1991. Sulle Alpi, vicino al Similaun, due escursionisti trovano la mummia di Ötzi.",
+"voce": "Mummia del Similaun",
+"fonte": "https://it.wikipedia.org/wiki/Mummia_del_Similaun"
+}
+],
+"09-20": [
+{
+"tipo": "evento",
+"anno": 1905,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "La presa di Roma",
+"motivo": "20 settembre 1905. Prima proiezione pubblica di un film italiano: «La presa di Roma» di Filoteo Alberini.",
+"voce": "La presa di Roma",
+"fonte": "https://it.wikipedia.org/wiki/La_presa_di_Roma"
+}
+],
+"09-21": [
+{
+"tipo": "invenzione",
+"anno": 1924,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Autostrada dei Laghi",
+"motivo": "21 settembre 1924. A Lainate si inaugura il primo tratto dell’autostrada dei Laghi, da Milano a Varese.",
+"voce": "Autostrada dei Laghi",
+"fonte": "https://it.wikipedia.org/wiki/Autostrada_dei_Laghi"
+},
+{
+"tipo": "evento",
+"anno": 1937,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Lo Hobbit",
+"motivo": "21 settembre 1937. Esce «Lo Hobbit» di J. R. R. Tolkien.",
+"voce": "Lo Hobbit",
+"fonte": "https://it.wikipedia.org/wiki/Lo_Hobbit"
+}
+],
+"09-22": [
+{
+"tipo": "nascita",
+"anno": 1791,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Michael Faraday",
+"motivo": "Il 22 settembre 1791 nasceva Michael Faraday, fisico, chimico e divulgatore scientifico britannico.",
+"voce": "Michael Faraday",
+"fonte": "https://it.wikipedia.org/wiki/Michael_Faraday"
+},
+{
+"tipo": "evento",
+"anno": 1888,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "National Geographic Magazine",
+"motivo": "22 settembre 1888. Viene pubblicata per la prima volta la rivista «National Geographic Magazine».",
+"voce": "National Geographic Magazine",
+"fonte": "https://it.wikipedia.org/wiki/National_Geographic_Magazine"
+}
+],
+"09-23": [
+{
+"tipo": "invenzione",
+"anno": 1846,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Scoperta di Nettuno",
+"motivo": "23 settembre 1846. Si scopre il pianeta Nettuno, trovato prima con i calcoli e poi con il telescopio.",
+"voce": "Scoperta di Nettuno",
+"fonte": "https://it.wikipedia.org/wiki/Scoperta_di_Nettuno"
+}
+],
+"09-24": [
+{
+"tipo": "evento",
+"anno": 1959,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Zecchino d’Oro 1959",
+"motivo": "24 settembre 1959. Va in onda per la prima volta lo «Zecchino d’Oro».",
+"voce": "Zecchino d'Oro 1959",
+"fonte": "https://it.wikipedia.org/wiki/Zecchino_d%27Oro_1959"
+},
+{
+"tipo": "invenzione",
+"anno": 1852,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Dirigibile",
+"motivo": "24 settembre 1852. Vola il primo dirigibile.",
+"voce": "Dirigibile",
+"fonte": "https://it.wikipedia.org/wiki/Dirigibile"
+}
+],
+"09-25": [
+{
+"tipo": "nascita",
+"anno": 1896,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Sandro Pertini",
+"motivo": "Il 25 settembre 1896 nasceva Sandro Pertini, politico, giornalista e partigiano italiano.",
+"voce": "Sandro Pertini",
+"fonte": "https://it.wikipedia.org/wiki/Sandro_Pertini"
+},
+{
+"tipo": "simbolo",
+"anno": 1956,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Cavo sottomarino",
+"motivo": "25 settembre 1956. Viene inaugurato il primo cavo sottomarino transatlantico, tra Scozia e Terranova.",
+"voce": "Cavo sottomarino",
+"fonte": "https://it.wikipedia.org/wiki/Cavo_sottomarino"
+}
+],
+"09-26": [
+{
+"tipo": "evento",
+"anno": 1957,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "West Side Story",
+"motivo": "26 settembre 1957. A Broadway debutta il musical «West Side Story» di Leonard Bernstein.",
+"voce": "West Side Story",
+"fonte": "https://it.wikipedia.org/wiki/West_Side_Story"
+}
+],
+"09-27": [
+{
+"tipo": "nascita",
+"anno": 1871,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Grazia Deledda",
+"motivo": "Il 27 settembre 1871 nasceva Grazia Deledda, scrittrice italiana.",
+"voce": "Grazia Deledda",
+"fonte": "https://it.wikipedia.org/wiki/Grazia_Deledda"
+},
+{
+"tipo": "invenzione",
+"anno": 1998,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Google",
+"motivo": "27 settembre 1998. Nasce il motore di ricerca Google.",
+"voce": "Google",
+"fonte": "https://it.wikipedia.org/wiki/Google"
+}
+],
+"09-28": [
+{
+"tipo": "evento",
+"anno": 2003,
+"tema": "societa",
+"tono": "sobrio",
+"titolo": "Black out in Italia del 2003",
+"motivo": "28 settembre 2003. L’Italia resta al buio per un colossale blackout.",
+"voce": "Black out in Italia del 2003",
+"fonte": "https://it.wikipedia.org/wiki/Black_out_in_Italia_del_2003"
+},
+{
+"tipo": "invenzione",
+"anno": 1951,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Seth Barnes Nicholson",
+"motivo": "28 settembre 1951. Scoperta da parte di Seth Barnes Nicholson di un satellite di Giove, Ananke.",
+"voce": "Seth Barnes Nicholson",
+"fonte": "https://it.wikipedia.org/wiki/Seth_Barnes_Nicholson"
+}
+],
+"09-29": [
+{
+"tipo": "nascita",
+"anno": 1901,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Enrico Fermi",
+"motivo": "Il 29 settembre 1901 nasceva Enrico Fermi, fisico italiano.",
+"voce": "Enrico Fermi",
+"fonte": "https://it.wikipedia.org/wiki/Enrico_Fermi"
+},
+{
+"tipo": "nascita",
+"anno": 1571,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Caravaggio",
+"motivo": "Il 29 settembre 1571 nasceva Caravaggio, pittore italiano.",
+"voce": "Caravaggio",
+"fonte": "https://it.wikipedia.org/wiki/Caravaggio"
+},
+{
+"tipo": "nascita",
+"anno": 1547,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Miguel de Cervantes",
+"motivo": "Il 29 settembre 1547 nasceva Miguel de Cervantes, scrittore, poeta e drammaturgo spagnolo.",
+"voce": "Miguel de Cervantes",
+"fonte": "https://it.wikipedia.org/wiki/Miguel_de_Cervantes"
+}
+],
+"09-30": [
+{
+"tipo": "evento",
+"anno": 1948,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Tex",
+"motivo": "30 settembre 1948. Esce in edicola il primo albo di Tex Willer, di Gian Luigi Bonelli e Aurelio Galleppini.",
+"voce": "Tex (fumetto)",
+"fonte": "https://it.wikipedia.org/wiki/Tex_(fumetto)"
+},
+{
+"tipo": "evento",
+"anno": 1791,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Il flauto magico",
+"motivo": "30 settembre 1791. In un piccolo teatro di Vienna, il Theater auf der Wieden, viene rappresentata in prima assoluta l’opera «Il flauto magico», di Wolfgang Amadeus Mozart.",
+"voce": "Il flauto magico",
+"fonte": "https://it.wikipedia.org/wiki/Il_flauto_magico"
+}
+],
+"10-01": [
+{
+"tipo": "invenzione",
+"anno": 1969,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Concorde",
+"motivo": "1º ottobre 1969. Il Concorde infrange la barriera del suono per la prima volta.",
+"voce": "Concorde",
+"fonte": "https://it.wikipedia.org/wiki/Concorde"
+}
+],
+"10-02": [
+{
+"tipo": "evento",
+"anno": 1950,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Peanuts",
+"motivo": "2 ottobre 1950. Escono per la prima volta i «Peanuts» di Charles M. Schulz, con Charlie Brown.",
+"voce": "Peanuts",
+"fonte": "https://it.wikipedia.org/wiki/Peanuts"
+}
+],
+"10-03": [
+{
+"tipo": "invenzione",
+"anno": 1839,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ferrovia Napoli-Portici",
+"motivo": "3 ottobre 1839. Inaugurazione della prima linea ferroviaria italiana, la Napoli-Portici.",
+"voce": "Ferrovia Napoli-Portici",
+"fonte": "https://it.wikipedia.org/wiki/Ferrovia_Napoli-Portici"
+}
+],
+"10-04": [
+{
+"tipo": "invenzione",
+"anno": 1957,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sputnik 1",
+"motivo": "4 ottobre 1957. L’Unione Sovietica lancia lo Sputnik 1, il primo satellite artificiale.",
+"voce": "Sputnik 1",
+"fonte": "https://it.wikipedia.org/wiki/Sputnik_1"
+},
+{
+"tipo": "simbolo",
+"anno": 1964,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Autostrada A1",
+"motivo": "4 ottobre 1964. Si completa l’Autostrada del Sole, da Milano a Napoli.",
+"voce": "Autostrada A1 (Italia)",
+"fonte": "https://it.wikipedia.org/wiki/Autostrada_A1_(Italia)"
+}
+],
+"10-05": [
+{
+"tipo": "evento",
+"anno": 1690,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Accademia dell’Arcadia",
+"motivo": "5 ottobre 1690. A Roma nasce l’Accademia dell’Arcadia.",
+"voce": "Accademia dell'Arcadia",
+"fonte": "https://it.wikipedia.org/wiki/Accademia_dell%27Arcadia"
+}
+],
+"10-06": [
+{
+"tipo": "evento",
+"anno": 1924,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Radio",
+"motivo": "6 ottobre 1924. In Italia iniziano le prime trasmissioni radiofoniche.",
+"voce": "Radio (mass media)",
+"fonte": "https://it.wikipedia.org/wiki/Radio_(mass_media)"
+},
+{
+"tipo": "invenzione",
+"anno": 1990,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ulysses",
+"motivo": "6 ottobre 1990. Avviene il lancio della sonda spaziale «Ulysses» per lo studio del Sole.",
+"voce": "Ulysses (sonda spaziale)",
+"fonte": "https://it.wikipedia.org/wiki/Ulysses_(sonda_spaziale)"
+}
+],
+"10-07": [
+{
+"tipo": "invenzione",
+"anno": 1959,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Luna 3",
+"motivo": "7 ottobre 1959. La sonda russa «Luna 3» fotografa per la prima volta la faccia nascosta della Luna.",
+"voce": "Luna 3",
+"fonte": "https://it.wikipedia.org/wiki/Luna_3"
+}
+],
+"10-08": [
+{
+"tipo": "invenzione",
+"anno": 1604,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "SN 1604",
+"motivo": "8 ottobre 1604. Viene avvistata per la prima volta la supernova Keplero.",
+"voce": "SN 1604",
+"fonte": "https://it.wikipedia.org/wiki/SN_1604"
+},
+{
+"tipo": "conquista",
+"anno": 1600,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "San Marino",
+"motivo": "8 ottobre 1600. San Marino adotta la sua costituzione scritta.",
+"voce": "San Marino",
+"fonte": "https://it.wikipedia.org/wiki/San_Marino"
+}
+],
+"10-09": [
+{
+"tipo": "nascita",
+"anno": 1940,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "John Lennon",
+"motivo": "Il 9 ottobre 1940 nasceva John Lennon, cantautore, polistrumentista e artista britannico.",
+"voce": "John Lennon",
+"fonte": "https://it.wikipedia.org/wiki/John_Lennon"
+}
+],
+"10-10": [
+{
+"tipo": "nascita",
+"anno": 1813,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Giuseppe Verdi",
+"motivo": "Il 10 ottobre 1813 nasceva Giuseppe Verdi, compositore, drammaturgo e politico italiano.",
+"voce": "Giuseppe Verdi",
+"fonte": "https://it.wikipedia.org/wiki/Giuseppe_Verdi"
+},
+{
+"tipo": "nascita",
+"anno": 1861,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Fridtjof Nansen",
+"motivo": "Il 10 ottobre 1861 nasceva Fridtjof Nansen, esploratore, scienziato e politico norvegese.",
+"voce": "Fridtjof Nansen",
+"fonte": "https://it.wikipedia.org/wiki/Fridtjof_Nansen"
+}
+],
+"10-11": [
+{
+"tipo": "simbolo",
+"anno": 1109,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Torre degli Asinelli",
+"motivo": "11 ottobre 1109. Costruzione della Torre degli Asinelli a Bologna.",
+"voce": "Torre degli Asinelli",
+"fonte": "https://it.wikipedia.org/wiki/Torre_degli_Asinelli"
+}
+],
+"10-12": [
+{
+"tipo": "evento",
+"anno": 1492,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Primo viaggio di Cristoforo Colombo",
+"motivo": "12 ottobre 1492. Cristoforo Colombo approda sull’isola di Guanahani, nelle attuali Bahamas.",
+"voce": "Primo viaggio di Cristoforo Colombo",
+"fonte": "https://it.wikipedia.org/wiki/Primo_viaggio_di_Cristoforo_Colombo"
+},
+{
+"tipo": "simbolo",
+"anno": 1946,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Il Canto degli Italiani",
+"motivo": "12 ottobre 1946. L’Italia adotta l’«Inno di Mameli» come inno nazionale provvisorio.",
+"voce": "Il Canto degli Italiani",
+"fonte": "https://it.wikipedia.org/wiki/Il_Canto_degli_Italiani"
+}
+],
+"10-13": [
+{
+"tipo": "simbolo",
+"anno": 1792,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Casa Bianca",
+"motivo": "13 ottobre 1792. A Washington, viene posata la prima pietra di quella che dal 1818 sarà conosciuta come Casa Bianca.",
+"voce": "Casa Bianca",
+"fonte": "https://it.wikipedia.org/wiki/Casa_Bianca"
+}
+],
+"10-14": [
+{
+"tipo": "simbolo",
+"anno": 1966,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Metropolitana di Montréal",
+"motivo": "14 ottobre 1966. La città di Montréal inaugura il suo sistema di trasporto metropolitano.",
+"voce": "Metropolitana di Montréal",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_Montr%C3%A9al"
+}
+],
+"10-15": [
+{
+"tipo": "evento",
+"anno": 1822,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Corpo forestale dello Stato",
+"motivo": "15 ottobre 1822. Su istituzione del re di Sardegna Carlo Felice di Savoia, nasce il Corpo forestale dello Stato.",
+"voce": "Corpo forestale dello Stato",
+"fonte": "https://it.wikipedia.org/wiki/Corpo_forestale_dello_Stato"
+}
+],
+"10-16": [
+{
+"tipo": "evento",
+"anno": 1817,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giovanni Battista Belzoni",
+"motivo": "16 ottobre 1817. Nella Valle dei Re Giovanni Battista Belzoni scopre la tomba del faraone Seti I.",
+"voce": "Giovanni Battista Belzoni",
+"fonte": "https://it.wikipedia.org/wiki/Giovanni_Battista_Belzoni"
+}
+],
+"10-17": [
+{
+"tipo": "invenzione",
+"anno": 1919,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Metropolitana di Madrid",
+"motivo": "17 ottobre 1919. Il re Alfonso XIII di Spagna inaugura il primo tratto della Metropolitana di Madrid.",
+"voce": "Metropolitana di Madrid",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_Madrid"
+}
+],
+"10-18": [
+{
+"tipo": "evento",
+"anno": 1975,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "FAI - Fondo per l’Ambiente italiano",
+"motivo": "18 ottobre 1975. In Italia nasce ufficialmente il FAI - Fondo per l’Ambiente Italiano.",
+"voce": "FAI - Fondo per l'Ambiente italiano",
+"fonte": "https://it.wikipedia.org/wiki/FAI_-_Fondo_per_l%27Ambiente_italiano"
+},
+{
+"tipo": "evento",
+"anno": 1810,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Scuola Normale Superiore",
+"motivo": "18 ottobre 1810. Viene fondata la Scuola Normale Superiore di Pisa.",
+"voce": "Scuola Normale Superiore",
+"fonte": "https://it.wikipedia.org/wiki/Scuola_Normale_Superiore"
+}
+],
+"10-19": [
+{
+"tipo": "nascita",
+"anno": 1862,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Auguste Lumière",
+"motivo": "Il 19 ottobre 1862 nasceva Auguste Lumière, inventore del cinematografo con il fratello Louis.",
+"voce": "Auguste e Louis Lumière",
+"fonte": "https://it.wikipedia.org/wiki/Auguste_e_Louis_Lumi%C3%A8re"
+},
+{
+"tipo": "simbolo",
+"anno": 1434,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Università degli Studi di Catania",
+"motivo": "19 ottobre 1434. Fondazione dell’Università degli Studi di Catania, la prima della storia in Sicilia.",
+"voce": "Università degli Studi di Catania",
+"fonte": "https://it.wikipedia.org/wiki/Universit%C3%A0_degli_Studi_di_Catania"
+}
+],
+"10-20": [
+{
+"tipo": "conquista",
+"anno": 1999,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Esercito Italiano",
+"motivo": "20 ottobre 1999. Una legge apre alle donne l’arruolamento nell’Esercito Italiano.",
+"voce": "Esercito Italiano",
+"fonte": "https://it.wikipedia.org/wiki/Esercito_Italiano"
+},
+{
+"tipo": "nascita",
+"anno": 1632,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Christopher Wren",
+"motivo": "Il 20 ottobre 1632 nasceva Christopher Wren, architetto, fisico e matematico inglese.",
+"voce": "Christopher Wren",
+"fonte": "https://it.wikipedia.org/wiki/Christopher_Wren"
+}
+],
+"10-21": [
+{
+"tipo": "invenzione",
+"anno": 1879,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Lampadina",
+"motivo": "21 ottobre 1879. Thomas Edison testa la prima lampadina funzionante in modo efficace (resterà accesa per 13 ore e mezza prima di bruciarsi).",
+"voce": "Lampadina",
+"fonte": "https://it.wikipedia.org/wiki/Lampadina"
+},
+{
+"tipo": "conquista",
+"anno": 1945,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Elezioni legislative in Francia del 1945",
+"motivo": "21 ottobre 1945. In Francia le donne votano per la prima volta alle elezioni politiche.",
+"voce": "Elezioni legislative in Francia del 1945",
+"fonte": "https://it.wikipedia.org/wiki/Elezioni_legislative_in_Francia_del_1945"
+},
+{
+"tipo": "nascita",
+"anno": 1833,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Alfred Nobel",
+"motivo": "Il 21 ottobre 1833 nasceva Alfred Nobel, chimico, imprenditore e filantropo svedese.",
+"voce": "Alfred Nobel",
+"fonte": "https://it.wikipedia.org/wiki/Alfred_Nobel"
+}
+],
+"10-22": [
+{
+"tipo": "nascita",
+"anno": 1913,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Robert Capa",
+"motivo": "Il 22 ottobre 1913 nasceva Robert Capa, fotografo ungherese.",
+"voce": "Robert Capa",
+"fonte": "https://it.wikipedia.org/wiki/Robert_Capa"
+}
+],
+"10-23": [
+{
+"tipo": "evento",
+"anno": 1863,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Club Alpino Italiano",
+"motivo": "23 ottobre 1863. Quintino Sella fonda il Club Alpino Italiano.",
+"voce": "Club Alpino Italiano",
+"fonte": "https://it.wikipedia.org/wiki/Club_Alpino_Italiano"
+},
+{
+"tipo": "conquista",
+"anno": 1915,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Suffragio femminile",
+"motivo": "23 ottobre 1915. A New York decine di migliaia di donne marciano per chiedere il voto.",
+"voce": "Suffragio femminile",
+"fonte": "https://it.wikipedia.org/wiki/Suffragio_femminile"
+}
+],
+"10-24": [
+{
+"tipo": "invenzione",
+"anno": 2003,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Concorde",
+"motivo": "24 ottobre 2003. L’aereo di linea supersonico Concorde effettua il suo ultimo volo di linea da New York a Londra.",
+"voce": "Concorde",
+"fonte": "https://it.wikipedia.org/wiki/Concorde"
+}
+],
+"10-25": [
+{
+"tipo": "nascita",
+"anno": 1881,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Pablo Picasso",
+"motivo": "Il 25 ottobre 1881 nasceva Pablo Picasso, pittore e scultore spagnolo.",
+"voce": "Pablo Picasso",
+"fonte": "https://it.wikipedia.org/wiki/Pablo_Picasso"
+},
+{
+"tipo": "invenzione",
+"anno": 1671,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Giapeto",
+"motivo": "25 ottobre 1671. Giovanni Cassini scopre Giapeto, il primo dei 4 satelliti naturali di Saturno da lui scoperti.",
+"voce": "Giapeto (astronomia)",
+"fonte": "https://it.wikipedia.org/wiki/Giapeto_(astronomia)"
+}
+],
+"10-26": [
+{
+"tipo": "evento",
+"anno": 1860,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Incontro di Teano",
+"motivo": "26 ottobre 1860. Incontro tra Giuseppe Garibaldi e Vittorio Emanuele II a Teano.",
+"voce": "Incontro di Teano",
+"fonte": "https://it.wikipedia.org/wiki/Incontro_di_Teano"
+}
+],
+"10-27": [
+{
+"tipo": "invenzione",
+"anno": 1904,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Metropolitana di New York",
+"motivo": "27 ottobre 1904. A New York si inaugura la prima linea della metropolitana.",
+"voce": "Metropolitana di New York",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_New_York"
+},
+{
+"tipo": "nascita",
+"anno": 1728,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "James Cook",
+"motivo": "Il 27 ottobre 1728 nasceva James Cook, esploratore, navigatore e cartografo britannico.",
+"voce": "James Cook",
+"fonte": "https://it.wikipedia.org/wiki/James_Cook"
+}
+],
+"10-28": [
+{
+"tipo": "simbolo",
+"anno": 1886,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Statua della Libertà",
+"motivo": "28 ottobre 1886. A New York si inaugura la Statua della Libertà.",
+"voce": "Statua della Libertà",
+"fonte": "https://it.wikipedia.org/wiki/Statua_della_Libert%C3%A0"
+},
+{
+"tipo": "simbolo",
+"anno": 1636,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Università di Harvard",
+"motivo": "28 ottobre 1636. Cambridge (USA): viene fondata l’Università di Harvard.",
+"voce": "Università di Harvard",
+"fonte": "https://it.wikipedia.org/wiki/Universit%C3%A0_di_Harvard"
+}
+],
+"10-29": [
+{
+"tipo": "invenzione",
+"anno": 1969,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "ARPANET",
+"motivo": "29 ottobre 1969. Viene stabilito il primo collegamento da computer a computer, ARPANET.",
+"voce": "ARPANET",
+"fonte": "https://it.wikipedia.org/wiki/ARPANET"
+},
+{
+"tipo": "evento",
+"anno": 1787,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Don Giovanni",
+"motivo": "29 ottobre 1787. Al Teatro degli Stati Generali di Praga va in scena la prima rappresentazione del «Don Giovanni» di Wolfgang Amadeus Mozart.",
+"voce": "Don Giovanni (opera)",
+"fonte": "https://it.wikipedia.org/wiki/Don_Giovanni_(opera)"
+}
+],
+"10-30": [
+{
+"tipo": "conquista",
+"anno": 1905,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Nicola II di Russia",
+"motivo": "30 ottobre 1905. Lo zar Nicola II di Russia concede alla Russia la sua prima costituzione, creando un’assemblea legislativa.",
+"voce": "Nicola II di Russia",
+"fonte": "https://it.wikipedia.org/wiki/Nicola_II_di_Russia"
+}
+],
+"10-31": [
+{
+"tipo": "invenzione",
+"anno": 2005,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Idra",
+"motivo": "31 ottobre 2005. Viene annunciata la scoperta di due piccole lune di Plutone, poi chiamate Notte e Idra.",
+"voce": "Idra (satellite)",
+"fonte": "https://it.wikipedia.org/wiki/Idra_(satellite)"
+}
+],
+"11-01": [
+{
+"tipo": "simbolo",
+"anno": 1512,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Volta della Cappella Sistina",
+"motivo": "1º novembre 1512. La volta della Cappella Sistina, dipinta da Michelangelo, viene mostrata al pubblico.",
+"voce": "Volta della Cappella Sistina",
+"fonte": "https://it.wikipedia.org/wiki/Volta_della_Cappella_Sistina"
+},
+{
+"tipo": "invenzione",
+"anno": 1964,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Metropolitana di Milano",
+"motivo": "1º novembre 1964. Si inaugura la prima linea della metropolitana di Milano.",
+"voce": "Metropolitana di Milano",
+"fonte": "https://it.wikipedia.org/wiki/Metropolitana_di_Milano"
+}
+],
+"11-02": [
+{
+"tipo": "conquista",
+"anno": 2000,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Stazione spaziale internazionale",
+"motivo": "2 novembre 2000. Il primo equipaggio entra nella Stazione spaziale internazionale.",
+"voce": "Stazione spaziale internazionale",
+"fonte": "https://it.wikipedia.org/wiki/Stazione_spaziale_internazionale"
+}
+],
+"11-03": [
+{
+"tipo": "nascita",
+"anno": 1801,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Vincenzo Bellini",
+"motivo": "Il 3 novembre 1801 nasceva Vincenzo Bellini, compositore italiano.",
+"voce": "Vincenzo Bellini",
+"fonte": "https://it.wikipedia.org/wiki/Vincenzo_Bellini"
+}
+],
+"11-04": [
+{
+"tipo": "simbolo",
+"anno": 1737,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Teatro di San Carlo",
+"motivo": "4 novembre 1737. A Napoli si inaugura il Teatro San Carlo.",
+"voce": "Teatro di San Carlo",
+"fonte": "https://it.wikipedia.org/wiki/Teatro_di_San_Carlo"
+},
+{
+"tipo": "evento",
+"anno": 1869,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Nature",
+"motivo": "4 novembre 1869. Esce il primo numero della rivista scientifica «Nature».",
+"voce": "Nature",
+"fonte": "https://it.wikipedia.org/wiki/Nature"
+}
+],
+"11-05": [
+{
+"tipo": "nascita",
+"anno": 1778,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Giovanni Battista Belzoni",
+"motivo": "Il 5 novembre 1778 nasceva Giovanni Battista Belzoni, esploratore e ingegnere italiano.",
+"voce": "Giovanni Battista Belzoni",
+"fonte": "https://it.wikipedia.org/wiki/Giovanni_Battista_Belzoni"
+},
+{
+"tipo": "conquista",
+"anno": 1872,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Susan B. Anthony",
+"motivo": "5 novembre 1872. Negli Stati Uniti Susan B. Anthony vota, sfidando la legge. Riceverà una multa di 100 dollari.",
+"voce": "Susan B. Anthony",
+"fonte": "https://it.wikipedia.org/wiki/Susan_B._Anthony"
+}
+],
+"11-06": [
+{
+"tipo": "nascita",
+"anno": 1814,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Adolphe Sax",
+"motivo": "Il 6 novembre 1814 nasceva Adolphe Sax, inventore belga.",
+"voce": "Adolphe Sax",
+"fonte": "https://it.wikipedia.org/wiki/Adolphe_Sax"
+}
+],
+"11-07": [
+{
+"tipo": "nascita",
+"anno": 1867,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Marie Curie",
+"motivo": "Il 7 novembre 1867 nasceva Marie Curie, fisica, chimica e matematica polacca.",
+"voce": "Marie Curie",
+"fonte": "https://it.wikipedia.org/wiki/Marie_Curie"
+},
+{
+"tipo": "conquista",
+"anno": 1893,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Diritto di voto",
+"motivo": "7 novembre 1893. Le donne del Colorado ottengono il diritto di voto.",
+"voce": "Diritto di voto",
+"fonte": "https://it.wikipedia.org/wiki/Diritto_di_voto"
+}
+],
+"11-08": [
+{
+"tipo": "invenzione",
+"anno": 1895,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Wilhelm Conrad Röntgen",
+"motivo": "8 novembre 1895. Durante alcuni esperimenti sull’elettricità Wilhelm Conrad Röntgen scopre i raggi x.",
+"voce": "Wilhelm Conrad Röntgen",
+"fonte": "https://it.wikipedia.org/wiki/Wilhelm_Conrad_R%C3%B6ntgen"
+},
+{
+"tipo": "nascita",
+"anno": 1656,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Edmond Halley",
+"motivo": "L’8 novembre 1656 nasceva Edmond Halley, astronomo, matematico e fisico inglese.",
+"voce": "Edmond Halley",
+"fonte": "https://it.wikipedia.org/wiki/Edmond_Halley"
+},
+{
+"tipo": "evento",
+"anno": 1602,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Biblioteca Bodleiana",
+"motivo": "8 novembre 1602. Apre al pubblico la Biblioteca Bodleiana.",
+"voce": "Biblioteca Bodleiana",
+"fonte": "https://it.wikipedia.org/wiki/Biblioteca_Bodleiana"
+}
+],
+"11-09": [
+{
+"tipo": "invenzione",
+"anno": 1991,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Joint European Torus",
+"motivo": "9 novembre 1991. In Inghilterra il reattore sperimentale JET produce per la prima volta una quantità rilevante di energia da fusione.",
+"voce": "Joint European Torus",
+"fonte": "https://it.wikipedia.org/wiki/Joint_European_Torus"
+}
+],
+"11-10": [
+{
+"tipo": "simbolo",
+"anno": 1951,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Telefono",
+"motivo": "10 novembre 1951. Inaugurazione del servizio di telefonate dirette da costa a costa negli Stati Uniti.",
+"voce": "Telefono",
+"fonte": "https://it.wikipedia.org/wiki/Telefono"
+}
+],
+"11-11": [
+{
+"tipo": "nascita",
+"anno": 1821,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Fëdor Dostoevskij",
+"motivo": "L’11 novembre 1821 nasceva Fëdor Dostoevskij, scrittore e filosofo russo.",
+"voce": "Fëdor Dostoevskij",
+"fonte": "https://it.wikipedia.org/wiki/F%C3%ABdor_Dostoevskij"
+},
+{
+"tipo": "invenzione",
+"anno": 1930,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Albert Einstein",
+"motivo": "11 novembre 1930. Albert Einstein e Leó Szilárd ottengono il brevetto per un frigorifero.",
+"voce": "Albert Einstein",
+"fonte": "https://it.wikipedia.org/wiki/Albert_Einstein"
+}
+],
+"11-12": [
+{
+"tipo": "invenzione",
+"anno": 1980,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Voyager 1",
+"motivo": "12 novembre 1980. La sonda spaziale Voyager I della NASA compie il suo passaggio più ravvicinato a Saturno.",
+"voce": "Voyager 1",
+"fonte": "https://it.wikipedia.org/wiki/Voyager_1"
+},
+{
+"tipo": "nascita",
+"anno": 1815,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Elizabeth Cady Stanton",
+"motivo": "Il 12 novembre 1815 nasceva Elizabeth Cady Stanton, attivista statunitense.",
+"voce": "Elizabeth Cady Stanton",
+"fonte": "https://it.wikipedia.org/wiki/Elizabeth_Cady_Stanton"
+}
+],
+"11-13": [
+{
+"tipo": "evento",
+"anno": 1940,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Fantasia",
+"motivo": "13 novembre 1940. A New York viene proiettato per la prima volta «Fantasia» di Walt Disney.",
+"voce": "Fantasia (film)",
+"fonte": "https://it.wikipedia.org/wiki/Fantasia_(film)"
+}
+],
+"11-14": [
+{
+"tipo": "invenzione",
+"anno": 1922,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "BBC",
+"motivo": "14 novembre 1922. La British Broadcasting Corporation (BBC) inizia le trasmissioni radio nel Regno Unito.",
+"voce": "BBC",
+"fonte": "https://it.wikipedia.org/wiki/BBC"
+},
+{
+"tipo": "invenzione",
+"anno": 1971,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Mariner 9",
+"motivo": "14 novembre 1971. Programma Mariner: la sonda spaziale Mariner 9 raggiunge Marte, diventando il primo mezzo spaziale ad orbitare attorno ad un altro pianeta.",
+"voce": "Mariner 9",
+"fonte": "https://it.wikipedia.org/wiki/Mariner_9"
+}
+],
+"11-15": [
+{
+"tipo": "nascita",
+"anno": 1738,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "William Herschel",
+"motivo": "Il 15 novembre 1738 nasceva William Herschel, astronomo, fisico e compositore tedesco.",
+"voce": "William Herschel",
+"fonte": "https://it.wikipedia.org/wiki/William_Herschel"
+}
+],
+"11-16": [
+{
+"tipo": "conquista",
+"anno": 1997,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Wei Jingsheng",
+"motivo": "16 novembre 1997. La Cina rilascia il dissidente Wei Jingsheng, dopo quasi 18 anni di carcere.",
+"voce": "Wei Jingsheng",
+"fonte": "https://it.wikipedia.org/wiki/Wei_Jingsheng"
+}
+],
+"11-17": [
+{
+"tipo": "simbolo",
+"anno": 1869,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Canale di Suez",
+"motivo": "17 novembre 1869. In Egitto, il Canale di Suez, che collega il Mar Mediterraneo al Mar Rosso, viene inaugurato con una cerimonia elaborata.",
+"voce": "Canale di Suez",
+"fonte": "https://it.wikipedia.org/wiki/Canale_di_Suez"
+},
+{
+"tipo": "evento",
+"anno": 1839,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Oberto, Conte di San Bonifacio",
+"motivo": "17 novembre 1839. La prima opera di Giuseppe Verdi, «Oberto, Conte di San Bonifacio», debutta a Milano.",
+"voce": "Oberto, Conte di San Bonifacio",
+"fonte": "https://it.wikipedia.org/wiki/Oberto,_Conte_di_San_Bonifacio"
+}
+],
+"11-18": [
+{
+"tipo": "nascita",
+"anno": 1787,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Louis Daguerre",
+"motivo": "Il 18 novembre 1787 nasceva Louis Daguerre, artista, chimico e fisico francese.",
+"voce": "Louis Daguerre",
+"fonte": "https://it.wikipedia.org/wiki/Louis_Daguerre"
+},
+{
+"tipo": "conquista",
+"anno": 1918,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Repubblica di Lettonia",
+"motivo": "18 novembre 1918. La Lettonia dichiara l’indipendenza dalla Russia.",
+"voce": "Repubblica di Lettonia (1919-1940)",
+"fonte": "https://it.wikipedia.org/wiki/Repubblica_di_Lettonia_(1919-1940)"
+}
+],
+"11-19": [
+{
+"tipo": "evento",
+"anno": 1493,
+"tema": "geografia",
+"tono": "lieto",
+"titolo": "Porto Rico",
+"motivo": "19 novembre 1493. Cristoforo Colombo approda sull’isola che oggi si chiama Porto Rico.",
+"voce": "Porto Rico",
+"fonte": "https://it.wikipedia.org/wiki/Porto_Rico"
+}
+],
+"11-20": [
+{
+"tipo": "evento",
+"anno": 1966,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Cabaret",
+"motivo": "20 novembre 1966. A Broadway debutta il musical «Cabaret».",
+"voce": "Cabaret (musical)",
+"fonte": "https://it.wikipedia.org/wiki/Cabaret_(musical)"
+}
+],
+"11-21": [
+{
+"tipo": "invenzione",
+"anno": 1783,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Jean-François Pilâtre de Rozier",
+"motivo": "21 novembre 1783. A Parigi una mongolfiera porta in volo libero, per la prima volta, due persone.",
+"voce": "Jean-François Pilâtre de Rozier",
+"fonte": "https://it.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Pil%C3%A2tre_de_Rozier"
+}
+],
+"11-22": [
+{
+"tipo": "nascita",
+"anno": 1913,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Benjamin Britten",
+"motivo": "Il 22 novembre 1913 nasceva Benjamin Britten, compositore, direttore d’orchestra e pianista britannico.",
+"voce": "Benjamin Britten",
+"fonte": "https://it.wikipedia.org/wiki/Benjamin_Britten"
+}
+],
+"11-23": [
+{
+"tipo": "evento",
+"anno": 1936,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Life",
+"motivo": "23 novembre 1936. Esce il primo numero della nuova rivista fotografica «Life».",
+"voce": "Life (periodico)",
+"fonte": "https://it.wikipedia.org/wiki/Life_(periodico)"
+}
+],
+"11-24": [
+{
+"tipo": "nascita",
+"anno": 1826,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Carlo Collodi",
+"motivo": "Il 24 novembre 1826 nasceva Carlo Collodi, scrittore e giornalista italiano.",
+"voce": "Carlo Collodi",
+"fonte": "https://it.wikipedia.org/wiki/Carlo_Collodi"
+},
+{
+"tipo": "invenzione",
+"anno": 1974,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Lucy",
+"motivo": "24 novembre 1974. Viene scoperto lo «Australopithecus afarensis» denominato «Lucy» dal paleontologo americano Don Johanson.",
+"voce": "Lucy (australopiteco)",
+"fonte": "https://it.wikipedia.org/wiki/Lucy_(australopiteco)"
+}
+],
+"11-25": [
+{
+"tipo": "evento",
+"anno": 1976,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "L’ultimo valzer",
+"motivo": "25 novembre 1976. A San Francisco The Band suona il concerto d’addio che diventerà il film «L’ultimo valzer».",
+"voce": "L'ultimo valzer (film 1978)",
+"fonte": "https://it.wikipedia.org/wiki/L%27ultimo_valzer_(film_1978)"
+}
+],
+"11-26": [
+{
+"tipo": "nascita",
+"anno": 1922,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Charles M. Schulz",
+"motivo": "Il 26 novembre 1922 nasceva Charles M. Schulz, fumettista statunitense.",
+"voce": "Charles M. Schulz",
+"fonte": "https://it.wikipedia.org/wiki/Charles_M._Schulz"
+},
+{
+"tipo": "conquista",
+"anno": 1949,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Assemblea costituente dell’India",
+"motivo": "26 novembre 1949. L’Assemblea costituente dell’India adotta la Costituzione dell’India.",
+"voce": "Assemblea costituente dell'India",
+"fonte": "https://it.wikipedia.org/wiki/Assemblea_costituente_dell%27India"
+}
+],
+"11-27": [
+{
+"tipo": "nascita",
+"anno": 1942,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Jimi Hendrix",
+"motivo": "Il 27 novembre 1942 nasceva Jimi Hendrix, chitarrista e cantautore statunitense.",
+"voce": "Jimi Hendrix",
+"fonte": "https://it.wikipedia.org/wiki/Jimi_Hendrix"
+}
+],
+"11-28": [
+{
+"tipo": "nascita",
+"anno": 1907,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Alberto Moravia",
+"motivo": "Il 28 novembre 1907 nasceva Alberto Moravia, scrittore, giornalista e sceneggiatore italiano.",
+"voce": "Alberto Moravia",
+"fonte": "https://it.wikipedia.org/wiki/Alberto_Moravia"
+},
+{
+"tipo": "evento",
+"anno": 1909,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Sergej Vasil’evič Rachmaninov",
+"motivo": "28 novembre 1909. Sergej Vasil’evič Rachmaninov esegue per la prima volta in pubblico il suo concerto n.3 per pianoforte e orchestra.",
+"voce": "Sergej Vasil'evič Rachmaninov",
+"fonte": "https://it.wikipedia.org/wiki/Sergej_Vasil%27evi%C4%8D_Rachmaninov"
+}
+],
+"11-29": [
+{
+"tipo": "nascita",
+"anno": 1797,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Gaetano Donizetti",
+"motivo": "Il 29 novembre 1797 nasceva Gaetano Donizetti, compositore italiano.",
+"voce": "Gaetano Donizetti",
+"fonte": "https://it.wikipedia.org/wiki/Gaetano_Donizetti"
+},
+{
+"tipo": "invenzione",
+"anno": 1877,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Fonografo",
+"motivo": "29 novembre 1877. Thomas Edison dimostra per la prima volta il funzionamento del fonografo.",
+"voce": "Fonografo",
+"fonte": "https://it.wikipedia.org/wiki/Fonografo"
+}
+],
+"11-30": [
+{
+"tipo": "nascita",
+"anno": 1508,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Andrea Palladio",
+"motivo": "Il 30 novembre 1508 nasceva Andrea Palladio, architetto, teorico dell’architettura e scenografo italiano.",
+"voce": "Andrea Palladio",
+"fonte": "https://it.wikipedia.org/wiki/Andrea_Palladio"
+},
+{
+"tipo": "nascita",
+"anno": 1835,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Mark Twain",
+"motivo": "Il 30 novembre 1835 nasceva Mark Twain, scrittore, umorista e aforista statunitense.",
+"voce": "Mark Twain",
+"fonte": "https://it.wikipedia.org/wiki/Mark_Twain"
+},
+{
+"tipo": "invenzione",
+"anno": 1941,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Campini-Caproni C.C.2",
+"motivo": "30 novembre 1941. Primo volo ufficiale del Campini-Caproni, primo velivolo con motore a getto di produzione italiana.",
+"voce": "Campini-Caproni C.C.2",
+"fonte": "https://it.wikipedia.org/wiki/Campini-Caproni_C.C.2"
+}
+],
+"12-01": [
+{
+"tipo": "conquista",
+"anno": 1970,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Divorzio",
+"motivo": "1º dicembre 1970. Il Parlamento italiano approva la legge sul divorzio.",
+"voce": "Divorzio (ordinamento italiano)",
+"fonte": "https://it.wikipedia.org/wiki/Divorzio_(ordinamento_italiano)"
+},
+{
+"tipo": "evento",
+"anno": 1986,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Museo d’Orsay",
+"motivo": "1º dicembre 1986. Inaugurazione del Musée d’Orsay di Parigi.",
+"voce": "Museo d'Orsay",
+"fonte": "https://it.wikipedia.org/wiki/Museo_d%27Orsay"
+}
+],
+"12-02": [
+{
+"tipo": "invenzione",
+"anno": 1915,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Equazione di campo di Einstein",
+"motivo": "2 dicembre 1915. Vengono pubblicate le Equazioni di campo di Albert Einstein, che costituiscono la «summa» della teoria della relatività generale.",
+"voce": "Equazione di campo di Einstein",
+"fonte": "https://it.wikipedia.org/wiki/Equazione_di_campo_di_Einstein"
+}
+],
+"12-03": [
+{
+"tipo": "invenzione",
+"anno": 1973,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Pioneer 10",
+"motivo": "3 dicembre 1973. Programma Pioneer: la sonda Pioneer 10 invia sulla Terra le prime immagini ravvicinate di Giove.",
+"voce": "Pioneer 10",
+"fonte": "https://it.wikipedia.org/wiki/Pioneer_10"
+},
+{
+"tipo": "conquista",
+"anno": 1997,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Mina terrestre",
+"motivo": "3 dicembre 1997. A Ottawa 121 nazioni firmano il trattato che vieta le mine antiuomo.",
+"voce": "Mina terrestre",
+"fonte": "https://it.wikipedia.org/wiki/Mina_terrestre"
+}
+],
+"12-04": [
+{
+"tipo": "evento",
+"anno": 1832,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Giacomo Leopardi",
+"motivo": "4 dicembre 1832. A Firenze Giacomo Leopardi annota per l’ultima volta il suo «Zibaldone di pensieri».",
+"voce": "Giacomo Leopardi",
+"fonte": "https://it.wikipedia.org/wiki/Giacomo_Leopardi"
+},
+{
+"tipo": "invenzione",
+"anno": 1996,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Mars Pathfinder",
+"motivo": "4 dicembre 1996. Viene lanciata la sonda Mars Pathfinder.",
+"voce": "Mars Pathfinder",
+"fonte": "https://it.wikipedia.org/wiki/Mars_Pathfinder"
+}
+],
+"12-05": [
+{
+"tipo": "evento",
+"anno": 1746,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Giovan Battista Perasso",
+"motivo": "5 dicembre 1746. A Genova la rivolta contro gli austriaci comincia, secondo la tradizione, dal gesto del ragazzo detto Balilla.",
+"voce": "Giovan Battista Perasso",
+"fonte": "https://it.wikipedia.org/wiki/Giovan_Battista_Perasso"
+}
+],
+"12-06": [
+{
+"tipo": "conquista",
+"anno": 1917,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Finlandia",
+"motivo": "6 dicembre 1917. La Finlandia dichiara l’indipendenza dalla Russia.",
+"voce": "Finlandia",
+"fonte": "https://it.wikipedia.org/wiki/Finlandia"
+},
+{
+"tipo": "simbolo",
+"anno": 1959,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Stadio Diego Armando Maradona",
+"motivo": "6 dicembre 1959. A Napoli si inaugura lo Stadio del Sole, poi San Paolo, oggi Maradona.",
+"voce": "Stadio Diego Armando Maradona (Napoli)",
+"fonte": "https://it.wikipedia.org/wiki/Stadio_Diego_Armando_Maradona_(Napoli)"
+}
+],
+"12-07": [
+{
+"tipo": "simbolo",
+"anno": 1958,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Autostrada del Sole",
+"motivo": "7 dicembre 1958. Inaugurazione del primo tratto dell’Autostrada del Sole, da Milano a Parma.",
+"voce": "Autostrada del Sole",
+"fonte": "https://it.wikipedia.org/wiki/Autostrada_del_Sole"
+},
+{
+"tipo": "nascita",
+"anno": 1598,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Gian Lorenzo Bernini",
+"motivo": "Il 7 dicembre 1598 nasceva Gian Lorenzo Bernini, scultore, urbanista e architetto italiano.",
+"voce": "Gian Lorenzo Bernini",
+"fonte": "https://it.wikipedia.org/wiki/Gian_Lorenzo_Bernini"
+},
+{
+"tipo": "nascita",
+"anno": 1863,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Pietro Mascagni",
+"motivo": "Il 7 dicembre 1863 nasceva Pietro Mascagni, compositore e direttore d’orchestra italiano.",
+"voce": "Pietro Mascagni",
+"fonte": "https://it.wikipedia.org/wiki/Pietro_Mascagni"
+}
+],
+"12-08": [
+{
+"tipo": "evento",
+"anno": 1883,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "San Martino",
+"motivo": "8 dicembre 1883. Giosuè Carducci finisce di scrivere la poesia «San Martino».",
+"voce": "San Martino (poesia)",
+"fonte": "https://it.wikipedia.org/wiki/San_Martino_(poesia)"
+}
+],
+"12-09": [
+{
+"tipo": "nascita",
+"anno": 1920,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Carlo Azeglio Ciampi",
+"motivo": "Il 9 dicembre 1920 nasceva Carlo Azeglio Ciampi, politico, economista e banchiere italiano.",
+"voce": "Carlo Azeglio Ciampi",
+"fonte": "https://it.wikipedia.org/wiki/Carlo_Azeglio_Ciampi"
+},
+{
+"tipo": "nascita",
+"anno": 1608,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "John Milton",
+"motivo": "Il 9 dicembre 1608 nasceva John Milton, scrittore, poeta e filosofo inglese.",
+"voce": "John Milton",
+"fonte": "https://it.wikipedia.org/wiki/John_Milton"
+},
+{
+"tipo": "nascita",
+"anno": 1906,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Grace Murray Hopper",
+"motivo": "Il 9 dicembre 1906 nasceva Grace Murray Hopper, matematica, informatica e militare statunitense.",
+"voce": "Grace Murray Hopper",
+"fonte": "https://it.wikipedia.org/wiki/Grace_Murray_Hopper"
+}
+],
+"12-10": [
+{
+"tipo": "conquista",
+"anno": 1869,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Wyoming",
+"motivo": "10 dicembre 1869. Il Wyoming riconosce alle donne il diritto di voto.",
+"voce": "Wyoming",
+"fonte": "https://it.wikipedia.org/wiki/Wyoming"
+}
+],
+"12-11": [
+{
+"tipo": "conquista",
+"anno": 1931,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Statuto di Westminster del 1931",
+"motivo": "11 dicembre 1931. Con lo Statuto di Westminster Canada, Australia e altri Paesi diventano pienamente autonomi da Londra.",
+"voce": "Statuto di Westminster del 1931",
+"fonte": "https://it.wikipedia.org/wiki/Statuto_di_Westminster_del_1931"
+}
+],
+"12-12": [
+{
+"tipo": "invenzione",
+"anno": 1901,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Guglielmo Marconi",
+"motivo": "12 dicembre 1901. Guglielmo Marconi capta con le sue apparecchiature il primo segnale radio transoceanico.",
+"voce": "Guglielmo Marconi",
+"fonte": "https://it.wikipedia.org/wiki/Guglielmo_Marconi"
+},
+{
+"tipo": "nascita",
+"anno": 1863,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Edvard Munch",
+"motivo": "Il 12 dicembre 1863 nasceva Edvard Munch, pittore norvegese.",
+"voce": "Edvard Munch",
+"fonte": "https://it.wikipedia.org/wiki/Edvard_Munch"
+}
+],
+"12-13": [
+{
+"tipo": "evento",
+"anno": 2002,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Allargamento dell’Unione europea",
+"motivo": "13 dicembre 2002. A Copenaghen l’Unione europea decide l’ingresso di dieci nuovi Paesi.",
+"voce": "Allargamento dell'Unione europea",
+"fonte": "https://it.wikipedia.org/wiki/Allargamento_dell%27Unione_europea"
+}
+],
+"12-14": [
+{
+"tipo": "invenzione",
+"anno": 1782,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Fratelli Montgolfier",
+"motivo": "14 dicembre 1782. Ad Annonay, in Francia, i fratelli Montgolfier effettuano il primo volo con il prototipo di mongolfiera.",
+"voce": "Fratelli Montgolfier",
+"fonte": "https://it.wikipedia.org/wiki/Fratelli_Montgolfier"
+},
+{
+"tipo": "invenzione",
+"anno": 1902,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Telegrafo",
+"motivo": "14 dicembre 1902. Posa del primo cavo telegrafico attraverso l’Oceano Pacifico.",
+"voce": "Telegrafo",
+"fonte": "https://it.wikipedia.org/wiki/Telegrafo"
+}
+],
+"12-15": [
+{
+"tipo": "simbolo",
+"anno": 2001,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Torre di Pisa",
+"motivo": "15 dicembre 2001. La Torre pendente di Pisa riapre al pubblico dopo undici anni di lavori.",
+"voce": "Torre di Pisa",
+"fonte": "https://it.wikipedia.org/wiki/Torre_di_Pisa"
+},
+{
+"tipo": "invenzione",
+"anno": 1891,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "James Naismith",
+"motivo": "15 dicembre 1891. James Naismith inventa la pallacanestro.",
+"voce": "James Naismith",
+"fonte": "https://it.wikipedia.org/wiki/James_Naismith"
+},
+{
+"tipo": "nascita",
+"anno": 1907,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Oscar Niemeyer",
+"motivo": "Il 15 dicembre 1907 nasceva Oscar Niemeyer, architetto brasiliano.",
+"voce": "Oscar Niemeyer",
+"fonte": "https://it.wikipedia.org/wiki/Oscar_Niemeyer"
+}
+],
+"12-16": [
+{
+"tipo": "evento",
+"anno": 1893,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Sinfonia n. 9",
+"motivo": "16 dicembre 1893. Alla Carnegie Hall di New York prima della «Sinfonia dal nuovo mondo» di Antonín Dvořák.",
+"voce": "Sinfonia n. 9 (Dvořák)",
+"fonte": "https://it.wikipedia.org/wiki/Sinfonia_n._9_(Dvo%C5%99%C3%A1k)"
+},
+{
+"tipo": "nascita",
+"anno": 1917,
+"tema": "parole",
+"tono": "lieto",
+"titolo": "Arthur C. Clarke",
+"motivo": "Il 16 dicembre 1917 nasceva Arthur C. Clarke, autore di fantascienza e inventore britannico.",
+"voce": "Arthur C. Clarke",
+"fonte": "https://it.wikipedia.org/wiki/Arthur_C._Clarke"
+}
+],
+"12-17": [
+{
+"tipo": "invenzione",
+"anno": 1903,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Fratelli Wright",
+"motivo": "17 dicembre 1903. A Kitty Hawk i fratelli Wright fanno volare il primo aeroplano a motore.",
+"voce": "Fratelli Wright",
+"fonte": "https://it.wikipedia.org/wiki/Fratelli_Wright"
+}
+],
+"12-18": [
+{
+"tipo": "evento",
+"anno": 1994,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Grotta Chauvet",
+"motivo": "18 dicembre 1994. In Francia si scopre la Grotta Chauvet, con le sue pitture preistoriche.",
+"voce": "Grotta Chauvet",
+"fonte": "https://it.wikipedia.org/wiki/Grotta_Chauvet"
+},
+{
+"tipo": "conquista",
+"anno": 1865,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Abolizionismo",
+"motivo": "18 dicembre 1865. Stati Uniti: abolizione della schiavitù con l’approvazione del XIII emendamento alla costituzione.",
+"voce": "Abolizionismo",
+"fonte": "https://it.wikipedia.org/wiki/Abolizionismo"
+}
+],
+"12-19": [
+{
+"tipo": "invenzione",
+"anno": 2005,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Ferrovia Roma-Napoli",
+"motivo": "19 dicembre 2005. Viene inaugurata la ferrovia Roma-Napoli ad alta velocità.",
+"voce": "Ferrovia Roma-Napoli (alta velocità)",
+"fonte": "https://it.wikipedia.org/wiki/Ferrovia_Roma-Napoli_(alta_velocit%C3%A0)"
+},
+{
+"tipo": "invenzione",
+"anno": 1974,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "MITS Altair 8800",
+"motivo": "19 dicembre 1974. L’Altair 8800, il primo personal computer, viene messo in vendita.",
+"voce": "MITS Altair 8800",
+"fonte": "https://it.wikipedia.org/wiki/MITS_Altair_8800"
+},
+{
+"tipo": "invenzione",
+"anno": 1972,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Apollo 17",
+"motivo": "19 dicembre 1972. L’Apollo 17, l’ultima missione dell’uomo sulla Luna, rientra sulla Terra.",
+"voce": "Apollo 17",
+"fonte": "https://it.wikipedia.org/wiki/Apollo_17"
+}
+],
+"12-20": [
+{
+"tipo": "invenzione",
+"anno": 1951,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Reattore nucleare",
+"motivo": "20 dicembre 1951. Per la prima volta viene prodotta elettricità da un reattore nucleare sperimentale (EBR-1), costruito nelle vicinanze di Arco, nell’Idaho.",
+"voce": "Reattore nucleare",
+"fonte": "https://it.wikipedia.org/wiki/Reattore_nucleare"
+}
+],
+"12-21": [
+{
+"tipo": "invenzione",
+"anno": 1898,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Marie Curie",
+"motivo": "21 dicembre 1898. Marie e Pierre Curie scoprono il radio.",
+"voce": "Marie Curie",
+"fonte": "https://it.wikipedia.org/wiki/Marie_Curie"
+}
+],
+"12-22": [
+{
+"tipo": "nascita",
+"anno": 1858,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Giacomo Puccini",
+"motivo": "Il 22 dicembre 1858 nasceva Giacomo Puccini, compositore italiano.",
+"voce": "Giacomo Puccini",
+"fonte": "https://it.wikipedia.org/wiki/Giacomo_Puccini"
+},
+{
+"tipo": "conquista",
+"anno": 1947,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione della Repubblica Italiana",
+"motivo": "22 dicembre 1947. Italia: l’Assemblea Costituente approva la Costituzione della Repubblica Italiana.",
+"voce": "Costituzione della Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_della_Repubblica_Italiana"
+}
+],
+"12-23": [
+{
+"tipo": "invenzione",
+"anno": 1987,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Consiglio Nazionale delle Ricerche",
+"motivo": "23 dicembre 1987. Il CNR registra il primo dominio internet italiano: cnr.it.",
+"voce": "Consiglio Nazionale delle Ricerche",
+"fonte": "https://it.wikipedia.org/wiki/Consiglio_Nazionale_delle_Ricerche"
+},
+{
+"tipo": "invenzione",
+"anno": 1968,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Apollo 8",
+"motivo": "23 dicembre 1968. Lancio della missione Apollo 8 con a bordo i primi uomini ad orbitare intorno alla Luna.",
+"voce": "Apollo 8",
+"fonte": "https://it.wikipedia.org/wiki/Apollo_8"
+}
+],
+"12-24": [
+{
+"tipo": "evento",
+"anno": 1818,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Stille Nacht",
+"motivo": "24 dicembre 1818. In un paesino austriaco si canta per la prima volta «Stille Nacht», in italiano «Astro del ciel».",
+"voce": "Stille Nacht",
+"fonte": "https://it.wikipedia.org/wiki/Stille_Nacht"
+},
+{
+"tipo": "evento",
+"anno": 1871,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Aida",
+"motivo": "24 dicembre 1871. Al Cairo va in scena per la prima volta l’«Aida» di Giuseppe Verdi.",
+"voce": "Aida",
+"fonte": "https://it.wikipedia.org/wiki/Aida"
+}
+],
+"12-25": [
+{
+"tipo": "evento",
+"anno": 1130,
+"tema": "storia",
+"tono": "lieto",
+"titolo": "Ruggero II di Sicilia",
+"motivo": "25 dicembre 1130. A Palermo Ruggero II viene incoronato re di Sicilia.",
+"voce": "Ruggero II di Sicilia",
+"fonte": "https://it.wikipedia.org/wiki/Ruggero_II_di_Sicilia"
+}
+],
+"12-26": [
+{
+"tipo": "evento",
+"anno": 1831,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Norma",
+"motivo": "26 dicembre 1831. Alla Scala di Milano va in scena per la prima volta la «Norma» di Vincenzo Bellini.",
+"voce": "Norma (opera)",
+"fonte": "https://it.wikipedia.org/wiki/Norma_(opera)"
+}
+],
+"12-27": [
+{
+"tipo": "conquista",
+"anno": 1947,
+"tema": "societa",
+"tono": "lieto",
+"titolo": "Costituzione della Repubblica Italiana",
+"motivo": "27 dicembre 1947. Il Capo provvisorio dello Stato Enrico De Nicola promulga la Costituzione della Repubblica Italiana.",
+"voce": "Costituzione della Repubblica Italiana",
+"fonte": "https://it.wikipedia.org/wiki/Costituzione_della_Repubblica_Italiana"
+},
+{
+"tipo": "nascita",
+"anno": 1571,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Giovanni Keplero",
+"motivo": "Il 27 dicembre 1571 nasceva Giovanni Keplero, astronomo, astrologo e matematico tedesco.",
+"voce": "Giovanni Keplero",
+"fonte": "https://it.wikipedia.org/wiki/Giovanni_Keplero"
+},
+{
+"tipo": "evento",
+"anno": 1908,
+"tema": "arte",
+"tono": "lieto",
+"titolo": "Corriere dei Piccoli",
+"motivo": "27 dicembre 1908. Esce il primo numero del «Corriere dei Piccoli», con i fumetti a colori.",
+"voce": "Corriere dei Piccoli",
+"fonte": "https://it.wikipedia.org/wiki/Corriere_dei_Piccoli"
+}
+],
+"12-28": [
+{
+"tipo": "invenzione",
+"anno": 2005,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Sistema di posizionamento Galileo",
+"motivo": "28 dicembre 2005. Viene messo in orbita il primo satellite del Sistema di posizionamento Galileo.",
+"voce": "Sistema di posizionamento Galileo",
+"fonte": "https://it.wikipedia.org/wiki/Sistema_di_posizionamento_Galileo"
+}
+],
+"12-29": [
+{
+"tipo": "nascita",
+"anno": 1800,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Charles Goodyear",
+"motivo": "Il 29 dicembre 1800 nasceva Charles Goodyear, inventore statunitense.",
+"voce": "Charles Goodyear",
+"fonte": "https://it.wikipedia.org/wiki/Charles_Goodyear"
+}
+],
+"12-30": [
+{
+"tipo": "invenzione",
+"anno": 1924,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Edwin Hubble",
+"motivo": "30 dicembre 1924. Edwin Hubble annuncia che molte nebulose sono altre galassie, fuori dalla Via Lattea.",
+"voce": "Edwin Hubble",
+"fonte": "https://it.wikipedia.org/wiki/Edwin_Hubble"
+},
+{
+"tipo": "invenzione",
+"anno": 1953,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Televisione a colori",
+"motivo": "30 dicembre 1953. Va in vendita il primo televisore a colori, a circa 1.175 dollari.",
+"voce": "Televisione a colori",
+"fonte": "https://it.wikipedia.org/wiki/Televisione_a_colori"
+}
+],
+"12-31": [
+{
+"tipo": "invenzione",
+"anno": 1879,
+"tema": "scienza",
+"tono": "lieto",
+"titolo": "Thomas Edison",
+"motivo": "31 dicembre 1879. Thomas Edison mostra al pubblico la sua lampadina a incandescenza.",
+"voce": "Thomas Edison",
+"fonte": "https://it.wikipedia.org/wiki/Thomas_Edison"
+}
+]
+}
+}

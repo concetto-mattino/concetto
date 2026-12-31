@@ -1,0 +1,143 @@
+name: Uscita di Concètto
+
+# Fa due cose:
+# - PROVA: a mano, scrive i testi con l'AI e li mostra nella pagina del lancio, senza pubblicare niente.
+# - USCITA: ogni notte prepara l'edizione italiana. Parte solo se la variabile USCITA_ATTIVA vale "si".
+# Sta in un repository suo. Scrive soltanto nella cartella edizioni/ e la mette online con GitHub Pages.
+
+on:
+  schedule:
+    # Ora italiana; GitHub gestisce ora legale e solare. Il primo lancio crea l'edizione,
+    # gli altri completano solo le sezioni mancanti: l'edizione deve essere online alle 5:00. Al minuto 7 perché a inizio ora GitHub è più carico.
+    - cron: '7 1,2,3,4,5 * * *'
+      timezone: 'Europe/Rome'
+  workflow_dispatch:
+    inputs:
+      cosa:
+        description: "Che cosa vuoi fare?"
+        type: choice
+        default: prova veloce (3 sezioni)
+        options:
+          - prova veloce (3 sezioni)
+          - prova completa (10 sezioni)
+          - pubblica l'edizione di oggi
+
+# Mai insieme ai post social: usano la stessa chiave gratuita
+concurrency:
+  group: concetto
+  cancel-in-progress: false
+
+jobs:
+  uscita:
+    if: github.event_name == 'workflow_dispatch' || vars.USCITA_ATTIVA == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    outputs:
+      pubblicata: ${{ steps.salva.outputs.pubblicata }}
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Imposta Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Scrivi l'edizione
+        id: genera
+        env:
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          # Con queste due Cloudflare è la prima AI e Z.ai la seconda: se la prima si ferma, si passa da soli all'altra
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Facoltativa: foto
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          # Discese a più livelli: spente nel test A. Per accenderle: variabile DISCESE = si
+          DISCESE: ${{ vars.DISCESE }}
+          # Lutto nazionale: di solito vuota (decide il motore, con prudenza). "no" lo spegne, "AAAA-MM-GG frase" lo accende solo quel giorno
+          LUTTO: ${{ vars.LUTTO }}
+          # Facoltativa: indirizzo del sito, per il link nella pagina semplice edizioni/it/oggi.html
+          SITE_URL: ${{ vars.SITE_URL }}
+          # Facoltativa: testate da non usare mai, separate da virgola (nomi o indirizzi)
+          TESTATE_ESCLUSE: ${{ vars.TESTATE_ESCLUSE }}
+          RIGENERA: ${{ startsWith(inputs.cosa, 'prova') }}
+          SOLO: ${{ startsWith(inputs.cosa, 'prova veloce') && 'italia,esteri,cultura' || '' }}
+        run: node motore/generate-concetto.js
+
+      - name: Prova il video
+        if: ${{ startsWith(inputs.cosa, 'prova') }}
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node motore/video.js prova
+
+      - name: Salva l'edizione (saltato nelle prove)
+        id: salva
+        if: ${{ !startsWith(inputs.cosa, 'prova') }}
+        run: |
+          git config user.name "Concetto Bot"
+          git config user.email "actions@github.com"
+          # se nel frattempo è arrivato un comando a mano (ferma, ritira, correggi), vince il comando
+          git fetch -q origin "$GITHUB_REF_NAME"
+          if ! git diff --quiet HEAD FETCH_HEAD -- edizioni/it/oggi.json edizioni/it/stato.json; then
+            echo "Durante la scrittura è arrivato un comando a mano: questo lancio non salva niente." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add edizioni/
+          if [ -d registro ]; then git add registro/; fi
+          if ! git diff --staged --quiet; then
+            git commit -m "Edizione italiana del $(TZ=Europe/Rome date +'%d/%m/%Y')"
+            git pull --rebase
+            git push
+          fi
+          echo "pubblicata=si" >> "$GITHUB_OUTPUT"
+
+      # Rosso, con avviso via email, solo se all'ultimo lancio del mattino manca ancora qualcosa
+      - name: Segnala edizione incompleta
+        if: github.event_name == 'schedule' && steps.genera.outputs.incompleto == 'true'
+        run: |
+          echo "::error::Alcune sezioni non sono state aggiornate: vedi il riepilogo del lancio."
+          exit 1
+
+  # I salvataggi fatti da un workflow non aggiornano GitHub Pages da soli: serve questo passaggio.
+  # In Settings > Pages, Source deve essere "GitHub Actions".
+  online:
+    needs: uscita
+    # Va online anche un'edizione incompleta: le sezioni mancanti restano quelle del giorno prima
+    if: ${{ !cancelled() && needs.uscita.outputs.pubblicata == 'si' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pagine
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - name: Scarica l'edizione appena salvata
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Prepara i file da mettere online
+        run: |
+          mkdir pagina
+          cp -r edizioni pagina/
+          rm -rf pagina/edizioni/it/social
+          echo '<!doctype html><meta charset="utf-8"><title>Concètto</title><p>Edizioni di Concètto.' > pagina/index.html
+      # Il video si aggiunge solo qui: le regole di YouTube non permettono di lasciarne i dati nella storia dei file
+      - name: Aggiungi il video
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node motore/video.js pagina/edizioni/it
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pagina
+      - name: Metti online
+        id: pagina
+        uses: actions/deploy-pages@v4

@@ -13,10 +13,11 @@ const fs = require('fs');
 const path = require('path');
 const Q = require('./qualita.js');
 const B = require('./buone.js');
+const G = require('./giudice.js');
 
 const leggi = f => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')); } catch (err) { console.warn(`  ⚠ ${f}: ${err.message}`); return null; } };
 const giornoN = iso => Math.floor(Date.parse(iso + 'T00:00:00Z') / 86400000);
-const json = raw => JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+const json = G.leggiJson;
 const pulisci = s => String(s || '').replace(/\s+/g, ' ').trim();
 const entita = s => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&[lg]t;/g, ' ').replace(/&amp;/g, '&');
@@ -27,11 +28,11 @@ const nomi = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const nomiNuovi = (t, fonte) => { const f = fonte.toLowerCase(); return t.split(/(?<=[.!?:»])\s+/).flatMap(x => nomi(x).slice(1)).filter(w => /^\p{Lu}/u.test(w) && w.length > 2 && !f.includes(w.toLowerCase())); };
 
 // Due tentativi: al secondo si dice all'AI che cosa correggere
-async function prova(nome, chiedi, domanda, esamina) {
+async function prova(nome, chiedi, domanda, esamina, fonte) {
   let nota = '';
   for (let k = 1; k <= 2; k++) {
     let male;
-    try { const r = esamina(json(await chiedi(domanda + nota))); if (r.ok !== undefined) return r.ok; male = r.male; } catch (err) { male = err.message; }
+    try { const r = esamina(json(await chiedi(domanda + nota))); if (r.ok === null) return null; if (r.ok) { const e = await G.frasi([{ n: 1, testo: `${r.ok.cifra ? `${r.ok.cifra} ${r.ok.unita || ''}. ` : ''}${r.ok.titolo} ${r.ok.testo}`, fonte: fonte(r.ok) }]); if (!e[1]) return r.ok; male = e[1]; } else male = r.male; } catch (err) { male = err.message; }
     console.warn(`  ⚠ ${nome}, tentativo ${k}/2: ${male}`);
     nota = `\n\nLa risposta precedente è stata scartata: ${male}`;
   }
@@ -73,7 +74,7 @@ Rispondi solo con questo JSON:
       || (cifre(testo).some(c => !cifre(i.title).includes(c)) ? '"testo" contiene numeri' : '') || (nomiNuovi(testo, i.title + ' AI IA Internet Italia Europa').length ? `"testo" ha nomi nuovi: ${nomiNuovi(testo, i.title).join(', ')}` : '')
       || (Q.copiata(testo, [i]) ? '"testo" ricopia il titolo' : '') || (Q.sanitaria(titolo + ' ' + testo) ? 'parla di salute' : '');
     return male ? { male } : { ok: { id: 'ai-generation', titolo, testo, fonti: [{ nome: i.nome, url: i.link, pubblicato: i.data }], generato: true } };
-  });
+  }, r => [items.find(i => i.link === r.fonti[0].url).title, '(La seconda frase è una spiegazione generale: deve essere giusta e utile, non per forza nel titolo.)']);
 }
 
 // ---------- Il Numero ----------
@@ -113,7 +114,7 @@ ${c.testo}
 Scegli il dato più sorprendente e comprensibile a tutti, non una variazione tecnica.
 "cifra": il numero copiato identico dalla fonte, con il suo simbolo se c'è (per esempio "24,3%").
 "unita": la parola che nella fonte segue subito il numero, se serve (per esempio "euro"); altrimenti stringa vuota.
-"titolo": che cosa misura quel numero, da 4 a 12 parole, senza ripeterlo.
+"titolo": che cosa misura quel numero, in italiano naturale con gli articoli, da 4 a 12 parole, senza ripeterlo. Per esempio "i nipoti che ha in media ogni nonno".
 "testo": una frase sola, da 10 a 26 parole, con parole tue, che lo spiega usando solo ciò che dice la fonte. Niente cause o giudizi che la fonte non dà.
 Rispondi solo con questo JSON:
 {"cifra": "...", "unita": "", "titolo": "...", "testo": "..."}`, x => {
@@ -132,7 +133,7 @@ Rispondi solo con questo JSON:
     if (Q.sanitaria(`${titolo} ${testo}`)) return { male: 'parla di salute' };
     return { ok: { id: 'numero', cifra, ...(unita && !cifra.toLowerCase().includes(unita) ? { unita } : {}), titolo, testo, ...(periodo ? { periodo } : {}),
       fonti: [{ nome: 'Istat', url: c.link, pubblicato: c.data, licenza: 'CC BY 4.0', licenza_url: 'https://creativecommons.org/licenses/by/4.0/deed.it', modifiche: 'testo rielaborato' }], generato: true } };
-  });
+  }, () => [c.title, c.testo]);
 }
 
 // ---------- Entertainment ----------

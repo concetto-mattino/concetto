@@ -10,7 +10,8 @@
 // Firma degli aforismi. Sono scritti dall'IA: niente autori inventati.
 const FIRMA_AFORISMI = 'Concètto';
 
-const TENTATIVI_QUALITA = 2;       // pochi: le AI gratuite reggono poche richieste; ci riprova il lancio dopo
+const TENTATIVI_QUALITA = 3;       // pochi: le AI gratuite reggono poche richieste; ci riprova il lancio dopo
+const G = require('./giudice.js');
 
 // Lunghezza accettata per la frase (un po' più larga di quella chiesta al modello)
 const LUNGHEZZA = {
@@ -56,8 +57,8 @@ function tagliaFrase(frase, ritagli, { lang = 'it', maxParole = 3, maxCaratteri 
   const presi = [];
   for (const r of Array.isArray(ritagli) ? ritagli : []) {
     const testo = piana(pulisci(r && r.text)).replace(/^[\s.,;:!?]+|[\s.,;:!?]+$/g, '');
-    const detail = pulisci(r && r.detail);
-    if (!testo || !detail || !TIPI.includes(r.type) || SEGNAPOSTO.test(testo)) continue;
+    const detail = pulisci(r && r.detail), daWiki = r && r.type === 'name' && pulisci(r.voce);
+    if (!testo || !(detail || daWiki) || !TIPI.includes(r.type) || SEGNAPOSTO.test(testo)) continue;
     for (let da = base.indexOf(testo); da !== -1; da = base.indexOf(testo, da + 1)) {
       let inizio = da, fine = da + testo.length;
       if (!senzaSpazi) {
@@ -95,17 +96,10 @@ function numeriInventati(testo, ammessi) {
   return numeri(testo).filter(n => !ammessi.has(n) && !ammessi.has(n.replace(/(000)+$/, '')));
 }
 
-function leggiJson(raw) {
-  const s = String(raw || '');
-  const a = s.indexOf('{'), b = s.lastIndexOf('}');
-  if (a === -1 || b <= a) throw new Error('la risposta non contiene un oggetto JSON');
-  return JSON.parse(s.slice(a, b + 1));
-}
-
 // Controlla la risposta. Restituisce { out, gravi, lievi }: con motivi gravi non si pubblica.
 function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {}) {
   let p;
-  try { p = leggiJson(raw); } catch (err) { return { out: null, gravi: [`JSON non valido (${err.message})`], lievi: [] }; }
+  try { p = G.leggiJson(raw); } catch (err) { return { out: null, gravi: [`JSON non valido (${err.message})`], lievi: [] }; }
   const gravi = [], lievi = [];
 
   let frase = pulisci(p.frase);
@@ -126,7 +120,6 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
 
   const aforisma = pulisci(p.aforisma).replace(/^[«“"]+|[»”"]+$/g, '');
   const approfondimento = pulisci(p.approfondimento);
-  if (!aforisma) gravi.push('manca "aforisma"');
   if (!approfondimento) gravi.push('manca "approfondimento"');
   if ([frase, aforisma, approfondimento].some(t => SEGNAPOSTO.test(t))) gravi.push('nel testo sono finite etichette tecniche (deepdive, unusual, plain)');
 
@@ -143,16 +136,17 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
 
   const fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
   if (!fonti.length) gravi.push('"fonti" non indica nessun titolo valido dell\'elenco');
+  if (new Set(fonti.map(n => items[n - 1].fatto)).size > 1) gravi.push('hai mescolato due FATTI diversi: usa i titoli di uno solo');
 
   // Un ritaglio con cifre inventate nella spiegazione resta testo normale
-  const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
+  const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && r.type !== 'date' && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
     .map(r => (sanitaria(r.contesto) || copiata(r.contesto, items) || /(?:dell'|nell'|l'|un )articolo(?! \d)|nei titoli|i titoli/i.test(piana(r.contesto)) ? { ...r, contesto: '' } : r));
   const segments = tagliaFrase(frase, ritagli, { lang, maxCaratteri });
-  if (segments.filter(s => s.type !== 'plain').length < 2) lievi.push('meno di due "ritagli" validi: vanno copiati identici dalla frase, massimo tre parole, con "detail"');
+  if (!segments.some(s => s.type !== 'plain')) lievi.push('nessun "ritaglio" valido: vanno copiati identici dalla frase, massimo tre parole, con "detail"');
 
   if (lang === 'it' && aforisma && !gancio(aforisma, segments, frase)) lievi.push('"aforisma" non richiama nessuna parola della frase: deve aiutare a ricordare il fatto');
 
-  return { out: { frase, segments, aforisma, autore: FIRMA_AFORISMI, ...(spiegaGancio ? { gancio: spiegaGancio } : {}), approfondimento, fonti, foto: p.foto }, gravi, lievi };
+  return { out: { frase, segments, ...(aforisma ? { aforisma, autore: FIRMA_AFORISMI } : {}), ...(aforisma && spiegaGancio ? { gancio: spiegaGancio } : {}), approfondimento, fonti, foto: p.foto }, gravi, lievi };
 }
 
 // Vero se nel testo ci sono sette o più parole di fila uguali a quelle di un titolo, oppure un titolo corto (4-6 parole) per intero
@@ -164,15 +158,71 @@ function copiata(frase, items, quante = 7) {
   return false;
 }
 
-// Chiede la sezione al modello e la ricontrolla; se serve la richiede dicendo che cosa non andava.
+// ---------- Nomi propri: chi è, che cos'è ----------
+// Non lo scrive l'AI, che sbagliava cariche e luoghi: è la descrizione breve di Wikidata (libera, CC0) legata alla voce di Wikipedia.
+// La voce deve avere una parola in comune con il nome. Se manca, il nome resta testo normale.
+const riassunti = new Map();
+async function riassunto(voce, lang = 'it') {
+  const k = `${lang}/${voce}`;
+  if (riassunti.has(k)) return riassunti.get(k);
+  let d = null;
+  try {
+    // Wikipedia limita chi chiama troppo in fretta: si aspetta e si riprova, al massimo tre volte
+    for (let t = 0; t < 3; t++) {
+      const res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(voce.replace(/ /g, '_'))}`,
+        { headers: { 'User-Agent': process.env.GITHUB_REPOSITORY ? `Concetto/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY})` : 'Concetto/1.0' }, signal: AbortSignal.timeout(10000) });
+      if (res.status === 429) { await new Promise(r => setTimeout(r, 4000 * (t + 1))); continue; }
+      if (res.ok) d = await res.json();
+      break;
+    }
+  } catch (_) { /* si fa a meno */ }
+  riassunti.set(k, d);
+  return d;
+}
+const normale = s => { s.type = 'plain'; for (const k of ['detail', 'tema', 'discesa', 'wiki', 'fonte']) delete s[k]; };
+async function spiegaNomi(segments) {
+  for (const s of segments.filter(x => x.type === 'name')) {
+    const d = s.wiki && await riassunto(s.wiki), testo = d && d.type === 'standard' ? pulisci(d.description) : '';
+    const url = d && d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+    const p = t => new Set(piana(t).normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !/^(?:del|dei|dell|della|delle|degli|the|san|gli)$/.test(w)));
+    const titolo = d && p(d.title), suo = [...p(s.text)].some(w => titolo && titolo.has(w));
+    if (!testo || !url || !suo || sanitaria(testo)) { normale(s); continue; }
+    s.detail = `${testo[0].toUpperCase()}${testo.slice(1)}${/[.!?]$/.test(testo) ? '' : '.'}`;
+    s.discesa[0] = { livello: 'spiegazione', testo: s.detail, generato: false };
+    s.fonte = { nome: 'Wikidata', url, licenza: 'CC0', licenza_url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.it' };
+  }
+  unisci(segments);
+}
+// I pezzi normali vicini tornano uno solo
+function unisci(l) { for (let i = l.length - 1; i > 0; i--) if (l[i].type === 'plain' && l[i - 1].type === 'plain') { l[i - 1].text += l[i].text; l.splice(i, 1); } }
+
+// Chiede la sezione al modello, la ricontrolla con le regole e poi la fa rileggere a un'altra AI (giudice.js).
+// Frase o approfondimento bocciati: si riscrive. Aforisma, gancio o spiegazioni bocciati: si tolgono.
 async function generaTesto(chiama, prompt, items, opzioni) {
   let ripiego = null, motivi = [];
   for (let t = 1; t <= TENTATIVI_QUALITA; t++) {
-    const testo = t === 1 ? prompt : `${prompt}\n\nLa risposta precedente è stata scartata / previous answer rejected:\n- ${motivi.join('\n- ')}`;
-    const { out, gravi, lievi } = esamina(await chiama(testo), items, opzioni);
-    if (out && !gravi.length && !lievi.length) return out;
-    if (out && !gravi.length) ripiego = out;
+    const testo = t === 1 ? prompt : `${prompt}\n\nLa tua risposta precedente è stata scartata. Motivi:\n- ${motivi.join('\n- ')}\n${t === 3 ? 'Scegli un FATTO diverso, più facile da raccontare, e scrivi tutto da capo.' : 'Correggi questi errori. Se il fatto non è chiaro, scegline un altro.'}`;
+    let raw;
+    try { raw = await chiama(testo); } catch (err) { if (ripiego) return ripiego; throw err; }
+    const { out, gravi, lievi } = esamina(raw, items, opzioni);
     motivi = [...gravi, ...lievi];
+    if (out && !gravi.length) {
+      await spiegaNomi(out.segments);
+      let e;
+      try { e = await G.sezione(out, items.filter(i => i.fatto === items[out.fonti[0] - 1].fatto).map(i => i.title)); } catch (err) { if (ripiego) return ripiego; throw err; }
+      motivi.push(...e.motivi);
+      if (!e.frase && !e.approfondimento) {
+        e.parole.forEach(normale);
+        unisci(out.segments);
+        if (e.aforisma) { delete out.aforisma; delete out.autore; }
+        if (e.aforisma || e.gancio) delete out.gancio;
+        const parole = out.segments.some(s => s.type !== 'plain');
+        if (parole && !e.aforisma && !lievi.length) return out;
+        if (!ripiego || (parole && !ripiego.segments.some(s => s.type !== 'plain'))) ripiego = out;
+        if (t > 1) return ripiego;        // il testo è giusto: una sola occasione per completarlo
+        if (!parole) motivi.push('servono almeno due "ritagli" spiegati bene');
+      }
+    }
     console.warn(`  ⚠ qualità, tentativo ${t}/${TENTATIVI_QUALITA}: ${motivi.join('; ')}`);
   }
   if (ripiego) return ripiego;
@@ -203,16 +253,8 @@ async function aggiungiStoria(segments, lang = 'it') {
     const voce = s.wiki;
     delete s.wiki;
     try {
-      // Wikipedia limita chi chiama troppo in fretta: si aspetta e si riprova, al massimo tre volte
-      let res;
-      for (let k = 0; k < 3; k++) {
-        res = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(voce.replace(/ /g, '_'))}`,
-          { headers: { 'User-Agent': process.env.GITHUB_REPOSITORY ? `Concetto/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY})` : 'Concetto/1.0' }, signal: AbortSignal.timeout(10000) });
-        if (res.status !== 429) break;
-        await new Promise(r => setTimeout(r, 4000 * (k + 1)));
-      }
-      if (!res.ok) continue;
-      const d = await res.json();
+      const d = await riassunto(voce, lang);
+      if (!d) continue;
       const url = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
       if (d.type !== 'standard' || !d.extract || !url) continue;
       const frasi = pulisci(d.extract).split(/(?<=[\p{L}\p{N})»"]{3}\.)\s+(?=\p{Lu})/u);
@@ -373,7 +415,9 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
   });
   const c = categorie[id];
   const s = c.segments || [];
-  const agg = c.aforisma ? gancio(c.aforisma, s, c.frase || '') : null;
+  // se l'aforisma della sezione d'apertura è stato bocciato, vale quello di un'altra sezione del CORE
+  const ida = core.find(x => categorie[x].aforisma), ca = categorie[ida] || {};
+  const agg = ca.aforisma ? gancio(ca.aforisma, ca.segments || [], ca.frase || '') : null;
   const parola = s.find(x => x.type !== 'plain' && x.text === agg) || s.find(x => x.type === 'unusual') || s.find(x => x.type === 'deepdive') || s.find(x => x.type !== 'plain');
   const cit = pesca(citazioni, id, giorno);
   const discesa = pesca(discese, id, giorno);
@@ -381,12 +425,12 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
     apertura: id,
     core,
     colore: coloreDelGiorno(dataISO, parola),
-    aforisma: cit
+    ...(cit || ca.aforisma ? { aforisma: cit
       ? { testo: cit.testo, autore: cit.autore, opera: cit.opera, url: cit.url, generato: false }
-      : { testo: c.aforisma, firma: c.autore, generato: true, ...(agg ? { aggancio: { parola: agg, sezione: id, ...(c.gancio ? { testo: c.gancio } : {}) } } : {}) },
+      : { testo: ca.aforisma, firma: ca.autore, generato: true, ...(agg ? { aggancio: { parola: agg, sezione: ida, ...(ca.gancio ? { testo: ca.gancio } : {}) } } : {}) } } : {}),
     ...(parola ? { cassettino: { parola: parola.text, spiegazione: parola.detail, sezione: id } } : {}),
     ...(discesa ? { discesa: { ...discesa, sezione: id } } : {}),
   };
 }
 
-module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, generaTesto };
+module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, spiegaNomi, generaTesto };

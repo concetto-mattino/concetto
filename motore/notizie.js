@@ -269,7 +269,7 @@ function importanti(prima, quanti = 5) {
   return out;
 }
 
-// I titoli per scrivere una sezione: i fatti più seguiti, ognuno con al massimo tre testate diverse, così l'AI può confrontarle.
+// I titoli per scrivere una sezione: i fatti più seguiti, ognuno con al massimo cinque testate diverse, così l'AI può confrontarle.
 // Una sezione ha bisogno di almeno MINIMO fatti sicuri; sotto, resta senza testo nuovo invece di riempirsi di notizie deboli.
 const MINIMO = 4;
 // In Moda valgono i fatti (nomine, sfilate, aziende, mostre), non i consigli su trucco e vestiti. In Gossip servono le persone.
@@ -279,7 +279,7 @@ const ADATTA = {
   gossip: t => !/le pen|televisione d.informazione|catering|laurea|tachicardia|ferragosto si chiama|pistola/iu.test(t) && !NERA.test(t),
 };
 const LOCALE = /(?<![\p{L}])(comune|comunale|assessor|sindac|quartiere|frazione|raccolta (?:dei )?rifiuti|minibond|consiglier|provincia|parcheggi|pro loco|variazioni)/iu;
-function perSezione(lista, id, quanti = 18, aperte = []) {
+function perSezione(lista, id, quanti = 24, aperte = []) {
   const ok = ADATTA[id] || (() => true);
   const mie = lista.filter(f => f.sezione === id && f.sicura && !f.altrove && ok(f.articoli[0].title) && (f.testate > 1 || f.nazionali || f.articoli.some(a => PER_TESTATA.some(([s, r]) => s === id && r.test(a.dominio)))) && (f.nazionali || !f.articoli.every(a => LOCALE.test(a.title))));
   const libere = aperte.filter(a => a.sezioni.includes(id)).slice(0, 3), out = [], posto = quanti - libere.length;
@@ -289,12 +289,12 @@ function perSezione(lista, id, quanti = 18, aperte = []) {
     const visti = new Set(), testi = new Set();
     for (const a of f.articoli) {
       const g = gruppo(a.dominio), t = semi(a.title).sort().join(' ');
-      if (visti.has(g) || testi.has(t) || visti.size >= 3 || !ok(a.title)) continue;
-      visti.add(g); testi.add(t); out.push(a);
+      if (visti.has(g) || testi.has(t) || visti.size >= 5 || !ok(a.title)) continue;
+      visti.add(g); testi.add(t); out.push({ ...a, fatto: mie.indexOf(f) });
     }
     if (out.length >= posto) break;
   }
-  return { items: [...out.slice(0, posto), ...libere], fatti: mie.length };
+  return { items: [...out.slice(0, posto), ...libere.map((a, n) => ({ ...a, fatto: `a${n}` }))], fatti: mie.length };
 }
 
 // Titoli esteri sull'Italia: per ogni Paese i fatti ripresi da più testate, poi gli altri

@@ -1,25 +1,26 @@
 // ============================================================
-// Concètto — Chiamata all'AI, con riserva automatica
+// Concètto — Chiamate alle AI: una scrive, un'altra controlla
 // ============================================================
-// Usa i servizi per cui esiste la chiave nei Secrets di GitHub, nell'ordine dell'elenco qui sotto.
-// Oggi basta Z.ai. Se un giorno si aggiungono le chiavi Cloudflare, quello diventa il principale
-// e Z.ai la riserva, senza toccare altro. Per un altro servizio compatibile basta una voce in più.
+// Usa i servizi per cui esiste la chiave nei Secrets di GitHub. Se uno si ferma, si passa al successivo.
+// - Per scrivere: Gemma 4, poi gpt-oss (tutti e due su Cloudflare, gratis entro la quota del giorno), poi GLM di Z.ai.
+// - Per controllare: gpt-oss, poi gli altri. Chi controlla è diverso da chi ha scritto, quando si può.
+// GLM-4.7-Flash è lo stesso modello della beta. Da solo e senza ragionamento sbagliava fatti e grammatica: ora ragiona, ed è l'ultima riserva.
 // ============================================================
 const E = process.env;
-const FORNITORI = [
-  {
-    nome: 'Cloudflare', attivo: E.CLOUDFLARE_ACCOUNT_ID && E.CLOUDFLARE_API_TOKEN, chiave: E.CLOUDFLARE_API_TOKEN,
-    url: `https://api.cloudflare.com/client/v4/accounts/${E.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`,
-    modello: '@cf/zai-org/glm-4.7-flash', extra: { chat_template_kwargs: { enable_thinking: false } },
-  },
-  {
-    nome: 'Z.ai', attivo: E.ZAI_API_KEY, chiave: E.ZAI_API_KEY,
-    url: 'https://api.z.ai/api/paas/v4/chat/completions',
-    modello: 'glm-4.7-flash', extra: { thinking: { type: 'disabled' } },     // il ragionamento qui non serve e rallenta
-  },
-].filter(f => f.attivo);
+const CF = E.CLOUDFLARE_ACCOUNT_ID && E.CLOUDFLARE_API_TOKEN;
+// costo: neuroni per milione di parole-pezzo in entrata e in uscita (pagina prezzi di Cloudflare). Gratis fino a 10.000 al giorno.
+const cf = (nome, modello, costo, extra = {}) => ({ nome, costo, conto: 'Cloudflare', attivo: CF, chiave: E.CLOUDFLARE_API_TOKEN, modello, extra,
+  url: `https://api.cloudflare.com/client/v4/accounts/${E.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions` });
+const GEMMA = cf('Gemma 4', '@cf/google/gemma-4-26b-a4b-it', [9091, 27273], { chat_template_kwargs: { enable_thinking: true } });
+const GPT = cf('gpt-oss-120b', '@cf/openai/gpt-oss-120b', [31818, 68182]);
+const GLM = { nome: 'GLM-4.7-Flash', conto: 'Z.ai', attivo: E.ZAI_API_KEY, chiave: E.ZAI_API_KEY, modello: 'glm-4.7-flash', extra: { thinking: { type: 'enabled' } },
+  url: 'https://api.z.ai/api/paas/v4/chat/completions' };
+// Solo per il confronto: lo stesso modello e le stesse impostazioni della beta, dai due servizi
+const BETA = [{ ...GLM, nome: 'GLM come nella beta, da Z.ai', extra: { thinking: { type: 'disabled' } } },
+  { ...cf('GLM come nella beta, da Cloudflare', '@cf/zai-org/glm-4.7-flash', [5500, 36400], { chat_template_kwargs: { enable_thinking: false } }) }].filter(f => f.attivo);
+const SCRIVE = [GEMMA, GPT, GLM].filter(f => f.attivo), CONTROLLA = [GPT, GLM, GEMMA].filter(f => f.attivo);
 
-if (!FORNITORI.length) {
+if (!SCRIVE.length) {
   console.error('Manca la chiave dell\'AI: imposta ZAI_API_KEY (o le due chiavi Cloudflare) tra i Secrets di GitHub.');
   process.exit(1);
 }
@@ -28,43 +29,52 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ATTESE_MS = [15000, 30000, 60000, 90000];
 // Z.ai: quota finita o chiave sospesa. Insistere non serve.
 const CODICI_QUOTA = ['1113', '1308', '1310', '1313'];
+const usate = {};      // quante risposte ha dato ogni AI: si legge nel riepilogo del lancio
+
+// Il ragionamento del modello non fa parte della risposta
+const senzaRagionamento = t => String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^[\s\S]*<\/think>/, '').replace(/<\|channel>thought[\s\S]*?<channel\|>/g, '').trim();
 
 async function unaVolta(f, testo) {
   const res = await fetch(f.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${f.chiave}` },
-    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 3000, ...f.extra }),
+    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 8000, temperature: 0.4, ...f.extra }),
+    signal: AbortSignal.timeout(240000),
   });
   let d = null;
   try { d = await res.json(); } catch (_) { /* corpo non JSON */ }
   const e = d && (d.error || (d.errors && d.errors[0]));
   if (!res.ok || e) {
     const err = new Error(`${f.nome} [HTTP ${res.status}] ${(e && e.message) || 'errore'}`);
-    err.finito = [401, 402, 403].includes(res.status) || CODICI_QUOTA.includes(String(e && e.code)) || /daily free allocation/i.test((e && e.message) || '');
-    err.passeggero = !err.finito && (res.status === 429 || res.status >= 500);
+    err.conto = [401, 402, 403].includes(res.status) || CODICI_QUOTA.includes(String(e && e.code)) || /daily free allocation/i.test((e && e.message) || '');
+    err.modello = !err.conto && [400, 404, 405, 422].includes(res.status);        // il modello non c'è più o rifiuta la richiesta: si passa al prossimo
+    err.passeggero = !err.conto && !err.modello;
     err.attesa = Number(res.headers.get('retry-after')) * 1000 || 0;
     throw err;
   }
-  const c = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-  if (!c) throw new Error(`${f.nome}: risposta vuota`);
-  return c.trim();
+  const c = senzaRagionamento(d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
+  if (!c) { const err = new Error(`${f.nome}: risposta vuota`); err.passeggero = false; throw err; }
+  const u = usate[f.nome] = usate[f.nome] || { conto: f.conto, volte: 0, neuroni: 0 }, t = d.usage || {};
+  u.volte++;
+  if (f.costo) u.neuroni += ((t.prompt_tokens || 0) * f.costo[0] + (t.completion_tokens || 0) * f.costo[1]) / 1e6;
+  return c;
 }
 
 // Prova il primo servizio disponibile; se resta bloccato o ha finito la quota passa al successivo.
-async function chiedi(testo) {
+async function inFila(fila, testo) {
   let ultimo = new Error('nessun servizio AI disponibile in questo lancio');
-  for (const f of FORNITORI) {
+  for (const f of fila) {
     if (f.finito) continue;
-    const riserva = FORNITORI.some(x => x !== f && !x.finito);
+    const riserva = fila.some(x => x !== f && !x.finito);
     const attese = riserva ? ATTESE_MS.slice(0, 1) : ATTESE_MS;    // se c'è una riserva, non aspetta a lungo
     for (let t = 0; ; t++) {
-      try { return await unaVolta(f, testo); } catch (err) {
+      try { return { testo: await unaVolta(f, testo), chi: f.nome }; } catch (err) {
         ultimo = err;
-        const riprova = err.passeggero === undefined || err.passeggero;   // undefined: errore di rete
-        if (err.finito) { f.finito = true; console.warn(`  ⚠ ${err.message}: ${f.nome} fermo per questo lancio`); break; }
-        if (!riprova || t >= attese.length) break;
+        if (err.conto) { SCRIVE.concat(CONTROLLA).forEach(x => { if (x.conto === f.conto) x.finito = true; }); console.warn(`  ⚠ ${err.message}: ${f.conto} fermo per questo lancio`); break; }
+        if (err.modello) { f.finito = true; console.warn(`  ⚠ ${err.message}: ${f.nome} fermo per questo lancio`); break; }
+        if (err.passeggero === false || t >= attese.length) { console.warn(`  ⚠ ${err.message}`); break; }
         const ms = Math.max(attese[t], err.attesa || 0);
-        console.warn(`  ⚠ ${err.message} — riprovo tra ${Math.round(ms / 1000)}s`);
+        console.warn(`  ⚠ ${err.message}, riprovo tra ${Math.round(ms / 1000)}s`);
         await sleep(ms);
       }
     }
@@ -72,5 +82,20 @@ async function chiedi(testo) {
   throw ultimo;
 }
 
-const esaurita = () => FORNITORI.every(f => f.finito);
-module.exports = { chiedi, esaurita };
+let ultimoAutore = '';
+async function chiedi(testo) { const r = await inFila(SCRIVE, testo); ultimoAutore = r.chi; return r.testo; }
+// Chi ha scritto va in fondo alla fila di chi controlla
+async function controlla(testo, autore = ultimoAutore) { return (await inFila([...CONTROLLA.filter(f => f.nome !== autore), ...CONTROLLA.filter(f => f.nome === autore)], testo)).testo; }
+// La stessa domanda a ogni AI, una per una: serve al confronto nella prova veloce
+async function aOgnuna(testo) {
+  const out = [];
+  for (const f of [...SCRIVE, ...BETA]) if (!f.finito) try { out.push({ chi: f.nome, testo: await unaVolta(f, testo) }); } catch (err) { out.push({ chi: f.nome, errore: err.message }); }
+  return out;
+}
+
+const consumo = () => {
+  const l = Object.entries(usate), n = Math.round(l.reduce((s, [, u]) => s + u.neuroni, 0));
+  return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : [])];
+};
+const esaurita = () => SCRIVE.every(f => f.finito);
+module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, autore: () => ultimoAutore };

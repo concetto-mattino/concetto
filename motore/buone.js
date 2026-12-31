@@ -7,6 +7,10 @@
 // 4. Se non c'è nulla di adatto, o l'AI non risponde, una buona notizia della storia, con l'anno. Mai una inventata.
 // ============================================================
 const Q = require('./qualita.js');
+const G = require('./giudice.js');
+// Tutti i titoli che abbiamo sullo stesso fatto: più sono, meno l'AI deve indovinare
+const titoli = i => [i.title, ...(i.altri || []).filter(t => t !== i.title)].slice(0, 5);
+const elenco = l => l.map(([n, i]) => `${n}. ${titoli(i).join(' // ')}`).join('\n');
 
 const TITOLO = 'Solo Buone Notizie!';
 const QUANTE = 3;
@@ -59,11 +63,12 @@ function scegli(liste, giaDette) {
 
 function domanda(items) {
   return `Scrivi la rubrica "${TITOLO}" di un quotidiano italiano. Ecco titoli veri di questi giorni:
-${items.map((i, n) => `${n + 1}. ${i.title}`).join('\n')}
+${elenco(items.map((i, n) => [n + 1, i]))}
+Quando un numero ha più titoli, separati da //, raccontano lo stesso fatto: leggili insieme per capirlo bene.
 
 Scegli da una a tre notizie davvero buone: un bene concreto già accaduto, comprensibile a chiunque in Italia, di ambiti diversi tra loro. Preferisci natura, cultura, solidarietà, scoperte, diritti, storie di persone.
 Scarta pubblicità, promozioni, politica di parte, salute, sport, notizie tristi, annunci di ciò che forse accadrà e appuntamenti di interesse solo locale. Se nessuna è adatta rispondi {"notizie": []}: è una risposta giusta.
-Per ognuna scrivi con parole tue, senza ricopiare il titolo, una sola frase intera, da 8 a 18 parole, con il punto finale. Usa solo ciò che dice il titolo: non aggiungere nomi, luoghi, numeri, cause o commenti. Tono semplice e sobrio, senza punti esclamativi.
+Per ognuna scrivi con parole tue, senza ricopiare il titolo, una sola frase intera, da 8 a 18 parole, con il punto finale. Chi non ha letto il titolo deve capire chi ha fatto che cosa, e dove. Se il titolo non basta per capirlo, scegli un'altra notizia. Italiano corretto. Usa solo ciò che dice il titolo: non aggiungere nomi, luoghi, numeri, cause o commenti. Tono semplice e sobrio, senza punti esclamativi.
 Rispondi solo con questo JSON:
 {"notizie": [{"numero": 1, "ambito": "natura | cultura | solidarieta | scoperte | diritti | persone", "frase": "..."}]}`;
 }
@@ -79,12 +84,12 @@ function rifinita(t) {
 function problema(frase, i) {
   const n = frase ? frase.split(' ').length : 0;
   if (n < 6 || n > 22) return `frase di ${n} parole`;
-  const t = new Set(parole(piana(i.title)));
-  const cifre = (frase.match(/\d+/g) || []).filter(c => !(i.title.match(/\d+/g) || []).includes(c));
+  const t = new Set(parole(piana(titoli(i).join(' ')))), fonte = titoli(i).join(' ');
+  const cifre = (frase.match(/\d+/g) || []).filter(c => !(fonte.match(/\d+/g) || []).includes(c));
   const nomi = parole(frase).slice(1).filter(w => /^\p{Lu}/u.test(w) && w.length > 2 && !t.has(piana(w)));
   if (cifre.length || nomi.length) return `non è nel titolo: ${[...cifre, ...nomi].join(', ')}`;
-  if (!Q.simili(frase, i.title)) return 'la frase si allontana dal titolo';
-  if (Q.copiata(frase, [i])) return 'ricopia il titolo: riscrivila con parole tue';
+  if (!titoli(i).some(x => Q.simili(frase, x))) return 'la frase si allontana dal titolo';
+  if (Q.copiata(frase, titoli(i).map(title => ({ title })))) return 'ricopia il titolo: riscrivila con parole tue';
   return '';
 }
 
@@ -97,16 +102,20 @@ async function primePagine(items, chiedi) {
     const l = items.map((i, n) => [n + 1, i]).filter(([n]) => !fatti.has(n)), motivi = [];
     try {
       const raw = await chiedi(`Ecco titoli di notizie di oggi:
-${l.map(([n, i]) => `${n}. ${i.title}`).join('\n')}
+${elenco(l)}
+Quando un numero ha più titoli, separati da //, raccontano lo stesso fatto: leggili insieme per capire chi ha fatto che cosa.
 
-Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Usa solo ciò che dice il titolo: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Tono sobrio, punto finale.
+Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Chi non ha letto i titoli deve capire tutto: di' chi, che cosa e dove. Non usare una città al posto di un governo o della polizia. Italiano corretto e naturale. Usa solo ciò che dicono i titoli: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Tono sobrio, punto finale.
 Rispondi solo con questo JSON:
 {"frasi": [{"numero": 1, "frase": "..."}]}${nota}`);
-      for (const x of JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)).frasi || []) {
+      const buoni = new Map();
+      for (const x of G.leggiJson(raw).frasi || []) {
         const i = (l.find(([n]) => n === Number(x.numero)) || [])[1], frase = rifinita(x.frase);
         const male = i ? problema(frase, i) : 'numero non valido';
-        if (male) motivi.push(`frase ${x.numero}: ${male}`); else fatti.set(Number(x.numero), { titolo: frase, nome: i.nome, url: i.link, pubblicato: i.data, generato: true });
+        if (male) motivi.push(`frase ${x.numero}: ${male}`); else buoni.set(Number(x.numero), { titolo: frase, nome: i.nome, url: i.link, pubblicato: i.data, generato: true });
       }
+      const e = await G.frasi([...buoni].map(([n, x]) => ({ n, testo: x.titolo, fonte: titoli(items[n - 1]) })));
+      for (const [n, x] of buoni) if (e[n]) motivi.push(`frase ${n} («${x.titolo}»): ${e[n]}`); else fatti.set(n, x);
     } catch (err) { motivi.push(err.message); }
     if (motivi.length) { console.warn(`  ⚠ prime pagine, tentativo ${k}/2: ${motivi.join('; ')}`); nota = `\n\nDa correggere: ${motivi.join('; ')}`; }
   }
@@ -116,7 +125,7 @@ Rispondi solo con questo JSON:
 // Accetta solo frasi che si possono ricondurre al titolo: niente numeri o nomi propri che il titolo non ha
 function controlla(raw, items) {
   let p;
-  try { p = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); } catch (_) { return { ok: [], errore: 'JSON non valido' }; }
+  try { p = G.leggiJson(raw); } catch (_) { return { ok: [], errore: 'JSON non valido' }; }
   if (!Array.isArray(p.notizie)) return { ok: [], errore: 'manca "notizie"' };
   const ok = [], motivi = [];
   for (const x of p.notizie) {
@@ -128,7 +137,7 @@ function controlla(raw, items) {
     if (!adatta({ ...i, title: frase + ' - - -' })) { no('tema non adatto'); continue; }
     if (ok.some(o => o.fonti[0].url === i.link || Q.simili(o.titolo, frase))) continue;
     const ambito = piana(x.ambito).trim();
-    ok.push({ titolo: frase, tema: AMBITI[ambito] || 'societa', fonti: [{ nome: i.nome || 'fonte', url: i.link || i.sourceUrl, pubblicato: i.data }], generato: true });
+    ok.push({ titolo: frase, tema: AMBITI[ambito] || 'societa', fonti: [{ nome: i.nome || 'fonte', url: i.link || i.sourceUrl, pubblicato: i.data }], generato: true, i });
     if (ok.length >= QUANTE) break;
   }
   return { ok, errore: !ok.length && p.notizie.length ? motivi.join('; ') : '', motivi };
@@ -162,7 +171,11 @@ async function buone({ dataISO, cerca, chiedi, giaDette = [], giaStoria = [] }) 
       let nota = '';
       for (let t = 1; items.length && t <= 2; t++) {
         const r = controlla(await chiedi(domanda(items) + nota), items);
-        notizie = r.ok;
+        const e = await G.frasi(r.ok.map((x, k) => ({ n: k + 1, testo: x.titolo, fonte: titoli(x.i) })));
+        r.motivi = [...(r.motivi || []), ...r.ok.filter((x, k) => e[k + 1]).map(x => `«${x.titolo}»: ${e[r.ok.indexOf(x) + 1]}`)];
+        const passate = r.ok.filter((x, k) => !e[k + 1]);
+        if (!passate.length && r.ok.length) r.errore = r.motivi.join('; ');
+        notizie = passate.map(({ i, ...x }) => x);
         if (!r.errore) break;
         console.warn(`  ⚠ buone notizie, tentativo ${t}/2: ${r.errore}`);
         nota = `\n\nLa risposta precedente è stata scartata: ${r.errore}`;

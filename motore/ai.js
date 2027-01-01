@@ -2,8 +2,9 @@
 // Concètto — Chiamate alle AI: una scrive, un'altra controlla
 // ============================================================
 // Usa i servizi per cui esiste la chiave nei Secrets di GitHub. Se uno si ferma, si passa al successivo.
-// - Per scrivere: Gemma 4. Se il testo viene bocciato lo riscrive gpt-oss, poi di nuovo Gemma: due AI diverse, non la stessa che insiste.
-// - Per controllare: gpt-oss. Se ha scritto gpt-oss, controlla Mistral. Tutte su Cloudflare, gratis entro la quota del giorno. Z.ai è la riserva.
+// - Per scrivere: Gemma 4. Se il testo viene bocciato lo riscrive Mistral, poi di nuovo Gemma: due AI diverse, non la stessa che insiste.
+// - Per controllare: sempre gpt-oss. Nella prova del 1° gennaio era il controllore più attento e lo scrittore meno scorrevole. Tutte su Cloudflare, gratis entro la quota del giorno.
+// - Riserve gratuite, se Cloudflare si ferma: Groq (Qwen scrive, gpt-oss controlla), poi Z.ai. Nessuna fa mai pagare: finita la quota si fermano.
 // Gemma lavora senza ragionamento: con il ragionamento acceso, nella prova del 31 dicembre finiva lo spazio e restituiva risposte vuote.
 // GLM-4.7-Flash è lo stesso modello della beta. Da solo e senza ragionamento sbagliava fatti e grammatica: ora ragiona, ed è l'ultima riserva.
 // ============================================================
@@ -15,11 +16,15 @@ const cf = (nome, modello, costo, extra = {}) => ({ nome, costo, conto: 'Cloudfl
 const GEMMA = cf('Gemma 4', '@cf/google/gemma-4-26b-a4b-it', [9091, 27273], { chat_template_kwargs: { enable_thinking: false }, max_tokens: 3000 });
 const GPT = cf('gpt-oss-120b', '@cf/openai/gpt-oss-120b', [31818, 68182]);
 const MISTRAL = cf('Mistral Small 3.1', '@cf/mistralai/mistral-small-3.1-24b-instruct', [31876, 50488], { max_tokens: 3000 });
+// Groq, piano gratuito: per ogni modello 100 richieste e 200.000 token al giorno, 8.000 token al minuto (pagina dei limiti, 31/12/2026). Per questo risposte più corte e attese più lunghe.
+const groq = (nome, modello, extra) => ({ nome, conto: 'Groq', attivo: E.GROQ_API_KEY, chiave: E.GROQ_API_KEY, modello, extra, attese: [20000, 40000, 60000, 60000], url: 'https://api.groq.com/openai/v1/chat/completions' });
+const GROQ_GPT = groq('gpt-oss-120b di Groq', 'openai/gpt-oss-120b', { reasoning_effort: 'low', max_tokens: 3500 });
+const GROQ_QWEN = groq('Qwen 3.8 di Groq', 'qwen/qwen3.8-27b', { reasoning_effort: 'low', reasoning_format: 'hidden', max_tokens: 3500 });
 const GLM = { nome: 'GLM-4.7-Flash', conto: 'Z.ai', attivo: E.ZAI_API_KEY, chiave: E.ZAI_API_KEY, modello: 'glm-4.7-flash', extra: { thinking: { type: 'enabled' }, max_tokens: 16000 },
   url: 'https://api.z.ai/api/paas/v4/chat/completions' };
 // Solo per il confronto: lo stesso modello e le stesse impostazioni della beta
 const BETA = cf('GLM come nella beta', '@cf/zai-org/glm-4.7-flash', [5500, 36400], { chat_template_kwargs: { enable_thinking: false } });
-const SCRIVE = [GEMMA, GPT, MISTRAL, GLM].filter(f => f.attivo), CONTROLLA = [GPT, MISTRAL, GLM, GEMMA].filter(f => f.attivo);
+const SCRIVE = [GEMMA, MISTRAL, GROQ_QWEN, GPT, GROQ_GPT, GLM].filter(f => f.attivo), CONTROLLA = [GPT, GROQ_GPT, GROQ_QWEN, MISTRAL, GLM, GEMMA].filter(f => f.attivo);
 
 if (!SCRIVE.length) {
   console.error('Manca la chiave dell\'AI: imposta ZAI_API_KEY (o le due chiavi Cloudflare) tra i Secrets di GitHub.');
@@ -47,9 +52,10 @@ async function unaVolta(f, testo, calore = 0.4) {
   const e = d && (d.error || (d.errors && d.errors[0]));
   if (!res.ok || e) {
     const err = new Error(`${f.nome} [HTTP ${res.status}] ${(e && e.message) || 'errore'}`);
-    err.conto = [401, 402, 403].includes(res.status) || CODICI_QUOTA.includes(String(e && e.code)) || /daily free allocation/i.test((e && e.message) || '');
+    err.conto = [401, 402, 403].includes(res.status) || CODICI_QUOTA.includes(String(e && e.code)) || /daily free allocation|per day|\b(?:TPD|RPD)\b/i.test((e && e.message) || '');
+    err.chiave = [401, 402, 403].includes(res.status);
     err.modello = !err.conto && [400, 404, 405, 422].includes(res.status);        // il modello non c'è più o rifiuta la richiesta: si passa al prossimo
-    err.passeggero = !err.conto && !err.modello;
+    err.passeggero = !err.conto && !err.modello && res.status !== 413;      // 413: domanda troppo lunga per quel servizio
     err.attesa = Number(res.headers.get('retry-after')) * 1000 || 0;
     throw err;
   }
@@ -68,11 +74,11 @@ async function inFila(fila, testo, calore) {
   for (const f of fila) {
     if (f.finito) continue;
     const riserva = fila.some(x => x !== f && !x.finito);
-    const attese = riserva ? ATTESE_MS.slice(0, 1) : ATTESE_MS;    // se c'è una riserva, non aspetta a lungo
+    const attese = f.attese ? f.attese : riserva ? ATTESE_MS.slice(0, 1) : ATTESE_MS;    // se c'è una riserva, non aspetta a lungo
     for (let t = 0; ; t++) {
       try { return { testo: await unaVolta(f, testo, calore), chi: f.nome }; } catch (err) {
         ultimo = err;
-        if (err.conto) { SCRIVE.concat(CONTROLLA).forEach(x => { if (x.conto === f.conto) x.finito = true; }); console.warn(`  ⚠ ${err.message}: ${f.conto} fermo per questo lancio`); break; }
+        if (err.conto) { SCRIVE.concat(CONTROLLA).forEach(x => { if (x.conto === f.conto && (f.conto !== 'Groq' || x === f || err.chiave)) x.finito = true; }); console.warn(`  ⚠ ${err.message}: ${f.conto === 'Groq' && !err.chiave ? f.nome : f.conto} fermo per questo lancio`); break; }
         if (err.modello) { f.finito = true; console.warn(`  ⚠ ${err.message}: ${f.nome} fermo per questo lancio`); break; }
         if (err.passeggero === false || t >= attese.length) { console.warn(`  ⚠ ${err.message}`); break; }
         const ms = Math.max(attese[t], err.attesa || 0);
@@ -85,10 +91,11 @@ async function inFila(fila, testo, calore) {
 }
 
 let ultimoAutore = '', ultimoControllo = '';
-// giro: 1 per la prima stesura, 2 per la riscrittura e così via. Nei giri pari comincia gpt-oss.
-async function chiedi(testo, giro = 1) { const r = await inFila(giro % 2 ? SCRIVE : [...SCRIVE.filter(f => f === GPT), ...SCRIVE.filter(f => f !== GPT)], testo); ultimoAutore = r.chi; return r.testo; }
+// giro: 1 per la prima stesura, 2 per la riscrittura e così via. Nei giri pari comincia Mistral.
+async function chiedi(testo, giro = 1) { const r = await inFila(giro % 2 ? SCRIVE : [...SCRIVE.filter(f => f === MISTRAL), ...SCRIVE.filter(f => f !== MISTRAL)], testo); ultimoAutore = r.chi; return r.testo; }
 // Chi ha scritto va in fondo alla fila di chi controlla
-async function controlla(testo, autore = ultimoAutore) { const r = await inFila([...CONTROLLA.filter(f => f.nome !== autore), ...CONTROLLA.filter(f => f.nome === autore)], testo, 0.1); ultimoControllo = r.chi; return r.testo; }
+const stessaAI = (f, autore) => f.nome.split(' di ')[0] === String(autore).split(' di ')[0];
+async function controlla(testo, autore = ultimoAutore) { const r = await inFila([...CONTROLLA.filter(f => !stessaAI(f, autore)), ...CONTROLLA.filter(f => stessaAI(f, autore))], testo, 0.1); ultimoControllo = r.chi; return r.testo; }
 // La stessa domanda a ogni AI, una per una: serve al confronto nella prova veloce
 async function aOgnuna(testo) {
   const out = [];
@@ -98,7 +105,8 @@ async function aOgnuna(testo) {
 
 const consumo = () => {
   const l = Object.entries(usate), n = Math.round(l.reduce((s, [, u]) => s + u.neuroni, 0));
-  return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.vuote ? `, di cui ${u.vuote} vuote o a metà` : ''}${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : [])];
+  return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.vuote ? `, di cui ${u.vuote} vuote o a metà` : ''}${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : []),
+    `- Riserve pronte: ${[E.GROQ_API_KEY && 'Groq', E.ZAI_API_KEY && 'Z.ai'].filter(Boolean).join(', ') || 'nessuna'}`];
 };
 const esaurita = () => SCRIVE.every(f => f.finito);
 module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, autore: () => ultimoAutore, controllore: () => ultimoControllo };

@@ -59,6 +59,9 @@ function brunch(dataISO, usati) {
 // ---------- AI Generation ----------
 const PARLA_AI = /intelligenza artificiale|chatgpt|openai|anthropic|chatbot|deepfake|umanoid|(?<![\p{L}])(?:gemini|copilot)(?![\p{L}])|(?<![\p{L}])(?:IA|AI|Ai)(?![\p{L}])/u;
 const NON_AI = /borsa|azioni|titoli|raccolta da|bond|convegno|giornata|incontro|corso|webinar|ritardat|suicid|apocaliss|pornograf|uccid/iu;
+// Il testo deve aggiungere qualcosa: se contiene quasi tutte le parole del titolo, lo sta ripetendo
+const forti = t => [...new Set(String(t).toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length >= 5).map(w => w.slice(0, Math.max(4, w.length - 2))))];
+const ripete = (titolo, testo) => { const a = forti(titolo), b = forti(testo), c = a.filter(x => b.some(y => y.startsWith(x) || x.startsWith(y))).length; return a.length >= 3 && c >= 3 && c / a.length >= 0.6 ? '"testo" ripete il titolo: deve aggiungere una spiegazione o un altro dato' : ''; };
 async function aiGeneration(fatti, chiedi, giaDette) {
   const items = fatti.filter(f => !f.nera && (f.testate > 1 || f.nazionali) && f.articoli.filter(a => PARLA_AI.test(a.title)).length > f.articoli.length / 2)
     .map(f => f.articoli.find(a => PARLA_AI.test(a.title))).filter(a => !NON_AI.test(a.title) && !Q.sanitaria(a.title) && !giaDette.some(t => Q.simili(t, a.title))).slice(0, 10);
@@ -70,13 +73,14 @@ ${items.map((i, n) => `${n + 1}. ${i.title}`).join('\n')}
 
 Scegli la più utile e curiosa per la vita di tutti. Lascia perdere borsa, polemiche e pubblicità. Solo se nessuna si capisce dal titolo rispondi {"numero": 0}.
 "titolo": il fatto con parole tue, senza ricopiare il titolo, da 6 a 14 parole, punto finale. Usa solo ciò che dice il titolo: niente nomi, luoghi o numeri in più.
-"testo": una frase sola, da 10 a 28 parole, che spiega in parole semplici il concetto che serve per capire il fatto. Niente nomi propri nuovi, numeri, previsioni o giudizi.
+Se il titolo ha una cifra che conta, per esempio una percentuale, mettila nel "titolo".
+"testo": una frase sola, da 10 a 28 parole, che spiega in parole semplici il concetto che serve per capire il fatto: che cos'è o come funziona. Non ripetere il fatto: se il titolo dice che molti vorrebbero un robot umanoide in casa, il testo spiega che cos'è un robot umanoide. Niente nomi propri nuovi, numeri, previsioni o giudizi.
 Rispondi solo con questo JSON:
 {"numero": 1, "titolo": "...", "testo": "..."}`, x => {
     if (Number(x.numero) === 0) return { ok: null };
     const i = items[Number(x.numero) - 1], titolo = B.rifinita(x.titolo), testo = B.rifinita(x.testo);
     if (!i) return { male: 'numero non valido' };
-    const male = B.problema(titolo, i) || (parole(testo) < 6 || parole(testo) > 36 ? `"testo" ha ${parole(testo)} parole` : '')
+    const male = B.problema(titolo, i) || ripete(titolo, testo) || (parole(testo) < 6 || parole(testo) > 36 ? `"testo" ha ${parole(testo)} parole` : '')
       || (cifre(testo).some(c => !cifre(i.title).includes(c)) ? '"testo" contiene numeri' : '') || (nomiNuovi(testo, i.title + ' AI IA Internet Italia Europa').length ? `"testo" ha nomi nuovi: ${nomiNuovi(testo, i.title).join(', ')}` : '')
       || (Q.copiata(testo, [i]) ? '"testo" ricopia il titolo' : '') || (Q.sanitaria(titolo + ' ' + testo) ? 'parla di salute' : '');
     return male ? { male } : { ok: { id: 'ai-generation', titolo, testo, fonti: [{ nome: i.nome, url: i.link, pubblicato: i.data }], generato: true } };
@@ -121,7 +125,7 @@ Scegli il dato più sorprendente e comprensibile a tutti, non una variazione tec
 "cifra": il numero copiato identico dalla fonte, con il suo simbolo se c'è (per esempio "24,3%").
 "unita": la parola che nella fonte segue subito il numero, se serve (per esempio "euro"); altrimenti stringa vuota.
 "titolo": che cosa misura quel numero, in italiano naturale con gli articoli, da 4 a 12 parole, senza ripeterlo. Per esempio "i nipoti che ha in media ogni nonno".
-"testo": una frase sola, da 10 a 26 parole, con parole tue, che lo spiega usando solo ciò che dice la fonte. Niente cause o giudizi che la fonte non dà.
+"testo": una frase sola, da 10 a 26 parole, con parole tue, che aggiunge qualcosa al titolo, per esempio un confronto o un altro dato della stessa fonte, usando solo ciò che dice la fonte. Non ripetere il titolo con altre parole. Niente cause o giudizi che la fonte non dà.
 Rispondi solo con questo JSON:
 {"cifra": "...", "unita": "", "titolo": "...", "testo": "..."}`, x => {
     const cifra = pulisci(x.cifra), unita = pulisci(x.unita).toLowerCase(), titolo = pulisci(x.titolo).replace(/\.$/, ''), testo = B.rifinita(x.testo);
@@ -136,6 +140,7 @@ Rispondi solo con questo JSON:
     if (inventati.length) return { male: `numeri che la fonte non ha: ${inventati.join(', ')}` };
     if (parole(titolo) < 3 || parole(titolo) > 16 || parole(testo) < 8 || parole(testo) > 34) return { male: 'titolo o testo di lunghezza sbagliata' };
     if (nomiNuovi(testo, `${c.title} ${c.testo} Istat Italia`).length) return { male: `nomi che la fonte non ha: ${nomiNuovi(testo, c.testo).join(', ')}` };
+    if (ripete(titolo, testo)) return { male: ripete(titolo, testo) };
     if (Q.sanitaria(`${titolo} ${testo}`)) return { male: 'parla di salute' };
     return { ok: { id: 'numero', cifra, ...(unita && !cifra.toLowerCase().includes(unita) ? { unita } : {}), titolo, testo, ...(periodo ? { periodo } : {}),
       fonti: [{ nome: 'Istat', url: c.link, pubblicato: c.data, licenza: 'CC BY 4.0', licenza_url: 'https://creativecommons.org/licenses/by/4.0/deed.it', modifiche: 'testo rielaborato' }], generato: true } };

@@ -39,11 +39,32 @@ const SEGNAPOSTO = /\b(deep\s?dive|unusual|plain)\b/i;     // etichette tecniche
 const SANITA = new RegExp([
   'sanit(?:à|ari[aeio]|arie)(?![\\p{L}])', 'salute(?![\\p{L}])', 'malatti[ae]', 'malat[oaie](?![\\p{L}])', 'ammalat', 'medic[oi](?![\\p{L}])', 'farmac', 'vaccin', 'epidemi', 'pandemi', 'covid', 'contagi', 'focolai',
   'tumor', 'cancro', 'oncolog', 'infart', 'ictus', 'diabet', 'alzheimer', 'infezion', 'batteri(?:o|ci|che)?(?![\\p{L}])', 'sintom', 'terapi[ae]', 'chemioterapi', 'pronto soccorso', 'ricoverat', 'ospedalier', 'pazienti(?![\\p{L}])',
+  'staminal', 'trapiant', 'midollo', 'donator[ie]\\s+di\\s+(?:sangue|organi)', 'in\\s+coma', 'prognosi',
   'virus(?!\\s+informatic)', 'influenza\\s+(?:e\\s+covid|aviaria|stagional|suina|k(?![\\p{L}]))', '(?:picco|casi|epidemia|vaccino)\\s+(?:di|d.)\\s*influenza', 'febbre\\s+(?:alta|gialla|emorragica)', 'dengue', 'morbillo', 'chirurg', 'leucemi', 'cure\\s+(?:palliativ|più|mediche|per)', 'miasteni', 'demenza', 'tachicardi',
   // titoli esteri: inglese, francese, tedesco, giapponese, coreano
   'health(?:care)?(?![\\p{L}])', 'diseases?(?![\\p{L}])', 'cancer', 'measles', 'outbreak', 'patients(?![\\p{L}])', 'santé(?![\\p{L}])', 'maladie', 'sanitaire', 'gesundheit', 'krankheit', 'krebs(?![\\p{L}])', 'impfung',
 ].map(x => `(?<![\\p{L}])${x}`).concat('医療|感染|健康|病気|病院|ワクチン|건강|의료|질병|감염|백신').join('|'), 'iu');
 const sanitaria = t => SANITA.test(String(t || '').replace(/’/g, '\''));
+
+// ---------- Minori riconoscibili ----------
+// Le notizie su un singolo bambino o ragazzo non entrano in nessuna parte dell'edizione: nome, età e luogo insieme bastano a riconoscerlo.
+// "Bambini" al plurale, "stop di 15 anni" o "14 anni fa" passano.
+const MINORE = new RegExp([
+  '(?:bimb[oa]|neonat[oa]|minorenne|ragazzin[oa]|figliolett[oa]|fratellin[oa]|sorellin[oa]|baby[- ](?!gang|pension|sitter))(?![\\p{L}])', 'bambin[oa](?!\\s+ges)(?![\\p{L}])', '(?:1[0-7]|[1-9])\\s?enn[ei](?![\\p{L}])',
+  '(?:quattordic|quindic|sedic|diciassett|tredic|dodic|undic)enn[ei]', '(?:ragazz[oa]|student[a-z]*|figli[oa]|giovane|vittima|mort[oa]|muore|alunn[oa])[^.:;]{0,30}(?<!\\d)(?:1[0-7]|[1-9])\\s+(?:anni|mesi)(?!\\s+(?:fa|dopo|di|dalla|più))',
+].map(x => `(?<![\\p{L}\\d])${x}`).join('|'), 'iu');
+const PICCOLO = /(?<![\p{L}])(?:[Ii]l|[Ll]a|[Dd]el|[Dd]ella|[Aa]l|[Aa]lla)\s+piccol[oa]\s+\p{Lu}\p{Ll}+/u;      // "il piccolo Andrea"
+const minore = t => MINORE.test(String(t || '')) || PICCOLO.test(String(t || ''));
+// Tutto ciò che non entra mai: salute e minori
+const esclusa = t => sanitaria(t) || minore(t);
+
+// ---------- Parole che non hanno bisogno di spiegazioni ----------
+const OVVIE = new Set('capodanno natale pasqua vittoria sconfitta record primato autobus treno aereo auto macchina strada incassi incasso feriti ferito morti morte presidente governo ministro guerra pace anno mese giorno notte città paese comune festa film cinema teatro musica canzone libro attore attrice cantante artista regista premio gara partita squadra campione polizia soldi prezzo prezzi lavoro scuola studenti famiglia famiglie bambini donna uomo persone casa chiesa mare montagna neve pioggia messaggio discorso successo pubblico storia mondo italia italiano italiani italiana giornale notizia ritorno inizio fine nuovo telo'.split(' '));
+const PAROLINE = new Set('un uno una il lo la i gli le l d dell dall nell sull all di del dello della dei degli delle al alla ai alle da dal dalla in nel nella su sul sulla con per e'.split(' '));
+const ovvia = t => { const p = piana(t).split(/[^\p{L}\p{N}]+/u).filter(w => w && !PAROLINE.has(w)); return p.every(w => OVVIE.has(w)); };
+
+// Maiuscole dei nomi più comuni, sbagliate a volte dalle AI
+const ortografia = t => pulisci(t).replace(/(?<![\p{L}])regno Unito/gu, 'Regno Unito').replace(/(?<![\p{L}])stati Uniti/gu, 'Stati Uniti').replace(/(?<![\p{L}])unione [Ee]uropea/gu, 'Unione europea').replace(/\u2011/g, '-');
 
 // ---------- Frase e ritagli ----------
 const piana = s => String(s || '').replace(/[’‘]/g, '\'').toLowerCase();
@@ -102,7 +123,7 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   try { p = G.leggiJson(raw); } catch (err) { return { out: null, gravi: [`JSON non valido (${err.message})`], lievi: [] }; }
   const gravi = [], lievi = [];
 
-  let frase = pulisci(p.frase);
+  let frase = ortografia(p.frase);
   if (!frase) return { out: null, gravi: ['manca il campo "frase"'], lievi };
   if (!/[.!?…。！？][»”"')]*$/.test(frase)) frase += lang === 'ja' ? '。' : '.';
 
@@ -118,12 +139,14 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   const interna = lang === 'ja' ? /。(?=.)/ : /[\p{L}\p{N}]{4,}[»”"')]*[.!?…]\s+[«“"']?\p{Lu}/u;
   if (interna.test(frase)) gravi.push('"frase" contiene più di una frase');
 
-  const aforisma = pulisci(p.aforisma).replace(/^[«“"]+|[»”"]+$/g, '');
-  const approfondimento = pulisci(p.approfondimento);
+  const aforisma = ortografia(p.aforisma).replace(/^[«“"]+|[»”"]+$/g, '');
+  const approfondimento = ortografia(p.approfondimento);
   if (!approfondimento) gravi.push('manca "approfondimento"');
   if ([frase, aforisma, approfondimento].some(t => SEGNAPOSTO.test(t))) gravi.push('nel testo sono finite etichette tecniche (deepdive, unusual, plain)');
 
   if ([frase, aforisma, approfondimento, p.gancio].some(sanitaria)) gravi.push('il testo parla di salute o sanità di attualità: scegli un\'altra notizia dell\'elenco');
+
+  if ([frase, aforisma, approfondimento, p.gancio].some(minore)) gravi.push('il testo parla di un bambino o ragazzo riconoscibile: scegli un altro fatto');
 
   // Bloccante: un testo troppo simile a un titolo non esce
   for (const [nome, t] of [['frase', frase], ['aforisma', aforisma], ['approfondimento', approfondimento]])
@@ -135,12 +158,12 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   if (inventati.length) gravi.push(`numeri che non compaiono nei titoli: ${[...new Set(inventati)].join(', ')}`);
 
   const fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
-  if (/(?:alcuni|nei|dai|i|secondo i) titoli(?![\p{L}])/iu.test(`${frase} ${approfondimento}`)) gravi.push('il testo parla dei "titoli": racconta il fatto, non i giornali');
+  if (/(?:alcuni|nei|dai|i|secondo i) titoli(?![\p{L}])|(?<![\p{L}])(?:i media|i giornali|la stampa|le testate)(?![\p{L}])/iu.test(`${frase} ${approfondimento}`)) gravi.push('il testo parla dei "titoli": racconta il fatto, non i giornali');
   if (!fonti.length) gravi.push('"fonti" non indica nessun titolo valido dell\'elenco');
   if (new Set(fonti.map(n => items[n - 1].fatto)).size > 1) gravi.push('hai mescolato due FATTI diversi: usa i titoli di uno solo');
 
   // Un ritaglio con cifre inventate nella spiegazione resta testo normale
-  const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && r.type !== 'date' && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
+  const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && r.type !== 'date' && !ovvia(r.text) && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
     .map(r => (sanitaria(r.contesto) || copiata(r.contesto, items) || /(?:dell'|nell'|l'|un )articolo(?! \d)|nei titoli|i titoli/i.test(piana(r.contesto)) ? { ...r, contesto: '' } : r));
   const segments = tagliaFrase(frase, ritagli, { lang, maxCaratteri });
   if (!segments.some(s => s.type !== 'plain')) lievi.push('nessun "ritaglio" valido: vanno copiati identici dalla frase, massimo tre parole, con "detail"');
@@ -150,12 +173,18 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   return { out: { frase, segments, ...(aforisma ? { aforisma, autore: FIRMA_AFORISMI } : {}), ...(aforisma && spiegaGancio ? { gancio: spiegaGancio } : {}), approfondimento, fonti, foto: p.foto }, gravi, lievi };
 }
 
-// Vero se nel testo ci sono sette o più parole di fila uguali a quelle di un titolo, oppure un titolo corto (4-6 parole) per intero
+// Vero se nel testo ci sono sette o più parole di fila uguali a quelle di un titolo, oppure un titolo corto (4-6 parole) per intero.
+// "Tregua di Capodanno tra Russia e Ucraina" non è una copia: servono almeno tre parole vere, oltre a nomi propri e paroline.
 function copiata(frase, items, quante = 7) {
-  const p = t => piana(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean), f = p(frase);
-  const titoli = items.map(i => ` ${p(i.title).join(' ')} `);
-  if (titoli.some(t => t.split(' ').length - 2 >= 4 && t.split(' ').length - 2 < quante && ` ${f.join(' ')} `.includes(t))) return true;
-  for (let i = 0; i + quante <= f.length; i++) if (titoli.some(t => t.includes(` ${f.slice(i, i + quante).join(' ')} `))) return true;
+  const p = t => String(t || '').replace(/[’‘]/g, '\'').split(/[^\p{L}\p{N}]+/u).filter(Boolean), f = p(piana(frase));
+  for (const i of items) {
+    const o = p(i.title), t = ` ${o.join(' ').toLowerCase()} `, n = o.length;
+    const maiuscole = o.filter(w => /^\p{Lu}/u.test(w)).length > n / 2;      // titolo tutto maiuscolo: non si riconoscono i nomi
+    const vere = new Set(o.filter((w, k) => w.length >= 4 && (maiuscole || k === 0 || !/^\p{Lu}/u.test(w))).map(w => w.toLowerCase()));
+    const conta = l => l.filter(w => vere.has(w)).length;
+    if (n >= 4 && n < quante && ` ${f.join(' ')} `.includes(t) && conta(o.map(w => w.toLowerCase())) >= 2) return true;
+    for (let k = 0; k + quante <= f.length; k++) { const s = f.slice(k, k + quante); if (t.includes(` ${s.join(' ')} `) && conta(s) >= 3) return true; }
+  }
   return false;
 }
 
@@ -180,6 +209,7 @@ async function riassunto(voce, lang = 'it') {
   riassunti.set(k, d);
   return d;
 }
+const spiegate = new Map();     // spiegazioni già scritte in questo lancio: non si richiedono due volte
 const normale = s => { s.type = 'plain'; for (const k of ['detail', 'tema', 'discesa', 'wiki', 'fonte', 'base', 'senza']) delete s[k]; };
 // Vera se il titolo della voce e la parola colorata hanno una radice in comune
 const stessa = (voce, parola) => {
@@ -200,6 +230,11 @@ async function spiegaParole(segments, frase, chiama) {
     s.base = testo || breve;
     s.fonte = { nome: 'Wikidata', url, licenza: 'CC0', licenza_url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.it' };
   }
+  const metti = (v, t) => {
+    v.s.detail = t; v.s.base = v.testo; delete v.s.senza;
+    v.s.fonte = { nome: 'Wikipedia', url: v.url, licenza: 'CC BY-SA 4.0', licenza_url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', modifiche: 'testo rielaborato' };
+  };
+  for (let i = l.length - 1; i >= 0; i--) if (spiegate.has(l[i].url)) { metti(l[i], spiegate.get(l[i].url)); l.splice(i, 1); }
   if (l.length && chiama) try {
     const r = G.leggiJson(await chiama(`Scrivi piccole spiegazioni per un quotidiano italiano che insegna qualcosa a chi legge, dai 14 anni in su.
 Le parole vengono da questa frase: "${frase}"
@@ -216,8 +251,7 @@ Rispondi solo con questo JSON:
       if (!v || !t) continue;
       if (!/[.!?]$/.test(t)) t += '.';
       if (contaParole(t) < 6 || contaParole(t) > 30 || sanitaria(t) || SEGNAPOSTO.test(t) || numeriInventati(t, new Set(numeri(v.testo))).length || copiata(t, [{ title: v.testo }], 8)) continue;
-      v.s.detail = t; v.s.base = v.testo; delete v.s.senza;
-      v.s.fonte = { nome: 'Wikipedia', url: v.url, licenza: 'CC BY-SA 4.0', licenza_url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', modifiche: 'testo rielaborato' };
+      metti(v, t); spiegate.set(v.url, t);
     }
   } catch (err) { console.warn(`  ⚠ spiegazioni: ${err.message}`); }
   for (const s of segments) if (s.type !== 'plain') {
@@ -229,6 +263,7 @@ Rispondi solo con questo JSON:
 // I pezzi normali vicini tornano uno solo
 function unisci(l) { for (let i = l.length - 1; i > 0; i--) if (l[i].type === 'plain' && l[i - 1].type === 'plain') { l[i - 1].text += l[i].text; l.splice(i, 1); } }
 
+const bozze = {};      // bozze scartate di ogni sezione, con il motivo: si leggono nel riepilogo del lancio
 // Un fatto con morti, violenze o disastri non ha aforisma: il gancio per ricordare lo dà un'altra sezione.
 const TRAGEDIA = /(?<![\p{L}])(?:mort[eoia](?![\p{L}])|muoi?r|uccis|uccid|omicid|femminicid|strag[ei]|vittim|cadaver|funeral|lutto|decess|decedut|stupr|violenz|pestagg|accoltell|sparator|attentat|bomb[ae]|bombard|raid|guerr[ae]|feriti|naufrag|valang|terremot|suicid|disastr|tragedi|martellat|rogo)/iu;
 const tragedia = titoli => titoli.filter(t => TRAGEDIA.test(t)).length >= Math.max(1, titoli.length * 0.4);
@@ -238,7 +273,7 @@ const tragedia = titoli => titoli.filter(t => TRAGEDIA.test(t)).length >= Math.m
 // Aforisma, gancio o spiegazioni bocciati: si tolgono. prompt(esclusi) scrive la domanda senza i fatti già lasciati.
 async function generaTesto(chiama, prompt, items, opzioni) {
   let ripiego = null, motivi = [], prima = '';
-  const no = new Map(), storia = [], esclusi = () => new Set([...no].filter(([, n]) => n >= 2).map(([f]) => f)), quanti = new Set(items.map(i => i.fatto)).size;
+  const storia = bozze[opzioni.id || ''] = [], no = new Map(), esclusi = () => new Set([...no].filter(([, n]) => n >= 2).map(([f]) => f)), quanti = new Set(items.map(i => i.fatto)).size;
   const chiudi = o => { o.segments.forEach(s => { delete s.base; delete s.senza; }); return o; };
   for (let t = 1; t <= TENTATIVI_QUALITA; t++) {
     const via = esclusi();
@@ -259,6 +294,7 @@ async function generaTesto(chiama, prompt, items, opzioni) {
       try { e = await G.sezione(out, titoli, chi); } catch (err) { if (ripiego) return chiudi(ripiego); throw err; }
       out.scritto_da = chi; out.controllato_da = require('./ai.js').controllore();
       motivi.push(...e.motivi);
+      e.parole.forEach(s => s.fonte && spiegate.delete(s.fonte.url));
       if (!e.frase && !e.approfondimento) {
         giusto = true;
         e.parole.forEach(normale);
@@ -273,7 +309,7 @@ async function generaTesto(chiama, prompt, items, opzioni) {
         if (!parole) motivi.push('servono almeno due "ritagli" spiegati bene');
       }
     }
-    storia.push(motivi.join('; '));
+    storia.push(`${t}) ${chi}: ${motivi.join('; ').slice(0, 260)}.`);
     console.warn(`  ⚠ qualità, tentativo ${t}/${TENTATIVI_QUALITA}, ${chi}: ${motivi.join('; ')}`);
     if (!giusto && fatto !== undefined) {
       no.set(fatto, (no.get(fatto) || 0) + 1);
@@ -281,7 +317,7 @@ async function generaTesto(chiama, prompt, items, opzioni) {
     }
   }
   if (ripiego) return chiudi(ripiego);
-  throw new Error(`Testo scartato dai controlli ${storia.length} volte. ${storia.map((x, i) => `${i + 1}) ${x.slice(0, 260)}`).join(' ')}`);
+  throw new Error(`Testo scartato dai controlli ${storia.length} volte. ${storia.join(' ')}`);
 }
 
 // ---------- Aforisma come gancio di memoria ----------
@@ -488,4 +524,4 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
   };
 }
 
-module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, spiegaParole, tragedia, generaTesto };
+module.exports = { bozze, minore, esclusa, ortografia, copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, spiegaParole, tragedia, generaTesto };

@@ -151,11 +151,11 @@ function leggiRighe(testo, inglese, da, fuori) {
     try { percorso = new URL(c[4]).pathname.toLowerCase().split('/').slice(0, -1).join('/').slice(1); } catch (_) { continue; }
     const a = { title, link: c[4], dominio, percorso, nome: NOMI[dominio] || dominio, sourceUrl: `https://${dominio}`, data: new Date(quando).toUTCString() };
     if (lingua === 'ita') {
-      if (/\.ch$/.test(dominio) || NON_GIORNALI.test(dominio) || NON_NOTIZIE.test(title) || Q.sanitaria(title) || /salute|oroscop|cruciverb|meteo|necrolog|ricett|blog|opinion|editorial|agenda|eventi|benessere|fitness|alimentazione|nutrizione/.test(percorso)) continue;
+      if (/\.ch$/.test(dominio) || NON_GIORNALI.test(dominio) || NON_NOTIZIE.test(title) || Q.esclusa(title) || /salute|oroscop|cruciverb|meteo|necrolog|ricett|blog|opinion|editorial|agenda|eventi|benessere|fitness|alimentazione|nutrizione/.test(percorso)) continue;
       out.push(a);
     } else {
       const p = PAESI.find(([, l, dove]) => l === lingua && dove.test(dominio));
-      if (!p || !p[3].test(title) || Q.sanitaria(title) || /horoscope|crossword|recipe|wetter|lotto/i.test(title)) continue;
+      if (!p || !p[3].test(title) || Q.esclusa(title) || /horoscope|crossword|recipe|wetter|lotto/i.test(title)) continue;
       const paese = p[0];
       out.push({ ...a, paese });
     }
@@ -319,7 +319,7 @@ async function fontiAperte({ agente = 'Concetto/1.0', adesso = Date.now() } = {}
       const voci = (await res.text()).match(/<item[\s>][\s\S]*?<\/item>/g) || [];
       const prendi = (v, t) => entita(((v.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '')).trim();
       const mie = voci.map(v => ({ title: prendi(v, 'title').replace(/\s+/g, ' '), link: prendi(v, 'link'), data: prendi(v, 'pubDate') || prendi(v, 'dc:date') }))
-        .filter(v => v.title.split(' ').length >= 4 && /^https:/.test(v.link) && adesso - Date.parse(v.data) < f.ore * 36e5 && !Q.sanitaria(v.title) && (!f.solo || f.solo.test(v.link)))
+        .filter(v => v.title.split(' ').length >= 4 && /^https:/.test(v.link) && adesso - Date.parse(v.data) < f.ore * 36e5 && !Q.esclusa(v.title) && (!f.solo || f.solo.test(v.link)))
         .slice(0, 4).map(v => ({ ...v, nome: f.nome, sourceUrl: f.sito, sezioni: f.sezioni, licenza: { licenza: f.licenza, licenza_url: f.licenza_url, modifiche: 'testo rielaborato' } }));
       console.log(`${f.nome}: ${mie.length} notizie recenti su ${voci.length}`);
       out.push(...mie);

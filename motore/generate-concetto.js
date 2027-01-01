@@ -65,17 +65,19 @@ ${list}
 COME LAVORARE
 ${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cosa, a chi, dove.' : `- Scegli UN SOLO fatto: il più importante${isPlus ? '' : ' (★ = oggi è in prima pagina)'} tra quelli che capisci con certezza. Leggi tutti i suoi titoli e capisci bene chi ha fatto che cosa, a chi, dove. Se restano dubbi, scegli un altro fatto. Mai salute o sanità.
 - Dimentica gli altri fatti: non mescolare mai due notizie.`}
+- Se un titolo del gruppo parla d'altro, ignoralo. Un record o un primato vale solo per chi lo ha nei titoli.
+- Non fare nomi di minori, vittime, malati, indagati o altre persone private: di' "un uomo di 32 anni". I personaggi pubblici si nominano.
 - Scrivi soltanto ciò che quei titoli dicono. Non aggiungere cifre, date, cause, cariche, luoghi o previsioni: le tue conoscenze possono essere vecchie.
 - "Dopo" non vuol dire "a causa di". Se i titoli danno cifre diverse per la stessa cosa, non scriverla. "Mai così alti dal 2016" non è un record assoluto: di' "i più alti dal 2016".
-- Racconta il fatto, mai i giornali: niente "secondo i titoli".
+- Racconta il fatto, mai i giornali: niente "secondo i titoli" o "i media sottolineano".
 - Non scambiare chi agisce e chi subisce. Non usare una città al posto di un governo o della polizia.
 - Italiano corretto e naturale, come lo direbbe una persona colta a voce. Parole tue, non quelle dei titoli.
 - Rispetto per tutti: niente ironia su popoli, persone, vittime o tragedie. Niente morali e niente giudizi.
 
 CHE COSA SCRIVERE
-1. "frase": una sola frase completa, da 10 a 16 parole, con il punto finale. Chi non sa nulla della notizia deve capirla subito.
+1. "frase": una sola frase completa, da 10 a 16 parole, con il punto finale. Chi non sa nulla della notizia deve capirla subito, senza restare con una domanda: non "un nuovo record", ma quale. Frase con verbo e articoli, non un titolo di giornale.
 2. "approfondimento": due frasi, al massimo 40 parole in tutto, che aggiungono altri particolari presenti nei titoli dello stesso fatto. Se i titoli dicono poco, scrivine una sola.
-3. "ritagli": da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri, verbi o parole che un ragazzo delle medie conosce già (autobus, incassi, feriti, record). Per ognuno:
+3. "ritagli": da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri, verbi o parole che un ragazzo delle medie conosce già (autobus, Capodanno, vittoria, record, feriti). Meglio due parole interessanti che quattro ovvie. Per ognuno:
    - "text": le parole copiate
    - "type": "name" per persone, luoghi, aziende e istituzioni; "unusual" per una parola poco comune; "deepdive" per un concetto
    - "detail": che cosa significa, come in un dizionario per ragazzi, in una frase di 6-20 parole. Deve spiegare davvero e restare vera sempre, non solo oggi. Per i "name" lascia ""
@@ -216,7 +218,7 @@ async function generateCategory(cat) {
   for (const i of items) i.primaPagina = Q.posizione(i.title, PRIMA.slice(0, 15)) >= 0;
   if (SOLO.length) CONFRONTO.push({ cat, items });
   const prompt = esclusi => buildPrompt(items, cat.kind === 'plus', cat.label, { esclusi });
-  const parsed = await Q.generaTesto(AI.chiedi, prompt, items, { lang: 'it', oggi: dataRoma(new Date()) });
+  const parsed = await Q.generaTesto(AI.chiedi, prompt, items, { lang: 'it', oggi: dataRoma(new Date()), id: cat.id });
 
   parsed.importanza = Q.importanza(parsed.fonti.map(n => items[n - 1].title), PRIMA, cat.id);
   const titoli = parsed.fonti.map(n => items[n - 1].title), segnali = delicate(titoli);
@@ -534,7 +536,8 @@ async function main() {
           const livelli = (x.voce && voci[x.voce] ? voci[x.voce].discesa : x.discesa) || [];
           for (const l of livelli) if (l.livello !== 'spiegazione') righe.push(`  - ${l.livello}: ${l.testo}${l.fonte && l.fonte.url ? ` ([${l.fonte.nome}](${l.fonte.url}))` : ''}`);
         }
-        righe.push('', `Approfondimento: ${r.approfondimento}`, '', `Aforisma: ${r.aforisma || 'nessuno'}`, '', `Scritto da: ${r.scritto_da || '-'}. Controllato da: ${r.controllato_da || '-'}`, '', `Fonti: ${r.fonti.map(f => `[${f.nome}](${f.url})`).join(' · ')}`, '');
+        const bozze = Q.bozze[cat.id];
+        righe.push('', `Approfondimento: ${r.approfondimento}`, '', `Aforisma: ${r.aforisma || 'nessuno'}`, '', `Scritto da: ${r.scritto_da || '-'}. Controllato da: ${r.controllato_da || '-'}`, '', `Fonti: ${r.fonti.map(f => `[${f.nome}](${f.url})`).join(' · ')}`, '', ...(bozze && bozze.length ? [`Bozze scartate prima: ${bozze.join(' ')}`, ''] : []));
       }
       const link = l => (l || []).map(f => `[${f.nome}](${f.url})`).join(' · ');
       righe.push('### Le strisce leggere', '');

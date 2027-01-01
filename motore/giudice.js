@@ -16,7 +16,9 @@ const REGOLE = `Sei il caporedattore di un quotidiano italiano letto anche nelle
 È GRAVE soltanto se:
 - FATTI: il testo dice una cosa che i titoli non dicono, scambia chi fa e chi subisce, o confonde persone, luoghi e date. Se la polizia di Berlino uccide un italiano armato, "Berlino attacca un italiano" è falso. "Dopo" non vuol dire "a causa di". Un "record" va detto com'è: "mai così alti dal 2016" non è un record assoluto.
 - ITALIANO: c'è un errore vero di grammatica ("la divieto", "ha precipitato"), una parola usata con un significato sbagliato o una frase senza senso.
-- CHIAREZZA: chi non ha letto i titoli non può capire chi ha fatto che cosa.
+- CHIAREZZA: chi non ha letto i titoli non può capire chi ha fatto che cosa, o resta una domanda ovvia ("un nuovo record": di che cosa?). Oppure il testo è scritto come un titolo di giornale, senza articoli o con pezzi staccati da punto e virgola.
+- PRIMATI: "record", "il più lungo", "il primo" vanno bene solo se un titolo li attribuisce proprio a quella persona o cosa. Se un titolo dice che il discorso più lungo è di Scalfaro, scrivere che il record è di Mattarella è falso.
+- PERSONE PRIVATE: fa il nome di un minore, di un malato, di una vittima o di un indagato che non è un personaggio pubblico, o racconta la salute di una persona privata.
 - RISPETTO: offende o prende in giro un popolo, una persona o una vittima, scherza sui morti, dà colpe.
 
 NON è grave: lo stile, un sinonimo che preferiresti, un tono poetico, un particolare omesso, una spiegazione breve ma giusta, maiuscole e trattini. Prima di segnalare rileggi i titoli: se una cosa c'è, non è un errore.`;
@@ -49,7 +51,7 @@ async function sezione(out, titoli, autore) {
   parole.forEach((s, i) => { pezzi[`parola${i + 1}`] = `«${s.text}»: ${s.detail}${s.base ? ` [fonte: ${s.base}]` : ''}${((s.discesa || []).find(d => d.livello === 'contesto') || {}).testo ? ` Oggi: ${s.discesa.find(d => d.livello === 'contesto').testo}` : ''}`; });
   const e = await chiediErrori(`${REGOLE}
 - PAROLE: le voci "parola" sono piccole spiegazioni. Qui non contano i titoli: contano la fonte indicata, se c'è, e le conoscenze certe. È grave se la spiegazione contraddice la fonte, se parla di un'altra persona o di un altro luogo, o se non spiega nulla ("negoziazione commerciale" per "auto cinesi"). Se la fonte lo conferma, non è un errore.
-- AFORISMA: per sua natura è libero e poetico, e questo non è un errore. È grave solo se è falso, senza senso, offensivo o sgrammaticato.
+- AFORISMA: per sua natura è libero e poetico, e questo non è un errore. È grave solo se è falso, offensivo, sgrammaticato o se non significa nulla: "Il nuovo record segna l'anno finale" non significa nulla. Se non sapresti spiegarlo a un ragazzo con parole tue, è grave.
 
 TITOLI:
 ${titoli.map(t => `- ${t}`).join('\n')}

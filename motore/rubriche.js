@@ -27,15 +27,20 @@ const nomi = s => s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 // Nomi propri (maiuscole non a inizio frase) che la fonte non ha
 const nomiNuovi = (t, fonte) => { const f = fonte.toLowerCase(); return t.split(/(?<=[.!?:»])\s+/).flatMap(x => nomi(x).slice(1)).filter(w => /^\p{Lu}/u.test(w) && w.length > 2 && !f.includes(w.toLowerCase())); };
 
-// Due tentativi: al secondo si dice all'AI che cosa correggere
+const perche = {};      // perché oggi una striscia non esce: si legge nel riepilogo
+const IDS = { 'AI Generation': 'ai-generation', 'Il Numero': 'numero' };
+// Tre tentativi: dal secondo si dice che cosa correggere, e scrive un'altra AI
 async function prova(nome, chiedi, domanda, esamina, fonte) {
   let nota = '';
-  for (let k = 1; k <= 2; k++) {
+  const tutti = [];
+  for (let k = 1; k <= 3; k++) {
     let male;
-    try { const r = esamina(json(await chiedi(domanda + nota))); if (r.ok === null) return null; if (r.ok) { const e = await G.frasi([{ n: 1, testo: `${r.ok.cifra ? `${r.ok.cifra} ${r.ok.unita || ''}. ` : ''}${r.ok.titolo} ${r.ok.testo}`, fonte: fonte(r.ok) }]); if (!e[1]) return r.ok; male = e[1]; } else male = r.male; } catch (err) { male = err.message; }
-    console.warn(`  ⚠ ${nome}, tentativo ${k}/2: ${male}`);
+    try { const r = esamina(json(await chiedi(domanda + nota, k))); if (r.ok === null) return null; if (r.ok) { const e = await G.frasi([{ n: 1, testo: `${r.ok.cifra ? `${r.ok.cifra} ${r.ok.unita || ''}. ` : ''}${r.ok.titolo} ${r.ok.testo}`, fonte: fonte(r.ok) }]); if (!e[1]) return r.ok; male = e[1]; } else male = r.male; } catch (err) { male = err.message; }
+    console.warn(`  ⚠ ${nome}, tentativo ${k}/3: ${male}`);
+    tutti.push(male);
     nota = `\n\nLa risposta precedente è stata scartata: ${male}`;
   }
+  perche[IDS[nome]] = tutti.map((x, i) => `${i + 1}) ${x}`).join(' ');
   return null;
 }
 // Una voce a rotazione: prima quelle legate alla data di oggi, mai una uscita di recente (finita quasi tutta la lista si ricomincia dalle più vecchie)
@@ -58,11 +63,12 @@ async function aiGeneration(fatti, chiedi, giaDette) {
   const items = fatti.filter(f => !f.nera && (f.testate > 1 || f.nazionali) && f.articoli.filter(a => PARLA_AI.test(a.title)).length > f.articoli.length / 2)
     .map(f => f.articoli.find(a => PARLA_AI.test(a.title))).filter(a => !NON_AI.test(a.title) && !Q.sanitaria(a.title) && !giaDette.some(t => Q.simili(t, a.title))).slice(0, 10);
   console.log(`  AI Generation: ${items.length} notizie`);
+  perche['ai-generation'] = !items.length ? 'nessuna notizia adatta tra i titoli di oggi' : !chiedi ? 'quota AI o tempo finiti' : 'l\'AI non ha trovato una notizia utile a tutti';
   if (!items.length || !chiedi) return null;
   return prova('AI Generation', chiedi, `Scrivi la rubrica "AI Generation" di un quotidiano italiano: una novità sull'intelligenza artificiale spiegata a chi non ne sa nulla. Titoli di oggi:
 ${items.map((i, n) => `${n + 1}. ${i.title}`).join('\n')}
 
-Scegli la più utile e curiosa per la vita di tutti. Se nessuna lo è rispondi {"numero": 0}: è una risposta giusta.
+Scegli la più utile e curiosa per la vita di tutti. Lascia perdere borsa, polemiche e pubblicità. Solo se nessuna si capisce dal titolo rispondi {"numero": 0}.
 "titolo": il fatto con parole tue, senza ricopiare il titolo, da 6 a 14 parole, punto finale. Usa solo ciò che dice il titolo: niente nomi, luoghi o numeri in più.
 "testo": una frase sola, da 10 a 28 parole, che spiega in parole semplici il concetto che serve per capire il fatto. Niente nomi propri nuovi, numeri, previsioni o giudizi.
 Rispondi solo con questo JSON:
@@ -100,12 +106,12 @@ async function comunicati(agente, adesso) {
 }
 const radici = t => pulisci(t).toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length >= 5).map(w => w.slice(0, w.length - 2));
 async function numero({ chiedi, usati, agente, adesso = Date.now() }) {
-  if (!chiedi) return null;
+  if (!chiedi) { perche.numero = 'quota AI o tempo finiti'; return null; }
   const tutti = (await comunicati(agente, adesso)).filter(c => !usati.includes(c.link));
   const punti = c => (VICINO.test(c.title) ? 6 : 0) - (adesso - Date.parse(c.data)) / 86400000 / 4;
   const c = tutti.sort((a, b) => punti(b) - punti(a))[0];
   console.log(`  Il Numero: ${tutti.length} comunicati Istat ancora da raccontare${c ? `, scelto: ${c.title}` : ''}`);
-  if (!c) return null;
+  if (!c) { perche.numero = 'nessun comunicato Istat nuovo o Istat non risponde'; return null; }
   const [, titolo0, periodo] = c.title.match(/^(.*?)\s*[–—-]\s*((?:Ann[oi]|[IV]+ trimestre|Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre).*)$/i) || [, c.title, ''];
   const frasi = c.testo.split(/(?<=[\p{L}\d%)][.;])\s+(?=\p{Lu})/u);
   return prova('Il Numero', chiedi, `Scrivi la rubrica "Il Numero" di un quotidiano italiano: un solo dato, facile da ricordare. Fonte Istat, "${c.title}":
@@ -239,4 +245,4 @@ async function strisce({ dataISO, precedente, ritirate, fatti, giaDette, chiedi,
   return { ...(rubriche.length ? { rubriche } : {}), ...(li ? { libro: li } : {}) };
 }
 
-module.exports = { strisce, pulisciLibri, NOMI, brunch, aiGeneration, numero, entertainment, libro, daLista };
+module.exports = { perche, strisce, pulisciLibri, NOMI, brunch, aiGeneration, numero, entertainment, libro, daLista };

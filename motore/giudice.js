@@ -10,13 +10,16 @@ const leggiJson = raw => {
   throw new Error('la risposta non contiene un oggetto JSON');
 };
 
-const REGOLE = `Sei il caporedattore di un quotidiano italiano letto anche nelle scuole. Un collega ha scritto i testi qui sotto partendo soltanto dai titoli. Trova gli errori veri. Sii severo: un testo sbagliato non deve uscire. Non correggere per gusto personale.
+const REGOLE = `Sei il caporedattore di un quotidiano italiano letto anche nelle scuole. Un collega ha scritto i testi qui sotto partendo soltanto dai titoli. Segnala gli errori veri, e dai a ognuno un peso:
+"grave" = così non può uscire. "lieve" = si può migliorare, ma è corretto. Se sei incerto, è "lieve".
 
-Boccia un testo se:
-- FATTI: dice qualcosa che i titoli non dicono, scambia chi fa e chi subisce, o confonde persone, luoghi e date. Attenzione alle città usate per i governi: se la polizia di Berlino uccide un italiano armato, scrivere "Berlino attacca un italiano" è falso.
-- ITALIANO: ha errori di grammatica, accordi, verbi o articoli sbagliati ("la divieto", "Trump vietate"), parole usate male, frasi senza senso o tradotte male.
-- CHIAREZZA: chi non ha letto i titoli non capisce chi ha fatto che cosa ("garantire il servizio gratuito": quale servizio?).
-- RISPETTO: offende o prende in giro un popolo, una persona o una vittima, scherza su morti e tragedie, dà colpe o fa la morale. "Salutare i cinesi" parlando di auto cinesi è offensivo.`;
+È GRAVE soltanto se:
+- FATTI: il testo dice una cosa che i titoli non dicono, scambia chi fa e chi subisce, o confonde persone, luoghi e date. Se la polizia di Berlino uccide un italiano armato, "Berlino attacca un italiano" è falso. "Dopo" non vuol dire "a causa di". Un "record" va detto com'è: "mai così alti dal 2016" non è un record assoluto.
+- ITALIANO: c'è un errore vero di grammatica ("la divieto", "ha precipitato"), una parola usata con un significato sbagliato o una frase senza senso.
+- CHIAREZZA: chi non ha letto i titoli non può capire chi ha fatto che cosa.
+- RISPETTO: offende o prende in giro un popolo, una persona o una vittima, scherza sui morti, dà colpe.
+
+NON è grave: lo stile, un sinonimo che preferiresti, un tono poetico, un particolare omesso, una spiegazione breve ma giusta, maiuscole e trattini. Prima di segnalare rileggi i titoli: se una cosa c'è, non è un errore.`;
 
 async function chiediErrori(testo, chiavi, autore) {
   const { controlla } = require('./ai.js');
@@ -29,6 +32,7 @@ async function chiediErrori(testo, chiavi, autore) {
         const dove = String((x && x.dove) || '').trim();
         const c = chiavi.find(y => y.toLowerCase() === dove.toLowerCase());
         if (!c) throw new Error(`"dove" non valido: ${dove}`);
+        if (String(x.peso || 'grave').toLowerCase().startsWith('liev')) continue;
         out[c] = String(x.perche || 'testo sbagliato').slice(0, 220);
       }
       return out;
@@ -42,10 +46,10 @@ async function chiediErrori(testo, chiavi, autore) {
 // Una sezione: frase, approfondimento, aforisma e parole. Restituisce { dove: perché } solo per ciò che non va.
 async function sezione(out, titoli, autore) {
   const parole = out.segments.filter(s => s.type !== 'plain'), pezzi = { frase: out.frase, approfondimento: out.approfondimento, ...(out.aforisma ? { aforisma: out.aforisma } : {}), ...(out.gancio ? { gancio: out.gancio } : {}) };
-  parole.forEach((s, i) => { pezzi[`parola${i + 1}`] = `«${s.text}»: ${s.detail}${((s.discesa || []).find(d => d.livello === 'contesto') || {}).testo ? ` Oggi: ${s.discesa.find(d => d.livello === 'contesto').testo}` : ''}`; });
+  parole.forEach((s, i) => { pezzi[`parola${i + 1}`] = `«${s.text}»: ${s.detail}${s.base ? ` [fonte: ${s.base}]` : ''}${((s.discesa || []).find(d => d.livello === 'contesto') || {}).testo ? ` Oggi: ${s.discesa.find(d => d.livello === 'contesto').testo}` : ''}`; });
   const e = await chiediErrori(`${REGOLE}
-- PAROLE: le voci "parola" sono piccole spiegazioni da dizionario. Qui sono ammesse conoscenze generali, ma devono essere certe e giuste, spiegare davvero la parola a un ragazzo di 14 anni, nel senso che ha nella frase. "Negoziazione commerciale" non spiega "auto cinesi": va bocciata. Boccia anche se la persona o il luogo descritti non sono quelli della frase.
-- AFORISMA: deve ricordare il fatto con una frase sensata e corretta. Boccialo se è assurdo, offensivo, fa la morale o aggiunge un giudizio che il fatto non contiene.
+- PAROLE: le voci "parola" sono piccole spiegazioni. Qui non contano i titoli: contano la fonte indicata, se c'è, e le conoscenze certe. È grave se la spiegazione contraddice la fonte, se parla di un'altra persona o di un altro luogo, o se non spiega nulla ("negoziazione commerciale" per "auto cinesi"). Se la fonte lo conferma, non è un errore.
+- AFORISMA: per sua natura è libero e poetico, e questo non è un errore. È grave solo se è falso, senza senso, offensivo o sgrammaticato.
 
 TITOLI:
 ${titoli.map(t => `- ${t}`).join('\n')}
@@ -53,7 +57,7 @@ ${titoli.map(t => `- ${t}`).join('\n')}
 TESTI:
 ${Object.entries(pezzi).map(([k, v]) => `${k}: ${v}`).join('\n')}
 
-Rispondi solo con questo JSON. Se va tutto bene la lista è vuota: {"errori": [{"dove": "${Object.keys(pezzi).join(' | ')}", "perche": "in una frase, che cosa è sbagliato e come correggerlo"}]}`, Object.keys(pezzi), autore);
+Rispondi solo con questo JSON. Se va tutto bene la lista è vuota: {"errori": [{"dove": "${Object.keys(pezzi).join(' | ')}", "peso": "grave | lieve", "perche": "in una frase, che cosa è sbagliato e come correggerlo"}]}`, Object.keys(pezzi), autore);
   const daTogliere = parole.filter((s, i) => e[`parola${i + 1}`]);
   return { frase: e.frase, approfondimento: e.approfondimento, aforisma: e.aforisma, gancio: e.gancio, parole: daTogliere, motivi: Object.entries(e).map(([k, v]) => `${k.startsWith('parola') ? `la spiegazione di «${parole[Number(k.slice(6)) - 1].text}»` : `"${k}"`}: ${v}`) };
 }
@@ -65,7 +69,7 @@ async function frasi(coppie) {
 
 ${coppie.map(c => `TESTO ${c.n}: ${c.testo}\nFonte del testo ${c.n}:\n${c.fonte.map(t => `- ${t}`).join('\n')}`).join('\n\n')}
 
-Rispondi solo con questo JSON. Se va tutto bene la lista è vuota: {"errori": [{"dove": "numero del testo", "perche": "in una frase, che cosa è sbagliato e come correggerlo"}]}`, coppie.map(c => String(c.n)));
+Rispondi solo con questo JSON. Se va tutto bene la lista è vuota: {"errori": [{"dove": "numero del testo", "peso": "grave | lieve", "perche": "in una frase, che cosa è sbagliato e come correggerlo"}]}`, coppie.map(c => String(c.n)));
 }
 
 module.exports = { sezione, frasi, leggiJson };

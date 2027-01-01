@@ -10,7 +10,7 @@
 // Firma degli aforismi. Sono scritti dall'IA: niente autori inventati.
 const FIRMA_AFORISMI = 'Concètto';
 
-const TENTATIVI_QUALITA = 3;       // pochi: le AI gratuite reggono poche richieste; ci riprova il lancio dopo
+const TENTATIVI_QUALITA = 6;       // due stesure per ogni fatto, fino a tre fatti diversi
 const G = require('./giudice.js');
 
 // Lunghezza accettata per la frase (un po' più larga di quella chiesta al modello)
@@ -135,6 +135,7 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   if (inventati.length) gravi.push(`numeri che non compaiono nei titoli: ${[...new Set(inventati)].join(', ')}`);
 
   const fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
+  if (/(?:alcuni|nei|dai|i|secondo i) titoli(?![\p{L}])/iu.test(`${frase} ${approfondimento}`)) gravi.push('il testo parla dei "titoli": racconta il fatto, non i giornali');
   if (!fonti.length) gravi.push('"fonti" non indica nessun titolo valido dell\'elenco');
   if (new Set(fonti.map(n => items[n - 1].fatto)).size > 1) gravi.push('hai mescolato due FATTI diversi: usa i titoli di uno solo');
 
@@ -159,13 +160,13 @@ function copiata(frase, items, quante = 7) {
 }
 
 // ---------- Nomi propri: chi è, che cos'è ----------
-// Non lo scrive l'AI, che sbagliava cariche e luoghi: è la descrizione breve di Wikidata (libera, CC0) legata alla voce di Wikipedia.
-// La voce deve avere una parola in comune con il nome. Se manca, il nome resta testo normale.
+// L'AI a memoria sbagliava cariche e luoghi: si parte sempre dalla voce di Wikipedia, che deve avere una parola in comune con il nome.
 const riassunti = new Map();
 async function riassunto(voce, lang = 'it') {
   const k = `${lang}/${voce}`;
   if (riassunti.has(k)) return riassunti.get(k);
   let d = null;
+  await new Promise(r => setTimeout(r, 500));
   try {
     // Wikipedia limita chi chiama troppo in fretta: si aspetta e si riprova, al massimo tre volte
     for (let t = 0; t < 3; t++) {
@@ -179,54 +180,108 @@ async function riassunto(voce, lang = 'it') {
   riassunti.set(k, d);
   return d;
 }
-const normale = s => { s.type = 'plain'; for (const k of ['detail', 'tema', 'discesa', 'wiki', 'fonte']) delete s[k]; };
-async function spiegaNomi(segments) {
-  for (const s of segments.filter(x => x.type === 'name')) {
-    const d = s.wiki && await riassunto(s.wiki), testo = d && d.type === 'standard' ? pulisci(d.description) : '';
-    const url = d && d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
-    const p = t => new Set(piana(t).normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !/^(?:del|dei|dell|della|delle|degli|the|san|gli)$/.test(w)));
-    const titolo = d && p(d.title), suo = [...p(s.text)].some(w => titolo && titolo.has(w));
-    if (!testo || !url || !suo || sanitaria(testo)) { normale(s); continue; }
-    s.detail = `${testo[0].toUpperCase()}${testo.slice(1)}${/[.!?]$/.test(testo) ? '' : '.'}`;
-    s.discesa[0] = { livello: 'spiegazione', testo: s.detail, generato: false };
+const normale = s => { s.type = 'plain'; for (const k of ['detail', 'tema', 'discesa', 'wiki', 'fonte', 'base', 'senza']) delete s[k]; };
+// Vera se il titolo della voce e la parola colorata hanno una radice in comune
+const stessa = (voce, parola) => {
+  const p = t => piana(t).normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !/^(?:del|dei|dell|della|delle|degli|the|san|gli|nel|nella|sul|sulla)$/.test(w)), v = p(voce);
+  return p(parola).some(a => v.some(b => a === b || (a.length > 4 && b.length > 4 && a.slice(0, Math.max(4, a.length - 2)) === b.slice(0, Math.max(4, a.length - 2)))));
+};
+// Spiegazioni delle parole colorate: l'AI le riscrive in parole semplici partendo dall'inizio della voce di Wikipedia, non a memoria.
+// Se non riesce: per i nomi vale la descrizione breve di Wikidata, per le altre parole la spiegazione già scritta. Un nome senza fonte resta testo normale.
+async function spiegaParole(segments, frase, chiama) {
+  const l = [];
+  for (const s of segments.filter(x => x.type !== 'plain')) {
+    const d = s.wiki && await riassunto(s.wiki), url = d && d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+    const buona = d && d.type === 'standard' && url && stessa(d.title, s.text), breve = buona ? pulisci(d.description) : '', testo = buona ? pulisci(d.extract).slice(0, 700) : '';
+    if (testo && !sanitaria(testo)) l.push({ s, testo, url });
+    if (s.type !== 'name') continue;
+    if (!breve || sanitaria(breve)) { s.senza = true; continue; }
+    s.detail = `${breve[0].toUpperCase()}${breve.slice(1)}${/[.!?]$/.test(breve) ? '' : '.'}`;
+    s.base = testo || breve;
     s.fonte = { nome: 'Wikidata', url, licenza: 'CC0', licenza_url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.it' };
+  }
+  if (l.length && chiama) try {
+    const r = G.leggiJson(await chiama(`Scrivi piccole spiegazioni per un quotidiano italiano che insegna qualcosa a chi legge, dai 14 anni in su.
+Le parole vengono da questa frase: "${frase}"
+
+${l.map((x, i) => `${i + 1}. ${x.s.text}\nDa Wikipedia: ${x.testo}`).join('\n\n')}
+
+Per ogni parola scrivi una frase sola, da 10 a 24 parole, con parole tue. Prima di' che cos'è o chi è, poi aggiungi il particolare più curioso o utile da ricordare tra quelli scritti lì. Usa solo ciò che dice il testo di Wikipedia, senza ricopiarlo. Italiano semplice e corretto, tono sobrio. Non parlare della notizia di oggi. Se il testo non riguarda quella parola, salta il numero.
+Esempio per "Turchia": "Paese a cavallo tra Europa e Asia: la sua città più grande, Istanbul, sta su due continenti."
+Rispondi solo con questo JSON:
+{"spiegazioni": [{"numero": 1, "testo": "..."}]}`));
+    for (const x of r.spiegazioni || []) {
+      const v = l[Number(x && x.numero) - 1];
+      let t = pulisci(x && x.testo);
+      if (!v || !t) continue;
+      if (!/[.!?]$/.test(t)) t += '.';
+      if (contaParole(t) < 6 || contaParole(t) > 30 || sanitaria(t) || SEGNAPOSTO.test(t) || numeriInventati(t, new Set(numeri(v.testo))).length || copiata(t, [{ title: v.testo }], 8)) continue;
+      v.s.detail = t; v.s.base = v.testo; delete v.s.senza;
+      v.s.fonte = { nome: 'Wikipedia', url: v.url, licenza: 'CC BY-SA 4.0', licenza_url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', modifiche: 'testo rielaborato' };
+    }
+  } catch (err) { console.warn(`  ⚠ spiegazioni: ${err.message}`); }
+  for (const s of segments) if (s.type !== 'plain') {
+    if (s.senza || !s.detail) normale(s);
+    else if (s.discesa) s.discesa[0] = { livello: 'spiegazione', testo: s.detail, generato: !(s.fonte && s.fonte.nome === 'Wikidata') };
   }
   unisci(segments);
 }
 // I pezzi normali vicini tornano uno solo
 function unisci(l) { for (let i = l.length - 1; i > 0; i--) if (l[i].type === 'plain' && l[i - 1].type === 'plain') { l[i - 1].text += l[i].text; l.splice(i, 1); } }
 
+// Un fatto con morti, violenze o disastri non ha aforisma: il gancio per ricordare lo dà un'altra sezione.
+const TRAGEDIA = /(?<![\p{L}])(?:mort[eoia](?![\p{L}])|muoi?r|uccis|uccid|omicid|femminicid|strag[ei]|vittim|cadaver|funeral|lutto|decess|decedut|stupr|violenz|pestagg|accoltell|sparator|attentat|bomb[ae]|bombard|raid|guerr[ae]|feriti|naufrag|valang|terremot|suicid|disastr|tragedi|martellat|rogo)/iu;
+const tragedia = titoli => titoli.filter(t => TRAGEDIA.test(t)).length >= Math.max(1, titoli.length * 0.4);
+
 // Chiede la sezione al modello, la ricontrolla con le regole e poi la fa rileggere a un'altra AI (giudice.js).
-// Frase o approfondimento bocciati: si riscrive. Aforisma, gancio o spiegazioni bocciati: si tolgono.
+// Frase o approfondimento bocciati: riscrive un'altra AI. Bocciati due volte: quel fatto si lascia e se ne prende un altro.
+// Aforisma, gancio o spiegazioni bocciati: si tolgono. prompt(esclusi) scrive la domanda senza i fatti già lasciati.
 async function generaTesto(chiama, prompt, items, opzioni) {
-  let ripiego = null, motivi = [];
+  let ripiego = null, motivi = [], prima = '';
+  const no = new Map(), storia = [], esclusi = () => new Set([...no].filter(([, n]) => n >= 2).map(([f]) => f)), quanti = new Set(items.map(i => i.fatto)).size;
+  const chiudi = o => { o.segments.forEach(s => { delete s.base; delete s.senza; }); return o; };
   for (let t = 1; t <= TENTATIVI_QUALITA; t++) {
-    const testo = t === 1 ? prompt : `${prompt}\n\nLa tua risposta precedente è stata scartata. Motivi:\n- ${motivi.join('\n- ')}\n${t === 3 ? 'Scegli un FATTO diverso, più facile da raccontare, e scrivi tutto da capo.' : 'Correggi questi errori. Se il fatto non è chiaro, scegline un altro.'}`;
+    const via = esclusi();
+    if (via.size >= quanti) break;
+    const testo = prompt(via) + (motivi.length ? `\n\nUna prima stesura è stata scartata${prima ? `: "${prima}"` : ''}. Motivi:\n- ${motivi.join('\n- ')}\nNon ripetere questi errori. Se il fatto non è chiaro, scegline un altro.` : '');
     let raw;
-    try { raw = await chiama(testo); } catch (err) { if (ripiego) return ripiego; throw err; }
-    const { out, gravi, lievi } = esamina(raw, items, opzioni);
-    motivi = [...gravi, ...lievi];
+    try { raw = await chiama(testo, t); } catch (err) { if (ripiego) return chiudi(ripiego); throw err; }
+    const chi = require('./ai.js').autore(), { out, gravi, lievi } = esamina(raw, items, opzioni);
+    const fatto = out && out.fonti.length ? items[out.fonti[0] - 1].fatto : undefined;
+    if (via.has(fatto)) gravi.push('hai scelto un fatto che non è nell\'elenco');
+    motivi = [...gravi, ...lievi]; prima = out ? out.frase : '';
+    let giusto = false;
     if (out && !gravi.length) {
-      await spiegaNomi(out.segments);
+      const titoli = items.filter(i => i.fatto === fatto).map(i => i.title);
+      if (tragedia(titoli)) { delete out.aforisma; delete out.autore; delete out.gancio; }
+      await spiegaParole(out.segments, out.frase, chiama);
       let e;
-      try { e = await G.sezione(out, items.filter(i => i.fatto === items[out.fonti[0] - 1].fatto).map(i => i.title)); } catch (err) { if (ripiego) return ripiego; throw err; }
+      try { e = await G.sezione(out, titoli, chi); } catch (err) { if (ripiego) return chiudi(ripiego); throw err; }
+      out.scritto_da = chi; out.controllato_da = require('./ai.js').controllore();
       motivi.push(...e.motivi);
       if (!e.frase && !e.approfondimento) {
+        giusto = true;
         e.parole.forEach(normale);
         unisci(out.segments);
         if (e.aforisma) { delete out.aforisma; delete out.autore; }
         if (e.aforisma || e.gancio) delete out.gancio;
         const parole = out.segments.some(s => s.type !== 'plain');
-        if (parole && !e.aforisma && !lievi.length) return out;
+        if (parole && !e.aforisma && !lievi.length) return chiudi(out);
         if (!ripiego || (parole && !ripiego.segments.some(s => s.type !== 'plain'))) ripiego = out;
-        if (t > 1) return ripiego;        // il testo è giusto: una sola occasione per completarlo
+        if (no.get('completa')) return chiudi(ripiego);        // il testo è giusto: una sola occasione per completarlo
+        no.set('completa', 1);
         if (!parole) motivi.push('servono almeno due "ritagli" spiegati bene');
       }
     }
-    console.warn(`  ⚠ qualità, tentativo ${t}/${TENTATIVI_QUALITA}: ${motivi.join('; ')}`);
+    storia.push(motivi.join('; '));
+    console.warn(`  ⚠ qualità, tentativo ${t}/${TENTATIVI_QUALITA}, ${chi}: ${motivi.join('; ')}`);
+    if (!giusto && fatto !== undefined) {
+      no.set(fatto, (no.get(fatto) || 0) + 1);
+      if (no.get(fatto) >= 2) { motivi = []; prima = ''; }       // si cambia notizia: si riparte puliti
+    }
   }
-  if (ripiego) return ripiego;
-  throw new Error(`Testo scartato dai controlli: ${motivi.join('; ')}`);
+  if (ripiego) return chiudi(ripiego);
+  throw new Error(`Testo scartato dai controlli ${storia.length} volte. ${storia.map((x, i) => `${i + 1}) ${x.slice(0, 260)}`).join(' ')}`);
 }
 
 // ---------- Aforisma come gancio di memoria ----------
@@ -416,7 +471,7 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
   const c = categorie[id];
   const s = c.segments || [];
   // se l'aforisma della sezione d'apertura è stato bocciato, vale quello di un'altra sezione del CORE
-  const ida = core.find(x => categorie[x].aforisma), ca = categorie[ida] || {};
+  const ida = core.find(x => categorie[x].aforisma) || candidate.find(x => categorie[x].aforisma), ca = categorie[ida] || {};
   const agg = ca.aforisma ? gancio(ca.aforisma, ca.segments || [], ca.frase || '') : null;
   const parola = s.find(x => x.type !== 'plain' && x.text === agg) || s.find(x => x.type === 'unusual') || s.find(x => x.type === 'deepdive') || s.find(x => x.type !== 'plain');
   const cit = pesca(citazioni, id, giorno);
@@ -433,4 +488,4 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
   };
 }
 
-module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, spiegaNomi, generaTesto };
+module.exports = { copiata, senzaDiscese, sanitaria, posizione, simili, importanza, usaVoci, aggiungiStoria, aggiungiCollegamenti, FOTO_SEZIONE, scegliFoto, apertura, FIRMA_AFORISMI, tagliaFrase, esamina, spiegaParole, tragedia, generaTesto };

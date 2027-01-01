@@ -98,16 +98,16 @@ function problema(frase, i) {
 async function primePagine(items, chiedi) {
   const fatti = new Map();
   let nota = '';
-  for (let k = 1; items.length && chiedi && k <= 2 && fatti.size < items.length; k++) {
+  for (let k = 1; items.length && chiedi && k <= 3 && fatti.size < items.length; k++) {
     const l = items.map((i, n) => [n + 1, i]).filter(([n]) => !fatti.has(n)), motivi = [];
     try {
       const raw = await chiedi(`Ecco titoli di notizie di oggi:
 ${elenco(l)}
 Quando un numero ha più titoli, separati da //, raccontano lo stesso fatto: leggili insieme per capire chi ha fatto che cosa.
 
-Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Chi non ha letto i titoli deve capire tutto: di' chi, che cosa e dove. Non usare una città al posto di un governo o della polizia. Italiano corretto e naturale. Usa solo ciò che dicono i titoli: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Tono sobrio, punto finale.
+Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Chi non ha letto i titoli deve capire tutto: di' chi, che cosa e dove. "Dopo" non vuol dire "a causa di": se un titolo dice che una cosa viene dopo un'altra, non scrivere che ne dipende. Non usare una città al posto di un governo o della polizia. Italiano corretto e naturale. Usa solo ciò che dicono i titoli: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Tono sobrio, punto finale.
 Rispondi solo con questo JSON:
-{"frasi": [{"numero": 1, "frase": "..."}]}${nota}`);
+{"frasi": [{"numero": 1, "frase": "..."}]}${nota}`, k);
       const buoni = new Map();
       for (const x of G.leggiJson(raw).frasi || []) {
         const i = (l.find(([n]) => n === Number(x.numero)) || [])[1], frase = rifinita(x.frase);
@@ -117,7 +117,7 @@ Rispondi solo con questo JSON:
       const e = await G.frasi([...buoni].map(([n, x]) => ({ n, testo: x.titolo, fonte: titoli(items[n - 1]) })));
       for (const [n, x] of buoni) if (e[n]) motivi.push(`frase ${n} («${x.titolo}»): ${e[n]}`); else fatti.set(n, x);
     } catch (err) { motivi.push(err.message); }
-    if (motivi.length) { console.warn(`  ⚠ prime pagine, tentativo ${k}/2: ${motivi.join('; ')}`); nota = `\n\nDa correggere: ${motivi.join('; ')}`; }
+    if (motivi.length) { console.warn(`  ⚠ prime pagine, tentativo ${k}/3: ${motivi.join('; ')}`); nota = `\n\nDa correggere: ${motivi.join('; ')}`; }
   }
   return [...fatti].sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 }
@@ -170,7 +170,7 @@ async function buone({ dataISO, cerca, chiedi, giaDette = [], giaStoria = [] }) 
       console.log(`  titoli adatti: ${items.length}`);
       let nota = '';
       for (let t = 1; items.length && t <= 2; t++) {
-        const r = controlla(await chiedi(domanda(items) + nota), items);
+        const r = controlla(await chiedi(domanda(items) + nota, t), items);
         const e = await G.frasi(r.ok.map((x, k) => ({ n: k + 1, testo: x.titolo, fonte: titoli(x.i) })));
         r.motivi = [...(r.motivi || []), ...r.ok.filter((x, k) => e[k + 1]).map(x => `«${x.titolo}»: ${e[r.ok.indexOf(x) + 1]}`)];
         const passate = r.ok.filter((x, k) => !e[k + 1]);

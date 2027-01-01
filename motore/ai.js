@@ -2,8 +2,9 @@
 // Concètto — Chiamate alle AI: una scrive, un'altra controlla
 // ============================================================
 // Usa i servizi per cui esiste la chiave nei Secrets di GitHub. Se uno si ferma, si passa al successivo.
-// - Per scrivere: Gemma 4, poi gpt-oss (tutti e due su Cloudflare, gratis entro la quota del giorno), poi GLM di Z.ai.
-// - Per controllare: gpt-oss, poi gli altri. Chi controlla è diverso da chi ha scritto, quando si può.
+// - Per scrivere: Gemma 4. Se il testo viene bocciato lo riscrive gpt-oss, poi di nuovo Gemma: due AI diverse, non la stessa che insiste.
+// - Per controllare: gpt-oss. Se ha scritto gpt-oss, controlla Mistral. Tutte su Cloudflare, gratis entro la quota del giorno. Z.ai è la riserva.
+// Gemma lavora senza ragionamento: con il ragionamento acceso, nella prova del 31 dicembre finiva lo spazio e restituiva risposte vuote.
 // GLM-4.7-Flash è lo stesso modello della beta. Da solo e senza ragionamento sbagliava fatti e grammatica: ora ragiona, ed è l'ultima riserva.
 // ============================================================
 const E = process.env;
@@ -11,14 +12,14 @@ const CF = E.CLOUDFLARE_ACCOUNT_ID && E.CLOUDFLARE_API_TOKEN;
 // costo: neuroni per milione di parole-pezzo in entrata e in uscita (pagina prezzi di Cloudflare). Gratis fino a 10.000 al giorno.
 const cf = (nome, modello, costo, extra = {}) => ({ nome, costo, conto: 'Cloudflare', attivo: CF, chiave: E.CLOUDFLARE_API_TOKEN, modello, extra,
   url: `https://api.cloudflare.com/client/v4/accounts/${E.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions` });
-const GEMMA = cf('Gemma 4', '@cf/google/gemma-4-26b-a4b-it', [9091, 27273], { chat_template_kwargs: { enable_thinking: true } });
+const GEMMA = cf('Gemma 4', '@cf/google/gemma-4-26b-a4b-it', [9091, 27273], { chat_template_kwargs: { enable_thinking: false }, max_tokens: 3000 });
 const GPT = cf('gpt-oss-120b', '@cf/openai/gpt-oss-120b', [31818, 68182]);
-const GLM = { nome: 'GLM-4.7-Flash', conto: 'Z.ai', attivo: E.ZAI_API_KEY, chiave: E.ZAI_API_KEY, modello: 'glm-4.7-flash', extra: { thinking: { type: 'enabled' } },
+const MISTRAL = cf('Mistral Small 3.1', '@cf/mistralai/mistral-small-3.1-24b-instruct', [31876, 50488], { max_tokens: 3000 });
+const GLM = { nome: 'GLM-4.7-Flash', conto: 'Z.ai', attivo: E.ZAI_API_KEY, chiave: E.ZAI_API_KEY, modello: 'glm-4.7-flash', extra: { thinking: { type: 'enabled' }, max_tokens: 16000 },
   url: 'https://api.z.ai/api/paas/v4/chat/completions' };
-// Solo per il confronto: lo stesso modello e le stesse impostazioni della beta, dai due servizi
-const BETA = [{ ...GLM, nome: 'GLM come nella beta, da Z.ai', extra: { thinking: { type: 'disabled' } } },
-  { ...cf('GLM come nella beta, da Cloudflare', '@cf/zai-org/glm-4.7-flash', [5500, 36400], { chat_template_kwargs: { enable_thinking: false } }) }].filter(f => f.attivo);
-const SCRIVE = [GEMMA, GPT, GLM].filter(f => f.attivo), CONTROLLA = [GPT, GLM, GEMMA].filter(f => f.attivo);
+// Solo per il confronto: lo stesso modello e le stesse impostazioni della beta
+const BETA = cf('GLM come nella beta', '@cf/zai-org/glm-4.7-flash', [5500, 36400], { chat_template_kwargs: { enable_thinking: false } });
+const SCRIVE = [GEMMA, GPT, MISTRAL, GLM].filter(f => f.attivo), CONTROLLA = [GPT, MISTRAL, GLM, GEMMA].filter(f => f.attivo);
 
 if (!SCRIVE.length) {
   console.error('Manca la chiave dell\'AI: imposta ZAI_API_KEY (o le due chiavi Cloudflare) tra i Secrets di GitHub.');
@@ -34,11 +35,11 @@ const usate = {};      // quante risposte ha dato ogni AI: si legge nel riepilog
 // Il ragionamento del modello non fa parte della risposta
 const senzaRagionamento = t => String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^[\s\S]*<\/think>/, '').replace(/<\|channel>thought[\s\S]*?<channel\|>/g, '').trim();
 
-async function unaVolta(f, testo) {
+async function unaVolta(f, testo, calore = 0.4) {
   const res = await fetch(f.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${f.chiave}` },
-    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 8000, temperature: 0.4, ...f.extra }),
+    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 8000, temperature: calore, ...f.extra }),
     signal: AbortSignal.timeout(240000),
   });
   let d = null;
@@ -53,22 +54,23 @@ async function unaVolta(f, testo) {
     throw err;
   }
   const c = senzaRagionamento(d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
-  if (!c) { const err = new Error(`${f.nome}: risposta vuota`); err.passeggero = false; throw err; }
-  const u = usate[f.nome] = usate[f.nome] || { conto: f.conto, volte: 0, neuroni: 0 }, t = d.usage || {};
+  const ch = (d.choices && d.choices[0]) || {}, tagliata = ch.finish_reason === 'length';
+  const u = usate[f.nome] = usate[f.nome] || { conto: f.conto, volte: 0, neuroni: 0, vuote: 0 }, t = d.usage || {};
   u.volte++;
   if (f.costo) u.neuroni += ((t.prompt_tokens || 0) * f.costo[0] + (t.completion_tokens || 0) * f.costo[1]) / 1e6;
+  if (!c || tagliata) { u.vuote++; const err = new Error(`${f.nome}: risposta ${c ? 'tagliata a metà' : 'vuota'}, ${t.completion_tokens || '?'} token${tagliata ? ', spazio finito' : ''}`); err.passeggero = false; throw err; }
   return c;
 }
 
 // Prova il primo servizio disponibile; se resta bloccato o ha finito la quota passa al successivo.
-async function inFila(fila, testo) {
+async function inFila(fila, testo, calore) {
   let ultimo = new Error('nessun servizio AI disponibile in questo lancio');
   for (const f of fila) {
     if (f.finito) continue;
     const riserva = fila.some(x => x !== f && !x.finito);
     const attese = riserva ? ATTESE_MS.slice(0, 1) : ATTESE_MS;    // se c'è una riserva, non aspetta a lungo
     for (let t = 0; ; t++) {
-      try { return { testo: await unaVolta(f, testo), chi: f.nome }; } catch (err) {
+      try { return { testo: await unaVolta(f, testo, calore), chi: f.nome }; } catch (err) {
         ultimo = err;
         if (err.conto) { SCRIVE.concat(CONTROLLA).forEach(x => { if (x.conto === f.conto) x.finito = true; }); console.warn(`  ⚠ ${err.message}: ${f.conto} fermo per questo lancio`); break; }
         if (err.modello) { f.finito = true; console.warn(`  ⚠ ${err.message}: ${f.nome} fermo per questo lancio`); break; }
@@ -82,20 +84,21 @@ async function inFila(fila, testo) {
   throw ultimo;
 }
 
-let ultimoAutore = '';
-async function chiedi(testo) { const r = await inFila(SCRIVE, testo); ultimoAutore = r.chi; return r.testo; }
+let ultimoAutore = '', ultimoControllo = '';
+// giro: 1 per la prima stesura, 2 per la riscrittura e così via. Nei giri pari comincia gpt-oss.
+async function chiedi(testo, giro = 1) { const r = await inFila(giro % 2 ? SCRIVE : [...SCRIVE.filter(f => f === GPT), ...SCRIVE.filter(f => f !== GPT)], testo); ultimoAutore = r.chi; return r.testo; }
 // Chi ha scritto va in fondo alla fila di chi controlla
-async function controlla(testo, autore = ultimoAutore) { return (await inFila([...CONTROLLA.filter(f => f.nome !== autore), ...CONTROLLA.filter(f => f.nome === autore)], testo)).testo; }
+async function controlla(testo, autore = ultimoAutore) { const r = await inFila([...CONTROLLA.filter(f => f.nome !== autore), ...CONTROLLA.filter(f => f.nome === autore)], testo, 0.1); ultimoControllo = r.chi; return r.testo; }
 // La stessa domanda a ogni AI, una per una: serve al confronto nella prova veloce
 async function aOgnuna(testo) {
   const out = [];
-  for (const f of [...SCRIVE, ...BETA]) if (!f.finito) try { out.push({ chi: f.nome, testo: await unaVolta(f, testo) }); } catch (err) { out.push({ chi: f.nome, errore: err.message }); }
+  for (const f of [GEMMA, GPT, MISTRAL, BETA].filter(f => f.attivo)) if (!f.finito) try { out.push({ chi: f.nome, testo: await unaVolta(f, testo) }); } catch (err) { out.push({ chi: f.nome, errore: err.message }); }
   return out;
 }
 
 const consumo = () => {
   const l = Object.entries(usate), n = Math.round(l.reduce((s, [, u]) => s + u.neuroni, 0));
-  return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : [])];
+  return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.vuote ? `, di cui ${u.vuote} vuote o a metà` : ''}${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : [])];
 };
 const esaurita = () => SCRIVE.every(f => f.finito);
-module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, autore: () => ultimoAutore };
+module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, autore: () => ultimoAutore, controllore: () => ultimoControllo };

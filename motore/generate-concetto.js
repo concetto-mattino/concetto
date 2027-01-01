@@ -50,8 +50,8 @@ const AGENTE = `Concetto/1.0${process.env.GITHUB_REPOSITORY ? ` (+https://github
 const ESCLUSE = String(process.env.TESTATE_ESCLUSE || '').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
 
 // I titoli arrivano raggruppati per fatto: l'AI ne sceglie uno e usa solo quelli, così due notizie non si mescolano più
-function buildPrompt(items, isPlus, categoryLabel, unSolo = false) {
-  const gruppi = [...new Set(items.map(i => i.fatto))];
+function buildPrompt(items, isPlus, categoryLabel, { unSolo = false, esclusi = new Set() } = {}) {
+  const gruppi = [...new Set(items.map(i => i.fatto))].filter(g => !esclusi.has(g));
   const list = gruppi.map((g, k) => {
     const suoi = items.map((h, i) => [i + 1, h]).filter(([, h]) => h.fatto === g);
     return `FATTO ${k + 1}${suoi.some(([, h]) => h.primaPagina) ? ' ★' : ''}\n${suoi.map(([n, h]) => `${n}. ${isPlus ? `[${h.paese}] ` : ''}${h.title}`).join('\n')}`;
@@ -66,6 +66,8 @@ COME LAVORARE
 ${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cosa, a chi, dove.' : `- Scegli UN SOLO fatto: il più importante${isPlus ? '' : ' (★ = oggi è in prima pagina)'} tra quelli che capisci con certezza. Leggi tutti i suoi titoli e capisci bene chi ha fatto che cosa, a chi, dove. Se restano dubbi, scegli un altro fatto. Mai salute o sanità.
 - Dimentica gli altri fatti: non mescolare mai due notizie.`}
 - Scrivi soltanto ciò che quei titoli dicono. Non aggiungere cifre, date, cause, cariche, luoghi o previsioni: le tue conoscenze possono essere vecchie.
+- "Dopo" non vuol dire "a causa di". Se i titoli danno cifre diverse per la stessa cosa, non scriverla. "Mai così alti dal 2016" non è un record assoluto: di' "i più alti dal 2016".
+- Racconta il fatto, mai i giornali: niente "secondo i titoli".
 - Non scambiare chi agisce e chi subisce. Non usare una città al posto di un governo o della polizia.
 - Italiano corretto e naturale, come lo direbbe una persona colta a voce. Parole tue, non quelle dei titoli.
 - Rispetto per tutti: niente ironia su popoli, persone, vittime o tragedie. Niente morali e niente giudizi.
@@ -73,11 +75,11 @@ ${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cos
 CHE COSA SCRIVERE
 1. "frase": una sola frase completa, da 10 a 16 parole, con il punto finale. Chi non sa nulla della notizia deve capirla subito.
 2. "approfondimento": due frasi, al massimo 40 parole in tutto, che aggiungono altri particolari presenti nei titoli dello stesso fatto. Se i titoli dicono poco, scrivine una sola.
-3. "ritagli": da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri o parole che tutti conoscono. Per ognuno:
+3. "ritagli": da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri, verbi o parole che un ragazzo delle medie conosce già (autobus, incassi, feriti, record). Per ognuno:
    - "text": le parole copiate
    - "type": "name" per persone, luoghi, aziende e istituzioni; "unusual" per una parola poco comune; "deepdive" per un concetto
-   - "detail": che cosa significa, come in un dizionario per ragazzi, in una frase di 6-20 parole. Deve spiegare davvero e restare vera sempre, non solo oggi. Per i "name" lascia "": la spiegazione la prendiamo da Wikipedia
-   - "voce": per i "name", il titolo esatto della voce di Wikipedia in italiano (per esempio "Consiglio di sicurezza delle Nazioni Unite"); altrimenti ""
+   - "detail": che cosa significa, come in un dizionario per ragazzi, in una frase di 6-20 parole. Deve spiegare davvero e restare vera sempre, non solo oggi. Per i "name" lascia ""
+   - "voce": il titolo esatto della voce di Wikipedia in italiano che spiega quelle parole (per esempio "Consiglio di sicurezza delle Nazioni Unite"); "" se non esiste
 ${DISCESE ? `   - "contesto": una frase di 25 parole al massimo che dice che cosa c'entra nel fatto di oggi, solo con ciò che dicono i titoli
 ` : ''}   - "tema": "geografia", "storia", "scienza", "arte" (anche musica, cinema, spettacolo), "parole" (lingua, termini rari) o "societa" (economia, politica, sport)
 4. "aforisma": una frase breve, al massimo 14 parole, che aiuti a ricordare questo fatto tra un anno. Deve riprendere una parola importante della frase, avere senso compiuto e nessun giudizio. Se il fatto parla di morti, violenze o tragedie, o se non te ne viene una buona, scrivi "": è una risposta giusta.
@@ -213,8 +215,8 @@ async function generateCategory(cat) {
 
   for (const i of items) i.primaPagina = Q.posizione(i.title, PRIMA.slice(0, 15)) >= 0;
   if (SOLO.length) CONFRONTO.push({ cat, items });
-  const promptText = buildPrompt(items, cat.kind === 'plus', cat.label);
-  const parsed = await Q.generaTesto(AI.chiedi, promptText, items, { lang: 'it', oggi: dataRoma(new Date()) });
+  const prompt = esclusi => buildPrompt(items, cat.kind === 'plus', cat.label, { esclusi });
+  const parsed = await Q.generaTesto(AI.chiedi, prompt, items, { lang: 'it', oggi: dataRoma(new Date()) });
 
   parsed.importanza = Q.importanza(parsed.fonti.map(n => items[n - 1].title), PRIMA, cat.id);
   const titoli = parsed.fonti.map(n => items[n - 1].title), segnali = delicate(titoli);
@@ -222,7 +224,6 @@ async function generateCategory(cat) {
   const fonti = buildFonti(parsed.fonti, items);
   if (DISCESE) await Q.aggiungiStoria(parsed.segments);
   else Q.senzaDiscese(parsed.segments);
-  parsed.scritto_da = AI.autore();
   delete parsed.fonti;
   const parolaFoto = pulisciParolaFoto(parsed.foto);
   delete parsed.foto;
@@ -251,11 +252,12 @@ async function confronto() {
   for (const { cat, items } of CONFRONTO.filter((x, i, l) => l.findIndex(y => y.cat.id === x.cat.id) === i).slice(0, 2)) {
     const scelto = (items.find(i => i.primaPagina) || items[0]).fatto, suoi = items.filter(i => i.fatto === scelto);
     righe.push(`**${cat.label}.** Notizia di partenza: ${suoi.slice(0, 3).map(i => `[${i.nome}](${i.link})`).join(' · ')}`, '');
-    for (const r of await AI.aOgnuna(buildPrompt(suoi, cat.kind === 'plus', cat.label, true))) {
+    for (const r of await AI.aOgnuna(buildPrompt(suoi, cat.kind === 'plus', cat.label, { unSolo: true }))) {
       if (r.errore) { righe.push(`- **${r.chi}**: non ha risposto (${r.errore})`); continue; }
       const { out, gravi } = Q.esamina(r.testo, suoi, { lang: 'it', oggi: dataRoma(new Date()) });
       let note = gravi;
-      if (out) await Q.spiegaNomi(out.segments);
+      if (out && Q.tragedia(suoi.map(i => i.title))) delete out.aforisma;
+      if (out) await Q.spiegaParole(out.segments, out.frase, AI.chiedi);
       if (out) try { note = [...gravi, ...(await G.sezione(out, suoi.map(i => i.title), r.chi)).motivi]; } catch (err) { note = [...gravi, err.message]; }
       righe.push(`- **${r.chi}**: ${out ? `${out.frase} *${out.approfondimento}* Aforisma: ${out.aforisma || 'nessuno.'} Parole: ${out.segments.filter(s => s.type !== 'plain').map(s => `«${s.text}»: ${s.detail}`).join(' ') || 'nessuna'}` : 'risposta inutilizzabile'}${note.length ? `\n  - Il controllo dice: ${note.join('; ')}` : '\n  - Il controllo dice: va bene'}`);
     }
@@ -456,7 +458,7 @@ async function main() {
     categorie: results,
     ...strisce,
     ...(senza.length ? { senza_notizie: senza } : {}),
-    crediti: [{ ...N.CREDITO, per: 'fatti del giorno' }],
+    crediti: [{ ...N.CREDITO, per: 'fatti del giorno' }, { nome: 'Wikipedia', url: 'https://it.wikipedia.org/', licenza: 'CC BY-SA 4.0', licenza_url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.it', modifiche: 'testi rielaborati', per: 'spiegazioni delle parole' }],
     ...(ritirate.length ? { ritirate, ritirate_il: precedente.ritirate_il } : {}),
     errori: erroriList.length ? erroriList : undefined
   };
@@ -532,14 +534,14 @@ async function main() {
           const livelli = (x.voce && voci[x.voce] ? voci[x.voce].discesa : x.discesa) || [];
           for (const l of livelli) if (l.livello !== 'spiegazione') righe.push(`  - ${l.livello}: ${l.testo}${l.fonte && l.fonte.url ? ` ([${l.fonte.nome}](${l.fonte.url}))` : ''}`);
         }
-        righe.push('', `Approfondimento: ${r.approfondimento}`, '', `Aforisma: ${r.aforisma || 'nessuno'}`, '', `Scritto da: ${r.scritto_da || '-'}`, '', `Fonti: ${r.fonti.map(f => `[${f.nome}](${f.url})`).join(' · ')}`, '');
+        righe.push('', `Approfondimento: ${r.approfondimento}`, '', `Aforisma: ${r.aforisma || 'nessuno'}`, '', `Scritto da: ${r.scritto_da || '-'}. Controllato da: ${r.controllato_da || '-'}`, '', `Fonti: ${r.fonti.map(f => `[${f.nome}](${f.url})`).join(' · ')}`, '');
       }
       const link = l => (l || []).map(f => `[${f.nome}](${f.url})`).join(' · ');
       righe.push('### Le strisce leggere', '');
       for (const [id, nome] of Object.entries(R.NOMI)) {
         if (id === 'entertainment') continue;   // il video si aggiunge solo ai file messi online: vedi video.js
         const v = id === 'libro' ? output[id] : (output.rubriche || []).find(z => z.id === id);
-        const testo = !v ? 'oggi non esce' : v.ritirato ? 'ritirato' : id === 'libro' ? `*${v.titolo}* di ${v.autore}, ${v.anno}. ${v.descrizione} (${link(v.fonti)})`
+        const testo = !v ? `oggi non esce${R.perche[id] ? `: ${R.perche[id]}` : ''}` : v.ritirato ? 'ritirato' : id === 'libro' ? `*${v.titolo}* di ${v.autore}, ${v.anno}. ${v.descrizione} (${link(v.fonti)})`
           : `${v.cifra ? `**${v.cifra}${v.unita ? ` ${v.unita}` : ''}** ` : ''}*${v.titolo}* ${v.testo} (${link(v.fonti)})`;
         righe.push(`- ${nome}: ${testo}`);
       }

@@ -1,0 +1,629 @@
+{
+ "nota": "Libri di pubblico dominio dalla Biodiversity Heritage Library. Titolo, autore e anno vengono dal suo catalogo. Le tavole sono state guardate una per una.",
+ "libri": [
+  {
+   "id": "haeckel",
+   "titolo": "Kunstformen der Natur",
+   "autore": "Ernst Haeckel",
+   "anno": "1899-1904",
+   "descrizione": "Il titolo significa «Forme artistiche della natura». Meduse, stelle marine e microbi sono disposti come gioielli: scienza da guardare come un museo.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/KunstformenderN00Haec/KunstformenderN00Haec_0265_large.webp",
+    "alt": "Copertina con lettere liberty e una medusa",
+    "autore": "Ernst Haeckel",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/102214",
+    "tipo": "copertina"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/KunstformenderN00Haec/KunstformenderN00Haec_0049_large.webp",
+    "alt": "Tavola con meduse rosa e arancioni",
+    "autore": "Ernst Haeckel",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/102214",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/102214"
+  },
+  {
+   "id": "merian",
+   "titolo": "Metamorphosis insectorum Surinamensium",
+   "autore": "Maria Sibylla Merian",
+   "anno": "1705",
+   "descrizione": "Bruchi, crisalidi e farfalle del Suriname, ognuno sulla pianta di cui si nutre. Merian li osservò dal vivo, in un'epoca in cui poche donne potevano viaggiare per studiare.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/Metamorphosisin00Meri/Metamorphosisin00Meri_0015_large.webp",
+    "alt": "Ananas con due farfalle",
+    "autore": "Maria Sibylla Merian",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/63607",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/Metamorphosisin00Meri/Metamorphosisin00Meri_0189_large.webp",
+    "alt": "Farfalla blu, bruco e fiori rossi",
+    "autore": "Maria Sibylla Merian",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/63607",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/63607"
+  },
+  {
+   "id": "hooke",
+   "titolo": "Micrographia",
+   "autore": "Robert Hooke",
+   "anno": "1665",
+   "descrizione": "Il mondo visto con il microscopio, quando quasi nessuno ne aveva uno. Guardando il sughero, Hooke chiamò «celle» i suoi piccoli vuoti: da lì viene la parola cellula.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/micrographia00hook/micrographia00hook_0185_large.webp",
+    "alt": "Muffa ingrandita al microscopio, simile a un campo di fiori",
+    "autore": "Robert Hooke",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/904",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/micrographia00hook/micrographia00hook_0173_large.webp",
+    "alt": "Il sughero visto al microscopio",
+    "autore": "Robert Hooke",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/904",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/904"
+  },
+  {
+   "id": "thornton",
+   "titolo": "Il tempio di Flora",
+   "autore": "Robert John Thornton",
+   "anno": "1807",
+   "descrizione": "Ritratti di fiori con dietro montagne, tempeste e tramonti, come se fossero personaggi. Il titolo inglese è «The Temple of Flora, or Garden of Nature».",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003125132/mobot31753003125132_0213_large.webp",
+    "alt": "Tulipani di molti colori davanti a un paesaggio",
+    "autore": "Robert John Thornton e i suoi incisori",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/16",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003125132/mobot31753003125132_0241_large.webp",
+    "alt": "Mimosa con due colibrì",
+    "autore": "Robert John Thornton e i suoi incisori",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/16",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/16"
+  },
+  {
+   "id": "seba",
+   "titolo": "Locupletissimi rerum naturalium thesauri",
+   "autore": "Albertus Seba",
+   "anno": "1734",
+   "descrizione": "Il catalogo di una stanza delle meraviglie: conchiglie, tartarughe e serpenti raccolti da un farmacista di Amsterdam. Prima dei musei, la natura si collezionava in casa.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000820487/mobot31753000820487_0241_large.webp",
+    "alt": "Tavola con tartarughe di molte specie",
+    "autore": "Dalla raccolta di Albertus Seba",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/62760",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000820487/mobot31753000820487_0307_large.webp",
+    "alt": "Un coccodrillo",
+    "autore": "Dalla raccolta di Albertus Seba",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/62760",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/62760"
+  },
+  {
+   "id": "himalaya",
+   "titolo": "A Century of Birds from the Himalaya Mountains",
+   "autore": "John ed Elizabeth Gould",
+   "anno": "1831",
+   "descrizione": "«Century» qui non vuol dire secolo, ma centinaio: cento uccelli dell'Himalaya. Le figure sono di Elizabeth Gould, disegnatrice e moglie dell'autore.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/centurybirdsfro00Goul/centurybirdsfro00Goul_0214_large.webp",
+    "alt": "Due picchi rossi e neri",
+    "autore": "Elizabeth Gould",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/66073",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/centurybirdsfro00Goul/centurybirdsfro00Goul_0202_large.webp",
+    "alt": "Un picchio verde su un tronco",
+    "autore": "Elizabeth Gould",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/66073",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/66073"
+  },
+  {
+   "id": "mammiferi",
+   "titolo": "The Mammals of Australia",
+   "autore": "John Gould",
+   "anno": "1863",
+   "descrizione": "Vombati, opossum e altri animali australiani, che per molti lettori europei erano una sorpresa. Le tavole li mostrano nel loro ambiente, non su uno sfondo vuoto.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mammalsAustrali1Goul/mammalsAustrali1Goul_0274_large.webp",
+    "alt": "Un vombato tra l'erba",
+    "autore": "John Gould",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/112962",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mammalsAustrali1Goul/mammalsAustrali1Goul_0250_large.webp",
+    "alt": "Un quoll maculato",
+    "autore": "John Gould",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/112962",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/112962"
+  },
+  {
+   "id": "paradiso",
+   "titolo": "Histoire naturelle des oiseaux de paradis",
+   "autore": "René-Primevère Lesson",
+   "anno": "1835",
+   "descrizione": "Gli uccelli del paradiso, con le piume più teatrali della natura. Lesson fu tra i naturalisti che li raccontarono dopo averli visti nei viaggi, non solo impagliati.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturell00less_0/histoirenaturell00less_0_0313_large.webp",
+    "alt": "Uccello del paradiso con lunghe piume rosse",
+    "autore": "Dal libro di René-Primevère Lesson",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/69335",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturell00less_0/histoirenaturell00less_0_0341_large.webp",
+    "alt": "Uccello del paradiso verde",
+    "autore": "Dal libro di René-Primevère Lesson",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/69335",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/69335"
+  },
+  {
+   "id": "pappagalli",
+   "titolo": "Histoire naturelle des perroquets",
+   "autore": "François Le Vaillant",
+   "anno": "1801",
+   "descrizione": "Un libro di soli pappagalli, dipinti da Jacques Barraband con ogni piuma al suo posto. Le tavole erano stampate a colori e rifinite a mano.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003742951/mobot31753003742951_0022_large.webp",
+    "alt": "Ara rossa su un ramo",
+    "autore": "Jacques Barraband",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/60852",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003742951/mobot31753003742951_0178_large.webp",
+    "alt": "Pappagallo rosso e viola",
+    "autore": "Jacques Barraband",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/60852",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/60852"
+  },
+  {
+   "id": "scimmie",
+   "titolo": "Histoire naturelle des singes et des makis",
+   "autore": "Jean-Baptiste Audebert",
+   "anno": "1797",
+   "descrizione": "Scimmie e lemuri ritratti come persone, ognuno con la sua posa. Audebert era insieme pittore, incisore e naturalista.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturel00audea/histoirenaturel00audea_0037_large.webp",
+    "alt": "Un giovane orango tra i rami",
+    "autore": "Jean-Baptiste Audebert",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/163531",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturel00audea/histoirenaturel00audea_0133_large.webp",
+    "alt": "Una scimmia dal muso chiaro",
+    "autore": "Jean-Baptiste Audebert",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/163531",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/163531"
+  },
+  {
+   "id": "rododendri",
+   "titolo": "The Rhododendrons of Sikkim-Himalaya",
+   "autore": "Joseph Dalton Hooker",
+   "anno": "1849-1851",
+   "descrizione": "I rododendri dell'Himalaya, disegnati sul posto da un botanico in viaggio. Walter Hood Fitch trasformò quegli schizzi in tavole a colori.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003066617/mobot31753003066617_0018_large.webp",
+    "alt": "Rododendro rosa con grandi foglie",
+    "autore": "Walter Hood Fitch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/11178",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003066617/mobot31753003066617_0080_large.webp",
+    "alt": "Rododendro bianco",
+    "autore": "Walter Hood Fitch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/11178",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/11178"
+  },
+  {
+   "id": "sikkim",
+   "titolo": "Illustrations of Himalayan Plants",
+   "autore": "Joseph Dalton Hooker",
+   "anno": "1855",
+   "descrizione": "Magnolie, frutti e fiori dell'Himalaya, scelti dai disegni raccolti in India per John Cathcart. Molte piante dei nostri giardini arrivano da quelle montagne.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003414270/mobot31753003414270_0016_large.webp",
+    "alt": "Un grande frutto rosso aperto con i semi",
+    "autore": "Walter Hood Fitch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/355",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753003414270/mobot31753003414270_0022_large.webp",
+    "alt": "Una magnolia bianca",
+    "autore": "Walter Hood Fitch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/355",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/355"
+  },
+  {
+   "id": "orchidee",
+   "titolo": "The Orchidaceae of Mexico and Guatemala",
+   "autore": "James Bateman",
+   "anno": "1837-1843",
+   "descrizione": "Le orchidee del Messico e del Guatemala, nel pieno della passione inglese per questi fiori. Due pittrici, Sarah Anne Drake e Augusta Withers, firmarono le tavole.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000315736/mobot31753000315736_0060_large.webp",
+    "alt": "Orchidea viola",
+    "autore": "Sarah Anne Drake e Augusta Innes Withers",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/896",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000315736/mobot31753000315736_0042_large.webp",
+    "alt": "Orchidea gialla e marrone",
+    "autore": "Sarah Anne Drake e Augusta Innes Withers",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/896",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/896"
+  },
+  {
+   "id": "serre",
+   "titolo": "Flore des serres et des jardins de l'Europe",
+   "autore": "Louis van Houtte",
+   "anno": "1846",
+   "descrizione": "Una rivista di giardinaggio diventata un'opera d'arte: le piante nuove che arrivavano nelle serre d'Europa. Uscì a Gand per oltre trent'anni.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753002747258/mobot31753002747258_0019_large.webp",
+    "alt": "Pianta con fiori rosa a tromba",
+    "autore": "Louis van Houtte, editore",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/15860",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753002747258/mobot31753002747258_0058_large.webp",
+    "alt": "Pianta con grappoli di fiori rosa",
+    "autore": "Louis van Houtte, editore",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/15860",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/15860"
+  },
+  {
+   "id": "cina",
+   "titolo": "Natural History of the Insects of China",
+   "autore": "Edward Donovan",
+   "anno": "1842",
+   "descrizione": "Le farfalle e gli insetti della Cina, posati su piante disegnate con la stessa cura. Donovan lavorava a Londra, sugli esemplari dei collezionisti.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/CUbiodiversity2343350/CUbiodiversity2343350_0109_large.webp",
+    "alt": "Farfalla nera e blu su fiori gialli",
+    "autore": "Edward Donovan",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/65817",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/CUbiodiversity2343350/CUbiodiversity2343350_0135_large.webp",
+    "alt": "Farfalle gialle e arancioni su un'orchidea",
+    "autore": "Edward Donovan",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/65817",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/65817"
+  },
+  {
+   "id": "martini",
+   "titolo": "A Monograph of the Alcedinidae",
+   "autore": "Richard Bowdler Sharpe",
+   "anno": "1868-1871",
+   "descrizione": "Un'opera dedicata a una sola famiglia di uccelli, i martin pescatori. Sharpe aveva poco più di vent'anni quando cominciò a pubblicarla.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographofalced00shar/monographofalced00shar_0134_large.webp",
+    "alt": "Due martin pescatori blu e arancioni",
+    "autore": "Dal libro di Richard Bowdler Sharpe",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/69293",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographofalced00shar/monographofalced00shar_0330_large.webp",
+    "alt": "Martin pescatori rossi al nido",
+    "autore": "Dal libro di Richard Bowdler Sharpe",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/69293",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/69293"
+  },
+  {
+   "id": "tucani",
+   "titolo": "A Monograph of the Ramphastidae",
+   "autore": "John Gould",
+   "anno": "1833-1835",
+   "descrizione": "I tucani in tutta la loro eleganza. Tra i disegnatori c'è anche Edward Lear, che poi divenne famoso per le poesie senza senso.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographrampha00goul/monographrampha00goul_0070_large.webp",
+    "alt": "Due tucani dal petto giallo",
+    "autore": "John ed Elizabeth Gould, Edward Lear",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/156984",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographrampha00goul/monographrampha00goul_0120_large.webp",
+    "alt": "Due aracari su un ramo",
+    "autore": "John ed Elizabeth Gould, Edward Lear",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/156984",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/156984"
+  },
+  {
+   "id": "fiori",
+   "titolo": "Choix des plus belles fleurs",
+   "autore": "Pierre-Joseph Redouté",
+   "anno": "1827-1833",
+   "descrizione": "I fiori e i frutti più belli scelti dal pittore delle rose. Redouté lavorò per Maria Antonietta e poi per Giuseppina Bonaparte: cambiavano i regni, non i fiori.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000795820/mobot31753000795820_0151_large.webp",
+    "alt": "Mazzo con camelia, narcisi e viole",
+    "autore": "Pierre-Joseph Redouté",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/12412",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000795820/mobot31753000795820_0107_large.webp",
+    "alt": "Un melograno",
+    "autore": "Pierre-Joseph Redouté",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/12412",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/12412"
+  },
+  {
+   "id": "insetti",
+   "titolo": "Insecten-Belustigung",
+   "autore": "August Johann Rösel von Rosenhof",
+   "anno": "1746-1761",
+   "descrizione": "Il titolo tedesco promette un «divertimento mensile con gli insetti». Usciva a puntate, e insegnava a guardare da vicino anche ciò che di solito si schiaccia.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monathlichherau3rose/monathlichherau3rose_0442_large.webp",
+    "alt": "Un gambero di fiume",
+    "autore": "August Johann Rösel von Rosenhof",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/123717",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monathlichherau3rose/monathlichherau3rose_0262_large.webp",
+    "alt": "Falena con bruco e crisalide",
+    "autore": "August Johann Rösel von Rosenhof",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/123717",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/123717"
+  },
+  {
+   "id": "meduse",
+   "titolo": "Monographie der Medusen",
+   "autore": "Ernst Haeckel",
+   "anno": "1879",
+   "descrizione": "Un grande studio scientifico sulle meduse, che sembra un album di lampadari. Haeckel tornò su queste forme vent'anni dopo, in «Kunstformen der Natur».",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographiederme11879haec/monographiederme11879haec_0135_large.webp",
+    "alt": "Medusa gialla vista di lato e dall'alto",
+    "autore": "Ernst Haeckel",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/46856",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/monographiederme11879haec/monographiederme11879haec_0095_large.webp",
+    "alt": "Meduse verdi a campana",
+    "autore": "Ernst Haeckel",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/46856",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/46856"
+  },
+  {
+   "id": "colibri",
+   "titolo": "Histoire naturelle des colibris",
+   "autore": "René-Primevère Lesson",
+   "anno": "1830-1832",
+   "descrizione": "Un libro intero sui colibrì, che in francese si chiamano anche «uccelli mosca». Vivono solo nelle Americhe: per l'Europa erano piccoli gioielli lontani.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturell00le/histoirenaturell00le_0325_large.webp",
+    "alt": "Colibrì dalla lunga coda a forbice",
+    "autore": "Dal libro di René-Primevère Lesson",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/52378",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/histoirenaturell00le/histoirenaturell00le_0307_large.webp",
+    "alt": "Colibrì verde dalla coda lunga",
+    "autore": "Dal libro di René-Primevère Lesson",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/52378",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/52378"
+  },
+  {
+   "id": "pesci",
+   "titolo": "Ichtyologie",
+   "autore": "Marcus Elieser Bloch",
+   "anno": "1785-1797",
+   "descrizione": "Bloch era un medico di Berlino e cominciò a studiare i pesci da adulto. La sua opera divenne un punto di riferimento per chi li classificava.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/IchtyologieouHi00Bloc/IchtyologieouHi00Bloc_0366_large.webp",
+    "alt": "Un pesce luna",
+    "autore": "Dal libro di Marcus Elieser Bloch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/95488",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/IchtyologieouHi00Bloc/IchtyologieouHi00Bloc_0426_large.webp",
+    "alt": "Pesce palla a macchie chiare",
+    "autore": "Dal libro di Marcus Elieser Bloch",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/95488",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/95488"
+  },
+  {
+   "id": "weinmann",
+   "titolo": "Phytanthoza iconographia",
+   "autore": "Johann Wilhelm Weinmann",
+   "anno": "1737-1745",
+   "descrizione": "Migliaia di piante raccolte da un farmacista di Ratisbona, stampate a colori e ritoccate a mano. Dal girasole ai funghi, un orto grande come il mondo.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000819562/mobot31753000819562_0716_large.webp",
+    "alt": "Un girasole",
+    "autore": "Dal libro di Johann Wilhelm Weinmann",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/570",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753000819562/mobot31753000819562_1024_large.webp",
+    "alt": "Funghi di molte forme",
+    "autore": "Dal libro di Johann Wilhelm Weinmann",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/570",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/570"
+  },
+  {
+   "id": "renard",
+   "titolo": "Poissons, écrevisses et crabes",
+   "autore": "Louis Renard",
+   "anno": "1754",
+   "descrizione": "Pesci delle isole Molucche dai colori così vivi da sembrare inventati. In parte lo erano: Renard non li vide mai, e il confine tra natura e fantasia resta il bello del libro.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/PoissonsecrevisIRena/PoissonsecrevisIRena_0171_large.webp",
+    "alt": "Pesci tropicali dai colori vivaci",
+    "autore": "Dal libro di Louis Renard",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/115425",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/PoissonsecrevisIRena/PoissonsecrevisIRena_0183_large.webp",
+    "alt": "Pesce a strisce rosse e gialle",
+    "autore": "Dal libro di Louis Renard",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/115425",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/115425"
+  },
+  {
+   "id": "romanzo",
+   "titolo": "The Romance of Nature",
+   "autore": "Louisa Anne Meredith",
+   "anno": "1839",
+   "descrizione": "Poesie e fiori stagione per stagione, scritti e disegnati dalla stessa mano. Poi l'autrice si trasferì in Tasmania e ne raccontò la natura.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/romancenature00mere/romancenature00mere_0001_large.webp",
+    "alt": "Copertina verde con decori dorati",
+    "autore": "Louisa Anne Meredith",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/167123",
+    "tipo": "copertina"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/romancenature00mere/romancenature00mere_0007_large.webp",
+    "alt": "Vaso di fiori con il titolo del libro",
+    "autore": "Louisa Anne Meredith",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/167123",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/167123"
+  },
+  {
+   "id": "blackwell",
+   "titolo": "A Curious Herbal",
+   "autore": "Elizabeth Blackwell",
+   "anno": "1737-1739",
+   "descrizione": "Cinquecento piante disegnate, incise e colorate da una donna sola. Lo fece per pagare i debiti del marito, che era in prigione.",
+   "immagine": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753002620836/mobot31753002620836_0372_large.webp",
+    "alt": "Ramo di melograno con i frutti",
+    "autore": "Elizabeth Blackwell",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/571",
+    "tipo": "tavola"
+   },
+   "seconda": {
+    "file": "https://bhl-open-data.s3.amazonaws.com/web/mobot31753002620836/mobot31753002620836_0526_large.webp",
+    "alt": "Ramo di agrifoglio con le bacche",
+    "autore": "Elizabeth Blackwell",
+    "licenza": "Pubblico dominio",
+    "pagina": "https://www.biodiversitylibrary.org/bibliography/571",
+    "tipo": "tavola"
+   },
+   "fonte": "https://www.biodiversitylibrary.org/bibliography/571"
+  }
+ ]
+}

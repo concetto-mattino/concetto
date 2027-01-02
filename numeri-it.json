@@ -1,0 +1,70 @@
+{
+ "nota": "Il Numero di riserva: esce solo se i comunicati Istat recenti non danno un testo buono. Dati ricopiati dai comunicati Istat il 2 gennaio 2027.",
+ "voci": [
+  {
+   "id": "riserva-nonni",
+   "cifra": "2,8",
+   "titolo": "i nipoti che ha in media ogni nonno o nonna",
+   "testo": "Nel 1998 erano 3,5: le famiglie sono cambiate e i bambini sono di meno.",
+   "periodo": "Anno 2024",
+   "url": "https://www.istat.it/comunicato-stampa/nonni-e-nipoti-in-una-societa-piu-longeva/"
+  },
+  {
+   "id": "riserva-tv",
+   "cifra": "87,4%",
+   "titolo": "le persone dai 3 anni in su che guardano la televisione",
+   "testo": "La radio invece la ascolta il 56,4% delle persone. Dieci anni prima erano di più in entrambi i casi.",
+   "periodo": "Anno 2025",
+   "url": "https://www.istat.it/comunicato-stampa/tv-radio-e-informazione-anni-2024-2025/"
+  },
+  {
+   "id": "riserva-ia",
+   "cifra": "29,5%",
+   "titolo": "le imprese con almeno 10 addetti che usano l'intelligenza artificiale",
+   "testo": "Un anno prima erano il 16,4%: la quota è quasi raddoppiata.",
+   "periodo": "Anno 2026",
+   "url": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/"
+  },
+  {
+   "id": "riserva-matrimoni",
+   "cifra": "165.542",
+   "titolo": "i matrimoni celebrati in Italia in un anno",
+   "testo": "L'anno prima erano 173.272. Poco più di uno su tre è stato celebrato con rito religioso.",
+   "periodo": "Anno 2025",
+   "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/"
+  },
+  {
+   "id": "riserva-abitanti",
+   "cifra": "58.907.354",
+   "titolo": "le persone che vivono abitualmente in Italia",
+   "testo": "Sono circa 36mila in meno dell'anno prima. Il calo è più forte al Sud e nelle Isole.",
+   "periodo": "31 dicembre 2025",
+   "url": "https://www.istat.it/comunicato-stampa/popolazione-residente-e-dinamica-demografica-anno-2025/"
+  },
+  {
+   "id": "riserva-notti",
+   "cifra": "24",
+   "unita": "notti",
+   "titolo": "le notti tropicali in più in un anno nei capoluoghi di regione",
+   "testo": "Il confronto è con la media degli anni dal 1981 al 2010. Anche i giorni estivi sono cresciuti: 14 in più.",
+   "periodo": "Anno 2024",
+   "url": "https://www.istat.it/comunicato-stampa/dati-meteoclimatici-nelle-citta-anni-1971-2024/"
+  },
+  {
+   "id": "riserva-giornali",
+   "cifra": "43%",
+   "titolo": "le persone dagli 11 anni in su che leggono un quotidiano almeno una volta a settimana",
+   "testo": "In dieci anni la quota è scesa di quasi 12 punti percentuali.",
+   "periodo": "Anno 2025",
+   "url": "https://www.istat.it/comunicato-stampa/tv-radio-e-informazione-anni-2024-2025/"
+  },
+  {
+   "id": "riserva-sposi",
+   "cifra": "17,1%",
+   "titolo": "i matrimoni in Italia con almeno uno sposo straniero",
+   "testo": "In un anno sono stati 28.233: circa uno ogni sei.",
+   "periodo": "Anno 2025",
+   "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/"
+  }
+ ]
+}

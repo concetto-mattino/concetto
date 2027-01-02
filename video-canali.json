@@ -1,0 +1,97 @@
+{
+ "nota": "Solo canali ufficiali di artisti e case discografiche. Un canale vale se ha ancora questo nome. Il video AI si aggiunge a mano, dopo averlo guardato.",
+ "canali": [
+  {
+   "id": "UCgQna2EqpzqzfBjlSmzT72w",
+   "nome": "Måneskin Official"
+  },
+  {
+   "id": "UCDPM_n1atn2ijUwHd0NNRQw",
+   "nome": "Coldplay"
+  },
+  {
+   "id": "UC-J-KZfRV8c13fOCkhXdLiQ",
+   "nome": "Dua Lipa"
+  },
+  {
+   "id": "UCsRM0YB_dabtEPGPTKo-gcw",
+   "nome": "Adele"
+  },
+  {
+   "id": "UCiGm_E4ZwYSHV3bcW1pnSeQ",
+   "nome": "Billie Eilish"
+  },
+  {
+   "id": "UCqECaJ8Gagnn7YCbPEzWH6g",
+   "nome": "Taylor Swift"
+  },
+  {
+   "id": "UC0C-w0YjGpqDXGB8IHb662A",
+   "nome": "Ed Sheeran"
+  },
+  {
+   "id": "UCoUM-UJ7rirJYP8CQ0EIaHA",
+   "nome": "Bruno Mars"
+  },
+  {
+   "id": "UCNL1ZadSjHpjm4q9j2sVtOA",
+   "nome": "Lady Gaga"
+  },
+  {
+   "id": "UCqH9unwjGufxNkeHAbayicg",
+   "nome": "Lorenzo Jovanotti Cherubini"
+  },
+  {
+   "id": "UC20As5ZKJUbhjy9v0H_JPlQ",
+   "nome": "negramaro"
+  },
+  {
+   "id": "UCRX3e0OtYhmUEa1AaxH8ilg",
+   "nome": "Sony Music Italia"
+  },
+  {
+   "id": "UC5tZcA6TbkFNRpa4JPx9gBg",
+   "nome": "Universal Music Italia"
+  },
+  {
+   "id": "UCvo9vUcghahOxRIAUVf2nHQ",
+   "nome": "Sugar Music"
+  },
+  {
+   "id": "UCAmt29QykFXnuIqQoEEnEFg",
+   "nome": "Sigur Rós"
+  },
+  {
+   "id": "UCXF0YCBWewAj3RytJUAivGA",
+   "nome": "Stromae"
+  },
+  {
+   "id": "UCQt9awGIFZeldFsATZNeJag",
+   "nome": "ROSALÍA"
+  },
+  {
+   "id": "UC3IZKseVpdzPSBaWxBxundA",
+   "nome": "HYBE LABELS"
+  },
+  {
+   "id": "UCFbRdRGijPR4oBjQ0fVCSmw",
+   "nome": "björk"
+  },
+  {
+   "id": "UCfIXdjDQH9Fau7y99_Orpjw",
+   "nome": "Gorillaz"
+  },
+  {
+   "id": "UC194cPvPaGJjhJBEGwG6vxg",
+   "nome": "OK Go"
+  },
+  {
+   "id": "UCtmY49Zn4l0RMJnTWfV7Wsg",
+   "nome": "Jacob Collier"
+  },
+  {
+   "id": "UCb4JB8-ZAeceuR7EPCPOPzg",
+   "nome": "Andrea Bocelli"
+  }
+ ]
+}

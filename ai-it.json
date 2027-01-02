@@ -1,0 +1,75 @@
+{
+ "nota": "AI Generation di riserva: esce solo se non ci sono novità adatte. Il programma legge la voce di Wikipedia e l'AI la riscrive in una frase.",
+ "voci": [
+  {
+   "id": "riserva-Chatbot",
+   "voce": "Chatbot",
+   "titolo": "Che cos'è un chatbot"
+  },
+  {
+   "id": "riserva-Apprendimento automatico",
+   "voce": "Apprendimento automatico",
+   "titolo": "Come impara una macchina"
+  },
+  {
+   "id": "riserva-Rete neurale artificiale",
+   "voce": "Rete neurale artificiale",
+   "titolo": "Che cos'è una rete neurale artificiale"
+  },
+  {
+   "id": "riserva-Test di Turing",
+   "voce": "Test di Turing",
+   "titolo": "Che cos'è il test di Turing"
+  },
+  {
+   "id": "riserva-Deepfake",
+   "voce": "Deepfake",
+   "titolo": "Che cos'è un deepfake"
+  },
+  {
+   "id": "riserva-Traduzione automatica",
+   "voce": "Traduzione automatica",
+   "titolo": "Come nasce la traduzione automatica"
+  },
+  {
+   "id": "riserva-Riconoscimento vocale",
+   "voce": "Riconoscimento vocale",
+   "titolo": "Che cos'è il riconoscimento vocale"
+  },
+  {
+   "id": "riserva-Riconoscimento ottico dei caratteri",
+   "voce": "Riconoscimento ottico dei caratteri",
+   "titolo": "Come fa un computer a leggere un testo"
+  },
+  {
+   "id": "riserva-Modello linguistico di grandi dimensioni",
+   "voce": "Modello linguistico di grandi dimensioni",
+   "titolo": "Che cos'è un modello linguistico"
+  },
+  {
+   "id": "riserva-Deep Blue",
+   "voce": "Deep Blue",
+   "titolo": "Il computer che giocava a scacchi"
+  },
+  {
+   "id": "riserva-AlphaGo",
+   "voce": "AlphaGo",
+   "titolo": "Il programma che giocava a go"
+  },
+  {
+   "id": "riserva-Visione artificiale",
+   "voce": "Visione artificiale",
+   "titolo": "Che cosa vuol dire visione artificiale"
+  },
+  {
+   "id": "riserva-ELIZA",
+   "voce": "ELIZA",
+   "titolo": "Chi era ELIZA"
+  },
+  {
+   "id": "riserva-Algoritmo",
+   "voce": "Algoritmo",
+   "titolo": "Che cos'è un algoritmo"
+  }
+ ]
+}

@@ -1,0 +1,631 @@
+{
+ "nota": "Piatti e abitudini a tavola. Testi scritti a partire dalle voci di Wikipedia indicate, riletti a mano.",
+ "voci": [
+  {
+   "id": "idli",
+   "titolo": "Idli, le nuvolette di riso",
+   "testo": "Tortine salate di riso e lenticchie nere, fermentate e cotte a vapore. Nel sud dell'India si mangiano a colazione.",
+   "luogo": "India e Sri Lanka",
+   "fonte": "https://it.wikipedia.org/wiki/Idli"
+  },
+  {
+   "id": "congee",
+   "titolo": "Congee, il riso che consola",
+   "testo": "Riso cotto a lungo in molta acqua, finché i chicchi si sciolgono in una crema. In Cina è un classico della colazione.",
+   "luogo": "Cina",
+   "fonte": "https://it.wikipedia.org/wiki/Congee"
+  },
+  {
+   "id": "nasi-lemak",
+   "titolo": "Nasi lemak, riso al cocco",
+   "testo": "Riso cotto nel latte di cocco con foglie di pandano. Intorno: cetriolo, acciughe secche, arachidi tostate e una salsa piccante.",
+   "luogo": "Malaysia",
+   "fonte": "https://it.wikipedia.org/wiki/Nasi_lemak"
+  },
+  {
+   "id": "shakshuka",
+   "titolo": "Shakshuka, uova nel pomodoro",
+   "testo": "Cipolla, pomodori, peperoncini verdi, spezie e uova, tutto in una padella. Dal Maghreb è arrivata fino in Israele e in Italia.",
+   "luogo": "Maghreb",
+   "fonte": "https://it.wikipedia.org/wiki/Shakshuka"
+  },
+  {
+   "id": "kedgeree",
+   "titolo": "Kedgeree, un viaggio dall'India",
+   "testo": "Riso, pesce sfaldato, uova sode, prezzemolo e curry. È un piatto britannico, ma le sue origini sono indiane.",
+   "luogo": "Regno Unito",
+   "fonte": "https://it.wikipedia.org/wiki/Kedgeree"
+  },
+  {
+   "id": "dim-sum",
+   "titolo": "Dim sum, tanti piccoli assaggi",
+   "testo": "Porzioni minuscole servite nei cestini insieme al tè, di solito dal mattino a mezzogiorno. È un modo di stare a tavola, più che un piatto.",
+   "luogo": "Cina meridionale",
+   "fonte": "https://it.wikipedia.org/wiki/Dim_sum"
+  },
+  {
+   "id": "gallo-pinto",
+   "titolo": "Gallo pinto, un piatto conteso",
+   "testo": "Riso e fagioli, piatto nazionale di due Paesi. Nicaragua e Costa Rica discutono ancora su chi l'abbia inventato.",
+   "luogo": "Nicaragua e Costa Rica",
+   "fonte": "https://it.wikipedia.org/wiki/Gallo_pinto"
+  },
+  {
+   "id": "chilaquiles",
+   "titolo": "Chilaquiles, tortillas che rinascono",
+   "testo": "Tortillas di mais tagliate in quarti, fritte e ammorbidite nella salsa verde o rossa. In Messico sono da colazione o da brunch.",
+   "luogo": "Messico",
+   "fonte": "https://it.wikipedia.org/wiki/Chilaquiles"
+  },
+  {
+   "id": "arepa",
+   "titolo": "Arepa, il disco di mais",
+   "testo": "Una focaccina rotonda di farina di mais, acqua e sale. Dentro ci va quello che c'è: formaggio, carne, fagioli o uova.",
+   "luogo": "Sud America",
+   "fonte": "https://it.wikipedia.org/wiki/Arepa"
+  },
+  {
+   "id": "pão-de-queijo",
+   "titolo": "Pão de queijo, pane al formaggio",
+   "testo": "Nasce nello Stato di Minas Gerais e si fa con l'amido di manioca. La sua origine è incerta, la sua popolarità in Brasile no.",
+   "luogo": "Brasile",
+   "fonte": "https://it.wikipedia.org/wiki/P%C3%A3o_de_queijo"
+  },
+  {
+   "id": "smørrebrød",
+   "titolo": "Smørrebrød, il panino senza tetto",
+   "testo": "Una fetta di pane di segale imburrata, e sopra pesce, carne, uova o verdure ben disposte. In Danimarca il panino resta aperto.",
+   "luogo": "Danimarca",
+   "fonte": "https://it.wikipedia.org/wiki/Sm%C3%B8rrebr%C3%B8d"
+  },
+  {
+   "id": "simit",
+   "titolo": "Simit, l'anello di sesamo",
+   "testo": "Una ciambella di pane coperta di semi di sesamo. Il nome viene da una parola araba che indica il pane bianco o la farina fine.",
+   "luogo": "Turchia",
+   "fonte": "https://it.wikipedia.org/wiki/Simit"
+  },
+  {
+   "id": "çılbır",
+   "titolo": "Çılbır, uova da sultani",
+   "testo": "Uova in camicia servite sullo yogurt, spesso con l'aglio. I sultani ottomani le mangiavano già nel Quattrocento.",
+   "luogo": "Turchia",
+   "fonte": "https://it.wikipedia.org/wiki/%C3%87%C4%B1lb%C4%B1r"
+  },
+  {
+   "id": "falafel",
+   "titolo": "Falafel, ceci o fave?",
+   "testo": "Polpette di legumi, speziate e fritte. In Egitto si fanno con le fave, nel Levante con i ceci.",
+   "luogo": "Medio Oriente",
+   "fonte": "https://it.wikipedia.org/wiki/Falafel"
+  },
+  {
+   "id": "hummus",
+   "titolo": "Hummus, la crema di ceci",
+   "testo": "Ceci, crema di sesamo, limone, aglio e olio. La prima traccia scritta è in un manoscritto del Duecento.",
+   "luogo": "Medio Oriente",
+   "fonte": "https://it.wikipedia.org/wiki/Hummus"
+  },
+  {
+   "id": "khachapuri",
+   "titolo": "Khachapuri, pane e formaggio",
+   "testo": "Una focaccia ripiena di formaggio, a volte con le uova. Ogni regione della Georgia la prepara a modo suo.",
+   "luogo": "Georgia",
+   "fonte": "https://it.wikipedia.org/wiki/Khachapuri"
+  },
+  {
+   "id": "blini",
+   "titolo": "Blini, frittelle rotonde",
+   "testo": "Frittelle sottili e lievitate, larghe quanto la padella. Assomigliano alle crespelle, ma l'impasto ha bisogno di tempo per crescere.",
+   "luogo": "Russia",
+   "fonte": "https://it.wikipedia.org/wiki/Blini"
+  },
+  {
+   "id": "żurek",
+   "titolo": "Żurek, la zuppa acida",
+   "testo": "Una zuppa polacca di farina di segale dal sapore acidulo. È un piatto di Pasqua, ma si mangia volentieri tutto l'anno.",
+   "luogo": "Polonia",
+   "fonte": "https://it.wikipedia.org/wiki/%C5%BBurek"
+  },
+  {
+   "id": "bagel",
+   "titolo": "Bagel, prima bollito poi al forno",
+   "testo": "Un anello di pane della cucina ebraica polacca. Passa per l'acqua bollente prima del forno: per questo è denso dentro e dorato fuori.",
+   "luogo": "Polonia",
+   "fonte": "https://it.wikipedia.org/wiki/Bagel"
+  },
+  {
+   "id": "weißwurst",
+   "titolo": "Weißwurst, la salsiccia bianca",
+   "testo": "Una salsiccia tedesca di vitello e pancetta. È così chiara perché la carne non viene trattata con i nitriti.",
+   "luogo": "Germania",
+   "fonte": "https://it.wikipedia.org/wiki/Wei%C3%9Fwurst"
+  },
+  {
+   "id": "churro",
+   "titolo": "Churros, bastoncini dolci",
+   "testo": "Pastella fritta dalla forma allungata, con lo zucchero e a volte la cannella. Sulla loro origine gli studiosi non sono d'accordo.",
+   "luogo": "Spagna e America Latina",
+   "fonte": "https://it.wikipedia.org/wiki/Churro"
+  },
+  {
+   "id": "pastel-de-nata",
+   "titolo": "Pastel de nata, il dolce dei monaci",
+   "testo": "Un pasticcino di sfoglia e crema. Secondo la tradizione lo facevano i monaci di Belém, a Lisbona; poi continuò una pasticceria del posto.",
+   "luogo": "Portogallo",
+   "fonte": "https://it.wikipedia.org/wiki/Pastel_de_nata"
+  },
+  {
+   "id": "francesinha",
+   "titolo": "Francesinha, il panino con la corona",
+   "testo": "Pane tostato con carne e prosciutto, coperto di formaggio fuso e con un uovo fritto in cima. Il nome dice Francia, il piatto è portoghese.",
+   "luogo": "Portogallo",
+   "fonte": "https://it.wikipedia.org/wiki/Francesinha"
+  },
+  {
+   "id": "haggis",
+   "titolo": "Haggis, un piatto con una poesia",
+   "testo": "Interiora di pecora, cipolla, avena e spezie. Il poeta Robert Burns gli dedicò dei versi nel Settecento: per la Scozia è un simbolo.",
+   "luogo": "Scozia",
+   "fonte": "https://it.wikipedia.org/wiki/Haggis"
+  },
+  {
+   "id": "porridge",
+   "titolo": "Porridge, la ciotola calda",
+   "testo": "Cereali bolliti in acqua o latte, dolci o salati. Per mescolarlo senza grumi esiste perfino un bastoncino apposta: lo spurtle.",
+   "luogo": "Nord Europa e Africa",
+   "fonte": "https://it.wikipedia.org/wiki/Porridge"
+  },
+  {
+   "id": "karjalanpiirakka",
+   "titolo": "Karjalanpiirakka, la barchetta di segale",
+   "testo": "Una tortina salata nata in Carelia, con un guscio di farina di segale. L'Unione europea la riconosce come specialità tradizionale.",
+   "luogo": "Finlandia",
+   "fonte": "https://it.wikipedia.org/wiki/Karjalanpiirakka"
+  },
+  {
+   "id": "kanelbulle",
+   "titolo": "Kanelbulle, la girella alla cannella",
+   "testo": "Nata in Svezia negli anni Venti del Novecento. Accompagna spesso il «fika», la pausa con caffè e dolce.",
+   "luogo": "Svezia",
+   "fonte": "https://it.wikipedia.org/wiki/Kanelbulle"
+  },
+  {
+   "id": "skyr",
+   "titolo": "Skyr, il latte del Nord",
+   "testo": "Un latticino islandese acidulo, simile allo yogurt, già noto nel Medioevo. Per tradizione si serve mescolato con latte e zucchero.",
+   "luogo": "Islanda",
+   "fonte": "https://it.wikipedia.org/wiki/Skyr"
+  },
+  {
+   "id": "rösti",
+   "titolo": "Rösti, la colazione dei contadini",
+   "testo": "Patate grattugiate e dorate in padella. Le mangiavano al mattino i contadini di Berna, oggi sono un piatto nazionale svizzero.",
+   "luogo": "Svizzera",
+   "fonte": "https://it.wikipedia.org/wiki/R%C3%B6sti"
+  },
+  {
+   "id": "kaiserschmarrn",
+   "titolo": "Kaiserschmarrn, il pasticcio dell'imperatore",
+   "testo": "Una crêpe spessa fatta a pezzi, con zucchero a velo e confettura. Il nome vuol dire proprio così: il pasticcio dell'imperatore.",
+   "luogo": "Austria",
+   "fonte": "https://it.wikipedia.org/wiki/Kaiserschmarrn"
+  },
+  {
+   "id": "kürtőskalács",
+   "titolo": "Kürtőskalács, il dolce camino",
+   "testo": "L'impasto si avvolge su uno spiedo che gira piano sul fuoco. Ne esce un tubo dolce, che si compra anche nelle fiere e nei mercatini.",
+   "luogo": "Ungheria",
+   "fonte": "https://it.wikipedia.org/wiki/K%C3%BCrt%C5%91skal%C3%A1cs"
+  },
+  {
+   "id": "lángos",
+   "titolo": "Lángos, la frittella delle piazze",
+   "testo": "Farina, lievito, acqua e sale, poi nell'olio. Sopra, di solito, formaggio oppure burro e aglio.",
+   "luogo": "Ungheria",
+   "fonte": "https://it.wikipedia.org/wiki/L%C3%A1ngos"
+  },
+  {
+   "id": "burek",
+   "titolo": "Börek, la torta salata viaggiatrice",
+   "testo": "Una torta salata turca dalle origini antichissime. Con gli ottomani è arrivata nei Balcani, dove è ancora molto diffusa.",
+   "luogo": "Turchia e Balcani",
+   "fonte": "https://it.wikipedia.org/wiki/Burek"
+  },
+  {
+   "id": "poutine",
+   "titolo": "Poutine, patatine del Québec",
+   "testo": "Patate fritte, cagliata di formaggio e una salsa calda di brodo. Nata nel Québec, in Canada la vendono anche i fast food.",
+   "luogo": "Canada",
+   "fonte": "https://it.wikipedia.org/wiki/Poutine"
+  },
+  {
+   "id": "ceviche",
+   "titolo": "Ceviche, il pesce nel limone",
+   "testo": "Pesce crudo marinato nel succo di limone con peperoncino e coriandolo. L'UNESCO lo riconosce come patrimonio dell'umanità.",
+   "luogo": "Perù",
+   "fonte": "https://it.wikipedia.org/wiki/Ceviche"
+  },
+  {
+   "id": "empanada",
+   "titolo": "Empanadas, il pranzo in tasca",
+   "testo": "Fagottini ripieni di carne, verdure o formaggio. In Galizia li portavano con sé pescatori, contadini e pellegrini.",
+   "luogo": "Spagna e America Latina",
+   "fonte": "https://it.wikipedia.org/wiki/Empanada"
+  },
+  {
+   "id": "feijoada",
+   "titolo": "Feijoada, fagioli protagonisti",
+   "testo": "Il nome viene da «feijão», fagiolo: in italiano sarebbe una fagiolata. Unisce molti Paesi che parlano portoghese.",
+   "luogo": "Brasile",
+   "fonte": "https://it.wikipedia.org/wiki/Feijoada"
+  },
+  {
+   "id": "ackee-and-saltfish",
+   "titolo": "Ackee and saltfish, frutta e baccalà",
+   "testo": "Baccalà saltato in padella con cipolla, pomodori e un frutto, l'ackee. In Giamaica è il piatto nazionale, e spesso è la colazione.",
+   "luogo": "Giamaica",
+   "fonte": "https://it.wikipedia.org/wiki/Ackee_and_saltfish"
+  },
+  {
+   "id": "injera",
+   "titolo": "Injera, il pane morbido del teff",
+   "testo": "Si fa con il teff, un cereale degli altopiani etiopici. L'impasto fermenta un giorno intero, poi si versa su larghe piastre calde.",
+   "luogo": "Etiopia, Eritrea e Somalia",
+   "fonte": "https://it.wikipedia.org/wiki/Injera"
+  },
+  {
+   "id": "bunny-chow",
+   "titolo": "Bunny chow, la pagnotta piatto",
+   "testo": "Una pagnotta scavata e riempita di carne al curry. «Bunny» fa pensare a un coniglio, ma sarebbe una parola storpiata.",
+   "luogo": "Sudafrica",
+   "fonte": "https://it.wikipedia.org/wiki/Bunny_chow"
+  },
+  {
+   "id": "rooibos",
+   "titolo": "Rooibos, il tè che non è tè",
+   "testo": "Un'infusione rossa fatta con le foglie di un arbusto. Cresce soltanto in una regione del Sudafrica, il Cederberg.",
+   "luogo": "Sudafrica",
+   "fonte": "https://it.wikipedia.org/wiki/Rooibos"
+  },
+  {
+   "id": "couscous",
+   "titolo": "Cuscus, granelli al vapore",
+   "testo": "Granelli di semola di grano duro cotti al vapore. Oggi si fa anche con orzo, miglio, riso o mais.",
+   "luogo": "Maghreb",
+   "fonte": "https://it.wikipedia.org/wiki/Couscous"
+  },
+  {
+   "id": "harira",
+   "titolo": "Harira, la zuppa delle feste",
+   "testo": "Carne, pomodori, verdure e legumi in una sola pentola. In Marocco si prepara durante il Ramadan, ai matrimoni e quando fa freddo.",
+   "luogo": "Marocco",
+   "fonte": "https://it.wikipedia.org/wiki/Harira"
+  },
+  {
+   "id": "lavash",
+   "titolo": "Lavash, il pane sottile",
+   "testo": "Un pane morbido e sottilissimo, comune in tutto il Caucaso. In Armenia è patrimonio dell'umanità per l'UNESCO.",
+   "luogo": "Armenia",
+   "fonte": "https://it.wikipedia.org/wiki/Lavash"
+  },
+  {
+   "id": "tè-al-burro",
+   "titolo": "Tè al burro, il tè salato",
+   "testo": "Foglie di tè, burro di yak, acqua e sale. È la bevanda delle montagne dell'Himalaya, dal Tibet al Bhutan.",
+   "luogo": "Tibet e Himalaya",
+   "fonte": "https://it.wikipedia.org/wiki/T%C3%A8_al_burro"
+  },
+  {
+   "id": "masala-chai",
+   "titolo": "Masala chai, tè e spezie",
+   "testo": "Tè nero, latte e una miscela di spezie. È partito dall'India ed è finito nei caffè di mezzo mondo.",
+   "luogo": "India",
+   "fonte": "https://it.wikipedia.org/wiki/Masala_chai"
+  },
+  {
+   "id": "laksa",
+   "titolo": "Laksa, la zuppa dei porti",
+   "testo": "Una zuppa di pasta lunga nata sulle coste del Sud-est asiatico. Ha tante versioni quante sono le cucine che l'hanno influenzata.",
+   "luogo": "Sud-est asiatico",
+   "fonte": "https://it.wikipedia.org/wiki/Laksa"
+  },
+  {
+   "id": "halo-halo",
+   "titolo": "Halo-halo, ghiaccio e sorprese",
+   "testo": "Ghiaccio tritato, latte condensato e tanti ingredienti dolci in un bicchiere alto. È il dolce freddo delle Filippine.",
+   "luogo": "Filippine",
+   "fonte": "https://it.wikipedia.org/wiki/Halo-halo"
+  },
+  {
+   "id": "bánh-mì",
+   "titolo": "Bánh mì, la baguette leggera",
+   "testo": "La baguette arrivò in Vietnam con i francesi. Qui è diventata più piccola, più ariosa e con la crosta più sottile.",
+   "luogo": "Vietnam",
+   "fonte": "https://it.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC"
+  },
+  {
+   "id": "onigiri",
+   "titolo": "Onigiri, il riso da passeggio",
+   "testo": "Un triangolo di riso con un cuore di salmone o tonno. La striscia di alga serve a tenerlo in mano senza sporcarsi.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Onigiri"
+  },
+  {
+   "id": "okonomiyaki",
+   "titolo": "Okonomiyaki, la «pizza di Osaka»",
+   "testo": "Verza, farina e uova, più quello che si preferisce: carne, seppie o gamberetti. Assomiglia a un pancake salato.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Okonomiyaki"
+  },
+  {
+   "id": "zuppa-di-miso",
+   "titolo": "Zuppa di miso, un brodo di soia",
+   "testo": "Il brodo giapponese si mescola con il miso, una pasta di soia fermentata. È da lui che la zuppa prende il nome.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Zuppa_di_miso"
+  },
+  {
+   "id": "mochi",
+   "titolo": "Mochi, il riso pestato",
+   "testo": "Un riso speciale si ammolla, si cuoce e si pesta finché diventa una pasta bianca e morbida. La cerimonia si chiama «mochitsuki».",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Mochi"
+  },
+  {
+   "id": "kimchi",
+   "titolo": "Kimchi, cento verdure e più",
+   "testo": "Verdure fermentate con le spezie. Ne esistono centinaia di varietà: le più comuni sono con il cavolo e con i ravanelli.",
+   "luogo": "Corea",
+   "fonte": "https://it.wikipedia.org/wiki/Kimchi"
+  },
+  {
+   "id": "bibimbap",
+   "titolo": "Bibimbap, tutto in una ciotola",
+   "testo": "Riso, verdure e a volte uovo e carne, da mescolare insieme. In una versione famosa la ciotola è di pietra, ed è caldissima.",
+   "luogo": "Corea",
+   "fonte": "https://it.wikipedia.org/wiki/Bibimbap"
+  },
+  {
+   "id": "tteokguk",
+   "titolo": "Tteokguk, la zuppa di gnocchi di riso",
+   "testo": "Gnocchi di riso tagliati a fette in un brodo limpido. Sopra, striscioline di frittata, alghe e pinoli.",
+   "luogo": "Corea",
+   "fonte": "https://it.wikipedia.org/wiki/Tteokguk"
+  },
+  {
+   "id": "baozi",
+   "titolo": "Baozi, il panino al vapore",
+   "testo": "Un panino chiuso, ripieno di carne o verdure e cotto a vapore. In Cina va bene a colazione come a pranzo.",
+   "luogo": "Cina",
+   "fonte": "https://it.wikipedia.org/wiki/Baozi"
+  },
+  {
+   "id": "bubble-tea",
+   "titolo": "Bubble tea, il tè con le perle",
+   "testo": "Tè freddo, latte e palline di tapioca. È nato a Taiwan negli anni Ottanta del Novecento.",
+   "luogo": "Taiwan",
+   "fonte": "https://it.wikipedia.org/wiki/Bubble_tea"
+  },
+  {
+   "id": "vegemite",
+   "titolo": "Vegemite, la crema che divide",
+   "testo": "Una crema salata di estratto di lievito, da spalmare sul pane. In Australia e in Nuova Zelanda è considerata un cibo nazionale.",
+   "luogo": "Australia",
+   "fonte": "https://it.wikipedia.org/wiki/Vegemite"
+  },
+  {
+   "id": "hangi",
+   "titolo": "Hāngi, il forno sotto terra",
+   "testo": "I maori scavano una buca, ci mettono pietre roventi, poi le ceste con il cibo. La terra copre tutto e fa da forno.",
+   "luogo": "Nuova Zelanda",
+   "fonte": "https://it.wikipedia.org/wiki/Hangi"
+  },
+  {
+   "id": "smörgåsbord",
+   "titolo": "Smörgåsbord, il buffet svedese",
+   "testo": "Antipasti, piatti caldi e freddi, pesce, formaggi: tutto insieme sul tavolo. A Natale ne esiste una versione speciale, lo «julbord».",
+   "luogo": "Svezia",
+   "fonte": "https://it.wikipedia.org/wiki/Sm%C3%B6rg%C3%A5sbord"
+  },
+  {
+   "id": "caffè-turco",
+   "titolo": "Caffè turco, dal bricco alla tazzina",
+   "testo": "Il caffè macinato bolle insieme all'acqua in un piccolo bricco allungato. Non si filtra: si versa così, direttamente nella tazzina.",
+   "luogo": "Turchia e Balcani",
+   "fonte": "https://it.wikipedia.org/wiki/Caff%C3%A8_turco"
+  },
+  {
+   "id": "hagelslag",
+   "titolo": "Hagelslag, cioccolato sul pane",
+   "testo": "Piccoli vermicelli di cioccolato su una fetta di pane imburrato. Nei Paesi Bassi il pane si mangia anche così.",
+   "luogo": "Paesi Bassi",
+   "fonte": "https://it.wikipedia.org/wiki/Hagelslag"
+  },
+  {
+   "id": "poffertjes",
+   "titolo": "Poffertjes, mini frittelle soffici",
+   "testo": "Piccole crêpes lievitate, fatte anche con farina di grano saraceno. Dai Paesi Bassi sono arrivate fino in Indonesia.",
+   "luogo": "Paesi Bassi",
+   "fonte": "https://it.wikipedia.org/wiki/Poffertjes"
+  },
+  {
+   "id": "stroopwafel",
+   "titolo": "Stroopwafel, due cialde e uno sciroppo",
+   "testo": "Due cialde sottili unite da uno sciroppo al caramello. Le prime si fecero a Gouda nel 1784, nella città del formaggio.",
+   "luogo": "Paesi Bassi",
+   "fonte": "https://it.wikipedia.org/wiki/Stroopwafel"
+  },
+  {
+   "id": "gravlax",
+   "titolo": "Gravlax, salmone senza fuoco",
+   "testo": "Il salmone riposa in sale, zucchero e aneto, e non si cuoce. Si serve a fette sottili, con una salsa alla senape.",
+   "luogo": "Nord Europa",
+   "fonte": "https://it.wikipedia.org/wiki/Gravlax"
+  },
+  {
+   "id": "pierogi",
+   "titolo": "Pierogi, cugini dei ravioli",
+   "testo": "Pasta ripiena tipica della Polonia. In Ucraina si chiama varenyki, in Slovacchia pirohy: cambia il nome, non l'idea.",
+   "luogo": "Polonia",
+   "fonte": "https://it.wikipedia.org/wiki/Pierogi"
+  },
+  {
+   "id": "samovar",
+   "titolo": "Samovar, l'acqua sempre calda",
+   "testo": "Un contenitore di metallo che scalda l'acqua per il tè. In cima c'è spesso il posto per la teiera.",
+   "luogo": "Russia",
+   "fonte": "https://it.wikipedia.org/wiki/Samovar"
+  },
+  {
+   "id": "umami",
+   "titolo": "Umami, il quinto sapore",
+   "testo": "Dolce, salato, amaro e acido non bastano: c'è anche l'umami. La parola è giapponese, la sensazione è di tutti.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Umami"
+  },
+  {
+   "id": "galette-des-rois",
+   "titolo": "Galette des rois, chi trova la figurina?",
+   "testo": "Una torta di sfoglia ripiena di crema, che in Francia si mangia all'Epifania. Dentro è nascosta una piccola figura: a chi toccherà?",
+   "luogo": "Francia",
+   "fonte": "https://it.wikipedia.org/wiki/Galette_des_rois",
+   "giorni": [
+    "01-05",
+    "01-06"
+   ]
+  },
+  {
+   "id": "vasilopita",
+   "titolo": "Vasilopita, la torta con la moneta",
+   "testo": "La torta greca di Capodanno nasconde una moneta o un ciondolo. Chi lo trova, dice la tradizione, avrà un anno fortunato.",
+   "luogo": "Grecia",
+   "fonte": "https://it.wikipedia.org/wiki/Vasilopita",
+   "giorni": [
+    "12-31",
+    "01-01"
+   ]
+  },
+  {
+   "id": "osechi",
+   "titolo": "Osechi, il Capodanno in scatola",
+   "testo": "I cibi giapponesi di Capodanno si servono in scatole laccate, impilate una sull'altra. L'usanza nasce più di ottocento anni fa.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Osechi",
+   "giorni": [
+    "01-02",
+    "01-03"
+   ]
+  },
+  {
+   "id": "panettone",
+   "titolo": "Panettone, da Milano al mondo",
+   "testo": "Una cupola dolce nata a Milano per il Natale. Oggi si mangia anche in Sud America, in Eritrea e in Australia.",
+   "luogo": "Italia",
+   "fonte": "https://it.wikipedia.org/wiki/Panettone",
+   "giorni": [
+    "12-24",
+    "12-25",
+    "12-26"
+   ]
+  },
+  {
+   "id": "ayran",
+   "titolo": "Ayran, lo yogurt da bere",
+   "testo": "Yogurt, acqua e sale: una bevanda fresca e salata. Il sale, si pensa, serviva in origine a conservarla più a lungo.",
+   "luogo": "Turchia",
+   "fonte": "https://it.wikipedia.org/wiki/Ayran"
+  },
+  {
+   "id": "kefir",
+   "titolo": "Kefir, il latte che frizza",
+   "testo": "Latte fermentato dal gusto fresco, originario del Caucaso. La fermentazione può renderlo leggermente frizzante.",
+   "luogo": "Caucaso",
+   "fonte": "https://it.wikipedia.org/wiki/Kefir"
+  },
+  {
+   "id": "dondurma",
+   "titolo": "Dondurma, il gelato da tagliare",
+   "testo": "Il gelato turco è così denso che una sua versione si mangia a fette, con forchetta e coltello.",
+   "luogo": "Turchia",
+   "fonte": "https://it.wikipedia.org/wiki/Dondurma"
+  },
+  {
+   "id": "mansaf",
+   "titolo": "Mansaf, il piatto dei beduini",
+   "testo": "Agnello in una salsa di formaggio, servito con riso o bulgur. Nato tra i pastori, oggi è il piatto nazionale della Giordania.",
+   "luogo": "Giordania",
+   "fonte": "https://it.wikipedia.org/wiki/Mansaf"
+  },
+  {
+   "id": "tajine",
+   "titolo": "Tajine, la pentola che dà il nome",
+   "testo": "Carne, pollo o pesce cotti in umido. Si chiama come il piatto di terracotta in cui cuociono.",
+   "luogo": "Maghreb",
+   "fonte": "https://it.wikipedia.org/wiki/Tajine"
+  },
+  {
+   "id": "meze",
+   "titolo": "Meze, l'antipasto infinito",
+   "testo": "Tanti piattini all'inizio del pasto, da condividere. Il nome viene dal persiano e significa «gusto», «sapore».",
+   "luogo": "Turchia, Grecia e Levante",
+   "fonte": "https://it.wikipedia.org/wiki/Meze"
+  },
+  {
+   "id": "tapas",
+   "titolo": "Tapas, nate per coprire",
+   "testo": "«Tapar» in spagnolo vuol dire coprire: da lì viene il nome di questi piccoli assaggi. Possono essere caldi o freddi, salati e anche dolci.",
+   "luogo": "Spagna",
+   "fonte": "https://it.wikipedia.org/wiki/Tapas"
+  },
+  {
+   "id": "brunch",
+   "titolo": "Brunch, due pasti in una parola",
+   "testo": "Breakfast più lunch: la colazione e il pranzo si fondono anche nel nome. In italiano qualcuno ha provato con «colanzo».",
+   "luogo": "Inghilterra",
+   "fonte": "https://it.wikipedia.org/wiki/Brunch"
+  },
+  {
+   "id": "mate",
+   "titolo": "Mate, l'erba dei guaraní",
+   "testo": "Un'infusione calda di foglie di erba mate. I colonizzatori spagnoli la impararono dai popoli nativi del Sud America.",
+   "luogo": "Sud America",
+   "fonte": "https://it.wikipedia.org/wiki/Mate_(bevanda)"
+  },
+  {
+   "id": "uovo-centenario",
+   "titolo": "L'uovo dei cent'anni",
+   "testo": "Non ha cent'anni: è un modo cinese di conservare le uova. La sua storia vera è difficile da ricostruire, il nome aiuta la leggenda.",
+   "luogo": "Cina",
+   "fonte": "https://it.wikipedia.org/wiki/Uovo_centenario"
+  },
+  {
+   "id": "colazione-all-inglese",
+   "titolo": "La colazione inglese, un tempo a cinque portate",
+   "testo": "Uova e pancetta di oggi sono il riassunto di un pasto ben più lungo. In età vittoriana le portate erano cinque.",
+   "luogo": "Regno Unito",
+   "fonte": "https://it.wikipedia.org/wiki/Colazione_all'inglese"
+  },
+  {
+   "id": "taiyaki",
+   "titolo": "Taiyaki, il pesce che è un dolce",
+   "testo": "Ha la forma di un pesce, ma dentro c'è una pasta dolce di fagioli azuki. Si cuoce in uno stampo fatto apposta.",
+   "luogo": "Giappone",
+   "fonte": "https://it.wikipedia.org/wiki/Taiyaki"
+  },
+  {
+   "id": "pancake",
+   "titolo": "Pancake, un'idea antica",
+   "testo": "Frittelle spesse da colazione, dolci o salate. Qualcosa di simile lo preparavano già gli antichi greci.",
+   "luogo": "Stati Uniti e Canada",
+   "fonte": "https://it.wikipedia.org/wiki/Pancake"
+  },
+  {
+   "id": "sciroppo-d-acero",
+   "titolo": "Sciroppo d'acero, la linfa dell'albero",
+   "testo": "È la linfa dell'acero, bollita finché diventa dolce e densa. I nativi irochesi del Canada la lavoravano già.",
+   "luogo": "Canada",
+   "fonte": "https://it.wikipedia.org/wiki/Sciroppo_d'acero"
+  }
+ ]
+}

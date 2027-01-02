@@ -24,6 +24,10 @@ const GLM = { nome: 'GLM-4.7-Flash', conto: 'Z.ai', attivo: E.ZAI_API_KEY, chiav
   url: 'https://api.z.ai/api/paas/v4/chat/completions' };
 // Solo per il confronto: lo stesso modello e le stesse impostazioni della beta
 const BETA = cf('GLM come nella beta', '@cf/zai-org/glm-4.7-flash', [5500, 36400], { chat_template_kwargs: { enable_thinking: false } });
+// Quando si può usare Z.ai. Scrive e si controlla da sola, e lascia passare errori: serve solo a non saltare un'edizione.
+// Nelle prove mai (si deve vedere la qualità vera); di notte solo dalle 4, perché prima c'è ancora tempo per le altre.
+const PROVA = /^true$/i.test(E.RIGENERA || ''), ORA = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hour12: false }).format(new Date())) % 24;
+if (CF && (PROVA || (E.GITHUB_EVENT_NAME === 'schedule' && ORA < 4))) GLM.attivo = false;
 const SCRIVE = [GEMMA, MISTRAL, GROQ_QWEN, GPT, GROQ_GPT, GLM].filter(f => f.attivo), CONTROLLA = [GPT, GROQ_GPT, GROQ_QWEN, MISTRAL, GLM, GEMMA].filter(f => f.attivo);
 
 if (!SCRIVE.length) {
@@ -40,16 +44,20 @@ const usate = {};      // quante risposte ha dato ogni AI: si legge nel riepilog
 // Il ragionamento del modello non fa parte della risposta
 const senzaRagionamento = t => String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^[\s\S]*<\/think>/, '').replace(/<\|channel>thought[\s\S]*?<channel\|>/g, '').trim();
 
+let breve = true;       // il servizio accetta "ragiona poco"?
 async function unaVolta(f, testo, calore = 0.4) {
+  // oltre la soglia di spesa il controllore ragiona meno: costa circa la metà
+  const poco = breve && f === GPT && risparmio() ? { reasoning_effort: 'low' } : {};
   const res = await fetch(f.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${f.chiave}` },
-    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 8000, temperature: calore, ...f.extra }),
+    body: JSON.stringify({ model: f.modello, messages: [{ role: 'user', content: testo }], max_tokens: 8000, temperature: calore, ...f.extra, ...poco }),
     signal: AbortSignal.timeout(240000),
   });
   let d = null;
   try { d = await res.json(); } catch (_) { /* corpo non JSON */ }
   const e = d && (d.error || (d.errors && d.errors[0]));
+  if (res.status === 400 && poco.reasoning_effort) { breve = false; return unaVolta(f, testo, calore); }
   if (!res.ok || e) {
     const err = new Error(`${f.nome} [HTTP ${res.status}] ${(e && e.message) || 'errore'}`);
     err.conto = [401, 402, 403].includes(res.status) || CODICI_QUOTA.includes(String(e && e.code)) || /daily free allocation|per day|\b(?:TPD|RPD)\b/i.test((e && e.message) || '');
@@ -61,7 +69,10 @@ async function unaVolta(f, testo, calore = 0.4) {
   }
   const c = senzaRagionamento(d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
   const ch = (d.choices && d.choices[0]) || {}, tagliata = ch.finish_reason === 'length';
-  const u = usate[f.nome] = usate[f.nome] || { conto: f.conto, volte: 0, neuroni: 0, vuote: 0 }, t = d.usage || {};
+  const u = usate[f.nome] = usate[f.nome] || { conto: f.conto, volte: 0, neuroni: 0, vuote: 0 }, t = { ...(d.usage || {}) };
+  // se il servizio non dice quanto ha consumato, si stima dalla lunghezza dei testi
+  if (!t.prompt_tokens) t.prompt_tokens = Math.round(testo.length / 3.3);
+  if (!t.completion_tokens) t.completion_tokens = Math.round((c.length + String((ch.message && (ch.message.reasoning || ch.message.reasoning_content)) || '').length) / 3.3);
   u.volte++;
   if (f.costo) u.neuroni += ((t.prompt_tokens || 0) * f.costo[0] + (t.completion_tokens || 0) * f.costo[1]) / 1e6;
   if (!c || tagliata) { u.vuote++; const err = new Error(`${f.nome}: risposta ${c ? 'tagliata a metà' : 'vuota'}, ${t.completion_tokens || '?'} token${tagliata ? ', spazio finito' : ''}`); err.passeggero = false; throw err; }
@@ -103,10 +114,23 @@ async function aOgnuna(testo) {
   return out;
 }
 
+const spesa = () => Object.values(usate).reduce((s, u) => s + u.neuroni, 0);
+// Oltre questa soglia si fa economia: una sola stesura per le strisce, due per le sezioni. Così un lancio non finisce mai la quota da solo.
+const SOGLIA = 5000;
+const risparmio = () => spesa() > SOGLIA;
+// Una domanda minuscola per sapere se la quota di Cloudflare c'è ancora. Costa quasi niente.
+let quotaFinita = false;
+async function verifica() {
+  if (!CF) return true;
+  try { await unaVolta({ ...GEMMA, extra: { ...GEMMA.extra, max_tokens: 20 } }, 'Rispondi solo: ok'); } catch (err) { if (/daily free allocation/i.test(err.message)) { quotaFinita = true; [...SCRIVE, ...CONTROLLA].forEach(f => { if (f.conto === 'Cloudflare') f.finito = true; }); } }
+  return !quotaFinita;
+}
+
 const consumo = () => {
   const l = Object.entries(usate), n = Math.round(l.reduce((s, [, u]) => s + u.neuroni, 0));
   return [...l.map(([nome, u]) => `- ${nome} (${u.conto}): ${u.volte} risposte${u.vuote ? `, di cui ${u.vuote} vuote o a metà` : ''}${u.neuroni ? `, circa ${Math.round(u.neuroni)} neuroni` : ''}`), ...(n ? [`- Quota gratuita di Cloudflare usata in questo lancio: circa ${n} su 10.000 al giorno`] : []),
     `- Riserve pronte: ${[E.GROQ_API_KEY && 'Groq', E.ZAI_API_KEY && 'Z.ai'].filter(Boolean).join(', ') || 'nessuna'}`];
 };
+// Finita per tutti quelli che possono scrivere, o per tutti quelli che possono controllare
 const esaurita = () => SCRIVE.every(f => f.finito);
-module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, autore: () => ultimoAutore, controllore: () => ultimoControllo };
+module.exports = { chiedi, controlla, aOgnuna, esaurita, consumo, spesa, risparmio, verifica, autore: () => ultimoAutore, controllore: () => ultimoControllo };

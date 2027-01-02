@@ -33,10 +33,10 @@ const IDS = { 'AI Generation': 'ai-generation', 'Il Numero': 'numero' };
 async function prova(nome, chiedi, domanda, esamina, fonte) {
   let nota = '';
   const tutti = [];
-  for (let k = 1; k <= 3; k++) {
+  for (let k = 1; k <= (require('./ai.js').risparmio() ? 1 : 3); k++) {
     let male;
     try { const r = esamina(json(await chiedi(domanda + nota, k))); if (r.ok === null) return null; if (r.ok) { const e = await G.frasi([{ n: 1, testo: `${r.ok.cifra ? `${r.ok.cifra} ${r.ok.unita || ''}. ` : ''}${r.ok.titolo} ${r.ok.testo}`, fonte: fonte(r.ok) }]); if (!e[1]) return r.ok; male = e[1]; } else male = r.male; } catch (err) { male = err.message; }
-    console.warn(`  ⚠ ${nome}, tentativo ${k}/3: ${male}`);
+    console.warn(`  ⚠ ${nome}, tentativo ${k}: ${male}`);
     tutti.push(male);
     nota = `\n\nLa risposta precedente è stata scartata: ${male}`;
   }

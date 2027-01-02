@@ -10,7 +10,7 @@
 // Firma degli aforismi. Sono scritti dall'IA: niente autori inventati.
 const FIRMA_AFORISMI = 'Concètto';
 
-const TENTATIVI_QUALITA = 6;       // due stesure per ogni fatto, fino a tre fatti diversi
+const TENTATIVI_QUALITA = 4;       // due stesure per ogni fatto, due fatti diversi; una sezione mancata si riprova una seconda volta alla fine
 const G = require('./giudice.js');
 
 // Lunghezza accettata per la frase (un po' più larga di quella chiesta al modello)
@@ -255,7 +255,8 @@ Rispondi solo con questo JSON:
     }
   } catch (err) { console.warn(`  ⚠ spiegazioni: ${err.message}`); }
   for (const s of segments) if (s.type !== 'plain') {
-    if (s.senza || !s.detail) normale(s);
+    // "Comune italiano." non insegna niente: meglio nessuna spiegazione
+    if (s.senza || !s.detail || contaParole(s.detail) < 5) normale(s);
     else if (s.discesa) s.discesa[0] = { livello: 'spiegazione', testo: s.detail, generato: !(s.fonte && s.fonte.nome === 'Wikidata') };
   }
   unisci(segments);
@@ -263,6 +264,7 @@ Rispondi solo con questo JSON:
 // I pezzi normali vicini tornano uno solo
 function unisci(l) { for (let i = l.length - 1; i > 0; i--) if (l[i].type === 'plain' && l[i - 1].type === 'plain') { l[i - 1].text += l[i].text; l.splice(i, 1); } }
 
+const persi = {};      // fatti già bocciati due volte, per sezione
 const bozze = {};      // bozze scartate di ogni sezione, con il motivo: si leggono nel riepilogo del lancio
 // Un fatto con morti, violenze o disastri non ha aforisma: il gancio per ricordare lo dà un'altra sezione.
 const TRAGEDIA = /(?<![\p{L}])(?:mort[eoia](?![\p{L}])|muoi?r|uccis|uccid|omicid|femminicid|strag[ei]|vittim|cadaver|funeral|lutto|decess|decedut|stupr|violenz|pestagg|accoltell|sparator|attentat|bomb[ae]|bombard|raid|guerr[ae]|feriti|naufrag|valang|terremot|suicid|disastr|tragedi|martellat|rogo)/iu;
@@ -272,18 +274,23 @@ const tragedia = titoli => titoli.filter(t => TRAGEDIA.test(t)).length >= Math.m
 // Frase o approfondimento bocciati: riscrive un'altra AI. Bocciati due volte: quel fatto si lascia e se ne prende un altro.
 // Aforisma, gancio o spiegazioni bocciati: si tolgono. prompt(esclusi) scrive la domanda senza i fatti già lasciati.
 async function generaTesto(chiama, prompt, items, opzioni) {
-  let ripiego = null, motivi = [], prima = '';
-  const storia = bozze[opzioni.id || ''] = [], no = new Map(), esclusi = () => new Set([...no].filter(([, n]) => n >= 2).map(([f]) => f)), quanti = new Set(items.map(i => i.fatto)).size;
+  let ripiego = null, motivi = [], prima = '', ultimo;
+  const id = opzioni.id || '', tutti = [...new Set(items.map(i => i.fatto))], gia = [...(persi[id] || [])].filter(f => tutti.includes(f));
+  // al secondo passaggio non si riparte dai fatti già bocciati, se ce ne sono altri
+  const storia = bozze[id] = [], no = new Map(gia.length < tutti.length ? gia.map(f => [f, 2]) : []), esclusi = () => new Set([...no].filter(([, n]) => n >= 2).map(([f]) => f)), quanti = new Set(items.map(i => i.fatto)).size;
   const chiudi = o => { o.segments.forEach(s => { delete s.base; delete s.senza; }); return o; };
-  for (let t = 1; t <= TENTATIVI_QUALITA; t++) {
+  for (let t = 1; t <= (require('./ai.js').risparmio() ? 2 : TENTATIVI_QUALITA); t++) {
     const via = esclusi();
     if (via.size >= quanti) break;
-    const testo = prompt(via) + (motivi.length ? `\n\nUna prima stesura è stata scartata${prima ? `: "${prima}"` : ''}. Motivi:\n- ${motivi.join('\n- ')}\nNon ripetere questi errori. Se il fatto non è chiaro, scegline un altro.` : '');
+    // la riscrittura riceve solo i titoli del suo fatto: domanda più corta e meno distrazioni
+    const daRifare = t % 2 === 0 && ultimo !== undefined && !via.has(ultimo) ? new Set(items.map(i => i.fatto).filter(f => f !== ultimo)) : via;
+    const testo = prompt(daRifare) + (motivi.length ? `\n\nUna prima stesura è stata scartata${prima ? `: "${prima}"` : ''}. Motivi:\n- ${motivi.join('\n- ')}\nNon ripetere questi errori.` : '');
     let raw;
     try { raw = await chiama(testo, t); } catch (err) { if (ripiego) return chiudi(ripiego); throw err; }
     const chi = require('./ai.js').autore(), { out, gravi, lievi } = esamina(raw, items, opzioni);
     const fatto = out && out.fonti.length ? items[out.fonti[0] - 1].fatto : undefined;
     if (via.has(fatto)) gravi.push('hai scelto un fatto che non è nell\'elenco');
+    ultimo = fatto;
     motivi = [...gravi, ...lievi]; prima = out ? out.frase : '';
     let giusto = false;
     if (out && !gravi.length) {
@@ -302,7 +309,7 @@ async function generaTesto(chiama, prompt, items, opzioni) {
         if (e.aforisma) { delete out.aforisma; delete out.autore; }
         if (e.aforisma || e.gancio) delete out.gancio;
         const parole = out.segments.some(s => s.type !== 'plain');
-        if (parole && !e.aforisma && !lievi.length) return chiudi(out);
+        if (parole) return chiudi(out);        // un aforisma bocciato si toglie e basta: rifare tutto costerebbe il doppio
         if (!ripiego || (parole && !ripiego.segments.some(s => s.type !== 'plain'))) ripiego = out;
         if (no.get('completa')) return chiudi(ripiego);        // il testo è giusto: una sola occasione per completarlo
         no.set('completa', 1);
@@ -316,6 +323,7 @@ async function generaTesto(chiama, prompt, items, opzioni) {
       if (no.get(fatto) >= 2) { motivi = []; prima = ''; }       // si cambia notizia: si riparte puliti
     }
   }
+  persi[id] = esclusi();
   if (ripiego) return chiudi(ripiego);
   throw new Error(`Testo scartato dai controlli ${storia.length} volte. ${storia.join(' ')}`);
 }

@@ -100,7 +100,7 @@ function problema(frase, i) {
 async function primePagine(items, chiedi) {
   const fatti = new Map();
   let nota = '';
-  for (let k = 1; items.length && chiedi && k <= 3 && fatti.size < items.length; k++) {
+  for (let k = 1; items.length && chiedi && k <= (require('./ai.js').risparmio() ? 1 : 2) && fatti.size < items.length; k++) {
     const l = items.map((i, n) => [n + 1, i]).filter(([n]) => !fatti.has(n)), motivi = [];
     try {
       const raw = await chiedi(`Ecco titoli di notizie di oggi:
@@ -119,7 +119,7 @@ Rispondi solo con questo JSON:
       const e = await G.frasi([...buoni].map(([n, x]) => ({ n, testo: x.titolo, fonte: titoli(items[n - 1]) })));
       for (const [n, x] of buoni) if (e[n]) motivi.push(`frase ${n} («${x.titolo}»): ${e[n]}`); else fatti.set(n, x);
     } catch (err) { motivi.push(err.message); }
-    if (motivi.length) { console.warn(`  ⚠ prime pagine, tentativo ${k}/3: ${motivi.join('; ')}`); nota = `\n\nDa correggere: ${motivi.join('; ')}`; }
+    if (motivi.length) { console.warn(`  ⚠ prime pagine, tentativo ${k}: ${motivi.join('; ')}`); nota = `\n\nDa correggere: ${motivi.join('; ')}`; }
   }
   return [...fatti].sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 }

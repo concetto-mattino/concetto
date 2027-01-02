@@ -200,7 +200,8 @@ let APERTE = [];
 // Sezione senza abbastanza notizie vere: quel giorno non esce. Non è un errore e non si riprova.
 class SenzaNotizie extends Error {}
 
-const CONFRONTO = [];   // solo nella prova veloce: le notizie da far scrivere a ogni AI
+const CONFRONTO = [];   // solo se la variabile CONFRONTO vale si: consuma quota, quindi nelle prove normali è spento
+const CONFRONTA = /^s[iì]$/i.test(String(process.env.CONFRONTO || '').trim());
 async function generateCategory(cat) {
   console.log(`→ Genero: ${cat.label}`);
   let items, fatti;
@@ -216,7 +217,7 @@ async function generateCategory(cat) {
   if (fatti < N.MINIMO) throw new SenzaNotizie(`solo ${fatti} fatti adatti`);
 
   for (const i of items) i.primaPagina = Q.posizione(i.title, PRIMA.slice(0, 15)) >= 0;
-  if (SOLO.length) CONFRONTO.push({ cat, items });
+  if (CONFRONTA) CONFRONTO.push({ cat, items });
   const prompt = esclusi => buildPrompt(items, cat.kind === 'plus', cat.label, { esclusi });
   const parsed = await Q.generaTesto(AI.chiedi, prompt, items, { lang: 'it', oggi: dataRoma(new Date()), id: cat.id });
 
@@ -316,6 +317,15 @@ async function main() {
     return;
   }
   if (giaPronte) console.log(`Edizione di oggi già iniziata: ${giaPronte} sezioni pronte, completo le altre.`);
+  // Senza quota una prova non dice niente: si ferma subito. Di notte si aspetta il lancio dopo, e solo dalle 4 si usa la riserva.
+  const senzaQuota = () => {
+      const nota = `La quota gratuita di Cloudflare è finita. ${rigenera ? 'Questa prova non vale. Riprova domani: la quota si rinnova ogni giorno.' : 'Ci riprova il lancio dopo.'}`;
+      console.log(nota);
+      if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## ⏸️ Quota gratuita finita\n\n${nota}\n`);
+      scriviEsito({ incompleto: !rigenera && oraRoma(new Date()) >= 5 });
+      if (!rigenera && !precedente) process.exit(1);      // prima uscita di sempre: non c'è ancora niente da mettere online
+    };
+  if (!(await AI.verifica()) && (rigenera || AI.esaurita())) { senzaQuota(); return; }
   await leggiNotizie();
   let daRiprovare = [];
   const errori = {};
@@ -364,6 +374,7 @@ async function main() {
   if (nuove === 0) {
     // Non sovrascrivo l'ultima edizione buona con un file vuoto
     console.error('\nNessuna categoria generata: lascio invariata l\'edizione precedente.');
+    if (AI.esaurita()) { senzaQuota(); return; }
     process.exit(1);
   }
 
@@ -551,8 +562,8 @@ async function main() {
       righe.push('');
       if (imp && imp.length) righe.push('### Dalle prime pagine', '', ...imp.map(x => `- ${x.titolo} ([${x.nome}](${x.url}))`));
       if (erroriList.length) righe.push('', '### Che cosa non è riuscito', '', ...erroriList.map(e => `- ${e.categoria}: ${e.errore}`));
+      if (CONFRONTA) righe.push(...await confronto());
       righe.push('', '### Le AI usate', '', ...AI.consumo());
-      if (SOLO.length) righe.push(...await confronto());
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, righe.join('\n') + '\n');
     }
     scriviEsito({ incompleto: erroriList.length > 0 && ultimoLancio });

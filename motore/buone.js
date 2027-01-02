@@ -67,7 +67,7 @@ ${elenco(items.map((i, n) => [n + 1, i]))}
 Quando un numero ha più titoli, separati da //, raccontano lo stesso fatto: leggili insieme per capirlo bene.
 
 Scegli da una a tre notizie davvero buone: un bene concreto già accaduto, comprensibile a chiunque in Italia, di ambiti diversi tra loro. Preferisci natura, cultura, solidarietà, scoperte, diritti, storie di persone.
-Scarta pubblicità, promozioni, politica di parte, salute, sport, notizie tristi, annunci di ciò che forse accadrà e appuntamenti di interesse solo locale. Se nessuna è adatta rispondi {"notizie": []}: è una risposta giusta.
+Scarta pubblicità, promozioni, politica di parte, salute, sport, notizie tristi, annunci di ciò che forse accadrà e appuntamenti di interesse solo locale, come corsi, rassegne, incontri di ex studenti. Se nessuna è adatta rispondi {"notizie": []}: è una risposta giusta.
 Per ognuna scrivi con parole tue, senza ricopiare il titolo, una sola frase intera, da 8 a 18 parole, con il punto finale. Chi non ha letto il titolo deve capire chi ha fatto che cosa, e dove. Se il titolo non basta per capirlo, scegli un'altra notizia. Italiano corretto. Usa solo ciò che dice il titolo: non aggiungere nomi, luoghi, numeri, cause o commenti. Non fare nomi di persone private. Mai notizie su un singolo bambino o sulla salute di qualcuno. Tono semplice e sobrio, senza punti esclamativi.
 Rispondi solo con questo JSON:
 {"notizie": [{"numero": 1, "ambito": "natura | cultura | solidarieta | scoperte | diritti | persone", "frase": "..."}]}`;
@@ -107,7 +107,7 @@ async function primePagine(items, chiedi) {
 ${elenco(l)}
 Quando un numero ha più titoli, separati da //, raccontano lo stesso fatto: leggili insieme per capire chi ha fatto che cosa.
 
-Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Chi non ha letto i titoli deve capire tutto: di' chi, che cosa e dove. "Dopo" non vuol dire "a causa di": se un titolo dice che una cosa viene dopo un'altra, non scrivere che ne dipende. Non usare una città al posto di un governo o della polizia. Scrivi frasi complete, con gli articoli, come le diresti a voce: mai lo stile dei titoli ("Inizia tregua Capodanno" è sbagliato, "È iniziata la tregua di Capodanno" è giusto). Se un numero racconta più cose, scegline una. Non fare nomi di vittime, indagati o altre persone private. Usa solo ciò che dicono i titoli: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Tono sobrio, punto finale.
+Per ognuno racconta il fatto in una sola frase italiana, da 8 a 16 parole, con parole tue e un ordine diverso da quello del titolo. Chi non ha letto i titoli deve capire tutto: di' chi, che cosa e dove. "Dopo" non vuol dire "a causa di": se un titolo dice che una cosa viene dopo un'altra, non scrivere che ne dipende. Non usare una città al posto di un governo o della polizia. Scrivi frasi complete, con gli articoli, come le diresti a voce: mai lo stile dei titoli ("Inizia tregua Capodanno" è sbagliato, "È iniziata la tregua di Capodanno" è giusto). Se un numero racconta più cose, scegline una. Non fare nomi di vittime, indagati o altre persone private. Usa solo ciò che dicono i titoli: non aggiungere nomi, luoghi, numeri, cariche, cause o commenti. Di' la cosa concreta: non "ha fatto un discorso importante", ma che cosa ha detto. Tono sobrio, punto finale.
 Rispondi solo con questo JSON:
 {"frasi": [{"numero": 1, "frase": "..."}]}${nota}`, k);
       const buoni = new Map();

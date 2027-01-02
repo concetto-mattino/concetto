@@ -63,7 +63,7 @@ Qui sotto ci sono titoli veri di oggi${isPlus ? ', da giornali esteri che parlan
 ${list}
 
 COME LAVORARE
-${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cosa, a chi, dove.' : `- Scegli UN SOLO fatto: il più importante${isPlus ? '' : ' (★ = oggi è in prima pagina)'} tra quelli che capisci con certezza. Leggi tutti i suoi titoli e capisci bene chi ha fatto che cosa, a chi, dove. Se restano dubbi, scegli un altro fatto. Mai salute o sanità.
+${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cosa, a chi, dove.' : `- Scegli UN SOLO fatto: il più importante${isPlus ? '' : ' (★ = oggi è in prima pagina)'} tra quelli che capisci con certezza. Preferisci quelli con più titoli, e scarta pubblicità, promozioni di giornali, programmi tv e opinioni. Leggi tutti i suoi titoli e capisci bene chi ha fatto che cosa, a chi, dove. Se restano dubbi, scegli un altro fatto. Mai salute o sanità.
 - Dimentica gli altri fatti: non mescolare mai due notizie.`}
 - Se un titolo del gruppo parla d'altro, ignoralo. Un record o un primato vale solo per chi lo ha nei titoli.
 - Non fare nomi di minori, vittime, malati, indagati o altre persone private: di' "un uomo di 32 anni". I personaggi pubblici si nominano.
@@ -75,9 +75,9 @@ ${unSolo ? '- Leggi tutti i titoli del fatto e capisci bene chi ha fatto che cos
 - Rispetto per tutti: niente ironia su popoli, persone, vittime o tragedie. Niente morali e niente giudizi.
 
 CHE COSA SCRIVERE
-1. "frase": una sola frase completa, da 10 a 16 parole, con il punto finale. Chi non sa nulla della notizia deve capirla subito, senza restare con una domanda: non "un nuovo record", ma quale. Frase con verbo e articoli, non un titolo di giornale.
+1. "frase": una sola frase completa, da 10 a 16 parole, con il punto finale. Chi non sa nulla della notizia deve capirla subito, senza restare con una domanda: non "un nuovo record", ma quale. Frase con verbo e articoli, non un titolo di giornale. Di' la cosa concreta: non "ha fatto un discorso importante", ma che cosa ha detto.
 2. "approfondimento": due frasi, al massimo 40 parole in tutto, che aggiungono altri particolari presenti nei titoli dello stesso fatto. Se i titoli dicono poco, scrivine una sola.
-3. "ritagli": da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri, verbi o parole che un ragazzo delle medie conosce già (autobus, Capodanno, vittoria, record, feriti). Meglio due parole interessanti che quattro ovvie. Per ognuno:
+3. "ritagli" (obbligatori, almeno 2): da 2 a 4 pezzi della frase che meritano una spiegazione, di una, due o tre parole, COPIATI IDENTICI dalla frase. Scegli nomi propri e parole meno comuni. Mai date, numeri, verbi o parole che un ragazzo delle medie conosce già (autobus, Capodanno, vittoria, record, feriti). Meglio due parole interessanti che quattro ovvie. Per ognuno:
    - "text": le parole copiate
    - "type": "name" per persone, luoghi, aziende e istituzioni; "unusual" per una parola poco comune; "deepdive" per un concetto
    - "detail": che cosa significa, come in un dizionario per ragazzi, in una frase di 6-20 parole. Deve spiegare davvero e restare vera sempre, non solo oggi. Per i "name" lascia ""

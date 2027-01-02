@@ -30,6 +30,7 @@ const NON_GIORNALI = /zazoom|dagospia|tecnoandroid|definizione|cruciverb|comings
 const NON_NOTIZIE = new RegExp([
   'oroscop', 'cruciverb', 'definizione', 'soluzion[ei] ', 'anticipazioni', 'puntat[ae] ', 'replica', 'streaming', 'dove (?:vederl|vedere)', 'in tv', 'guida tv', 'programmi tv', 'meteo', 'previsioni', 'necrolog', 'farmacie di turno',
   'offert[ae]', 'scont[oi](?![\\p{L}])', 'black friday', 'coupon', 'lotto(?![\\p{L}])', 'superenalotto', 'estrazion', 'agenda(?![\\p{L}])', 'rassegna stampa', 'prime pagine', 'prima pagina', 'video(?![\\p{L}])', 'foto(?![\\p{L}])', 'fotogallery', 'gallery', 'diretta',
+  'in edicola', '«la lettura»', 'newsletter', 'abbonat[ie]', 'abbonament[oi] (?:a|digitale)', 'in regalo con', 'nuovo numero di',
   'auguri', 'frasi ', 'come (?:fare|scegliere|funziona|guidare)', 'guida pratica', 'quanto (?:costa|guadagna)', 'editoriale', 'opinion', 'lettera al direttore', 'sponsorizzat', 'comunicato', 'probabili formazioni', 'pagelle', 'pronostic', 'quote ', 'dove si', 'cosa sapere', 'tutto quello che', 'ecco (?:chi|come|perché|cosa|quando)', 'i migliori', 'le migliori', 'classifica dei', 'curiosità', 'test ', '(?:le|i|gli) \\d+ (?:cose|auto|modi|consigli|regole|trucchi|errori)', 'ascolti tv', 'botti(?![\\p{L}])', 'le news di',
 ].map(x => `(?<![\\p{L}])${x}`).join('|'), 'iu');
 

@@ -55,8 +55,11 @@ const MINORE = new RegExp([
 ].map(x => `(?<![\\p{L}\\d])${x}`).join('|'), 'iu');
 const PICCOLO = /(?<![\p{L}])(?:[Ii]l|[Ll]a|[Dd]el|[Dd]ella|[Aa]l|[Aa]lla)\s+piccol[oa]\s+\p{Lu}\p{Ll}+/u;      // "il piccolo Andrea"
 const minore = t => MINORE.test(String(t || '')) || PICCOLO.test(String(t || ''));
-// Tutto ciò che non entra mai: salute e minori
-const esclusa = t => sanitaria(t) || minore(t);
+// Il suicidio non si racconta: ci leggono anche le scuole. I titoli che ne parlano si scartano, il resto del fatto può restare.
+const SUICIDIO = /(?<![\p{L}])(?:suicid(?!a(?![\p{L}]))|(?:mort[oa]|aggressore|omicida|si)[- ]suicida|(?:si|essersi)\s+(?:è\s+|e'\s+|sarebbe\s+)?(?:tolt[oa]|toglie|tolse)\s+la\s+vita|toglier(?:si|le|gli)?\s+la\s+vita|tolt[oa]si\s+la\s+vita)/iu;
+const suicidio = t => SUICIDIO.test(String(t || ''));
+// Tutto ciò che non entra mai: salute, minori, suicidi
+const esclusa = t => sanitaria(t) || minore(t) || suicidio(t);
 
 // ---------- Parole che non hanno bisogno di spiegazioni ----------
 const OVVIE = new Set('capodanno natale pasqua vittoria sconfitta record primato autobus treno aereo auto macchina strada incassi incasso feriti ferito morti morte presidente governo ministro guerra pace anno mese giorno notte città paese comune festa film cinema teatro musica canzone libro attore attrice cantante artista regista premio gara partita squadra campione polizia soldi prezzo prezzi lavoro scuola studenti famiglia famiglie bambini donna uomo persone casa chiesa mare montagna neve pioggia messaggio discorso successo pubblico storia mondo italia italiano italiani italiana giornale notizia ritorno inizio fine nuovo telo'.split(' '));
@@ -148,6 +151,7 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
 
   if ([frase, aforisma, approfondimento, p.gancio].some(minore)) gravi.push('il testo parla di un bambino o ragazzo riconoscibile: scegli un altro fatto');
 
+  if ([frase, aforisma, approfondimento, p.gancio].some(suicidio)) gravi.push('il testo racconta un suicidio: toglilo del tutto');
   // Bloccante: un testo troppo simile a un titolo non esce
   for (const [nome, t] of [['frase', frase], ['aforisma', aforisma], ['approfondimento', approfondimento]])
     if (copiata(t, items)) gravi.push(`"${nome}" ricopia un titolo: riscrivi con parole e ordine tuoi`);
@@ -157,15 +161,24 @@ function esamina(raw, items, { lang = 'it', maxCaratteri = 60, oggi = '' } = {})
   const inventati = [...numeriInventati(frase, ammessi), ...numeriInventati(approfondimento, ammessi)];
   if (inventati.length) gravi.push(`numeri che non compaiono nei titoli: ${[...new Set(inventati)].join(', ')}`);
 
-  const fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
+  let fonti = (Array.isArray(p.fonti) ? p.fonti : []).map(Number).filter(x => Number.isInteger(x) && x >= 1 && x <= items.length);
   if (/(?:alcuni|nei|dai|i|secondo i) titoli(?![\p{L}])|(?<![\p{L}])(?:i media|i giornali|la stampa|le testate)(?![\p{L}])/iu.test(`${frase} ${approfondimento}`)) gravi.push('il testo parla dei "titoli": racconta il fatto, non i giornali');
   if (!fonti.length) gravi.push('"fonti" non indica nessun titolo valido dell\'elenco');
-  if (new Set(fonti.map(n => items[n - 1].fatto)).size > 1) gravi.push('hai mescolato due FATTI diversi: usa i titoli di uno solo');
+  // Titoli di due gruppi: vale il gruppo più citato. Il controllo confronta il testo solo con quello, quindi una vera mescolanza viene bocciata lì.
+  const conta = f => fonti.filter(n => items[n - 1].fatto === f).length, primo = fonti.map(n => items[n - 1].fatto).sort((a, b) => conta(b) - conta(a))[0];
+  fonti = fonti.filter(n => items[n - 1].fatto === primo);
 
   // Un ritaglio con cifre inventate nella spiegazione resta testo normale
   const ritagli = (Array.isArray(p.ritagli) ? p.ritagli : []).filter(r => r && r.type !== 'date' && !ovvia(r.text) && !copiata(r.detail, items) && !numeriInventati(`${r.detail} ${r.contesto || ''}`, ammessi).length)
     .map(r => (sanitaria(r.contesto) || copiata(r.contesto, items) || /(?:dell'|nell'|l'|un )articolo(?! \d)|nei titoli|i titoli/i.test(piana(r.contesto)) ? { ...r, contesto: '' } : r));
-  const segments = tagliaFrase(frase, ritagli, { lang, maxCaratteri });
+  // Un nome senza voce si cerca con il suo stesso testo. Se l'AI non ha scelto parole valide, si prendono i nomi propri della frase.
+  const nudo = t => pulisci(t).replace(/^(?:[a-z]{1,4}['’]|(?:il|lo|la|i|gli|le|un|una|di|del|della|dei|degli|delle|a|al|alla|in|nel|nella|da|dal|dalla)\s+)/iu, '');
+  const conVoce = ritagli.map(r => (r.type === 'name' && !pulisci(r.voce) ? { ...r, voce: nudo(r.text) } : r));
+  let segments = tagliaFrase(frase, conVoce, { lang, maxCaratteri });
+  if (lang === 'it' && !segments.some(s => s.type !== 'plain')) {
+    const nomi = [...frase.matchAll(/(?<=[\s'’])\p{Lu}[\p{L}-]+(?:\s\p{Lu}[\p{L}-]+){0,2}/gu)].map(m => m[0]).filter(t => !ovvia(t)).slice(0, 3);
+    segments = tagliaFrase(frase, nomi.map(text => ({ text, type: 'name', voce: text, detail: '', tema: 'geografia' })), { lang, maxCaratteri });
+  }
   if (!segments.some(s => s.type !== 'plain')) lievi.push('nessun "ritaglio" valido: vanno copiati identici dalla frase, massimo tre parole, con "detail"');
 
   if (lang === 'it' && aforisma && !gancio(aforisma, segments, frase)) lievi.push('"aforisma" non richiama nessuna parola della frase: deve aiutare a ricordare il fatto');
@@ -212,9 +225,11 @@ async function riassunto(voce, lang = 'it') {
 const spiegate = new Map();     // spiegazioni già scritte in questo lancio: non si richiedono due volte
 const normale = s => { s.type = 'plain'; for (const k of ['detail', 'tema', 'discesa', 'wiki', 'fonte', 'base', 'senza']) delete s[k]; };
 // Vera se il titolo della voce e la parola colorata hanno una radice in comune
-const stessa = (voce, parola) => {
+const stessa = (voce, parola, nome) => {
   const p = t => piana(t).normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !/^(?:del|dei|dell|della|delle|degli|the|san|gli|nel|nella|sul|sulla)$/.test(w)), v = p(voce);
-  return p(parola).some(a => v.some(b => a === b || (a.length > 4 && b.length > 4 && a.slice(0, Math.max(4, a.length - 2)) === b.slice(0, Math.max(4, a.length - 2)))));
+  const pari = (a, b) => a === b || (a.length > 4 && b.length > 4 && a.slice(0, Math.max(4, a.length - 2)) === b.slice(0, Math.max(4, a.length - 2))), q = p(parola);
+  if (nome) return q.some(a => v.some(b => pari(a, b)));
+  return q.length > 0 && v.length > 0 && (q.every(a => v.some(b => pari(a, b))) || v.every(b => q.some(a => pari(a, b))));      // "gruppo etnico" non spiega "ristorante etnico"
 };
 // Spiegazioni delle parole colorate: l'AI le riscrive in parole semplici partendo dall'inizio della voce di Wikipedia, non a memoria.
 // Se non riesce: per i nomi vale la descrizione breve di Wikidata, per le altre parole la spiegazione già scritta. Un nome senza fonte resta testo normale.
@@ -222,7 +237,7 @@ async function spiegaParole(segments, frase, chiama) {
   const l = [];
   for (const s of segments.filter(x => x.type !== 'plain')) {
     const d = s.wiki && await riassunto(s.wiki), url = d && d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
-    const buona = d && d.type === 'standard' && url && stessa(d.title, s.text), breve = buona ? pulisci(d.description) : '', testo = buona ? pulisci(d.extract).slice(0, 700) : '';
+    const buona = d && d.type === 'standard' && url && stessa(d.title, s.text, s.type === 'name'), breve = buona ? pulisci(d.description) : '', testo = buona ? pulisci(d.extract).slice(0, 700) : '';
     if (testo && !sanitaria(testo)) l.push({ s, testo, url });
     if (s.type !== 'name') continue;
     if (!breve || sanitaria(breve)) { s.senza = true; continue; }
@@ -523,7 +538,7 @@ function apertura(categorie, dataISO, { citazioni, discese } = {}) {
   return {
     apertura: id,
     core,
-    colore: coloreDelGiorno(dataISO, parola),
+    colore: coloreDelGiorno(dataISO, parola || core.flatMap(x => categorie[x].segments || []).find(x => x.type !== 'plain')),
     ...(cit || ca.aforisma ? { aforisma: cit
       ? { testo: cit.testo, autore: cit.autore, opera: cit.opera, url: cit.url, generato: false }
       : { testo: ca.aforisma, firma: ca.autore, generato: true, ...(agg ? { aggancio: { parola: agg, sezione: ida, ...(ca.gancio ? { testo: ca.gancio } : {}) } } : {}) } } : {}),

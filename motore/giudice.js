@@ -19,6 +19,7 @@ const REGOLE = `Sei il caporedattore di un quotidiano italiano letto anche nelle
 - CHIAREZZA: chi non ha letto i titoli non può capire chi ha fatto che cosa, o resta una domanda ovvia ("un nuovo record": di che cosa?). Oppure il testo è scritto come un titolo di giornale, senza articoli o con pezzi staccati da punto e virgola.
 - PRIMATI: "record", "il più lungo", "il primo" vanno bene solo se un titolo li attribuisce proprio a quella persona o cosa. Se un titolo dice che il discorso più lungo è di Scalfaro, scrivere che il record è di Mattarella è falso.
 - PERSONE PRIVATE: fa il nome di un minore, di un malato, di una vittima o di un indagato che non è un personaggio pubblico, o racconta la salute di una persona privata.
+- SUICIDIO: racconta un suicidio o un tentativo di suicidio, anche solo come finale di un'altra notizia.
 - RISPETTO: offende o prende in giro un popolo, una persona o una vittima, scherza sui morti, dà colpe.
 
 NON è grave: lo stile, un sinonimo che preferiresti, un tono poetico, un particolare omesso, una spiegazione breve ma giusta, maiuscole e trattini. Prima di segnalare rileggi i titoli: se una cosa c'è, non è un errore.`;
@@ -32,9 +33,10 @@ async function chiediErrori(testo, chiavi, autore) {
       const out = {};
       for (const x of p.errori) {
         const dove = String((x && x.dove) || '').trim();
-        const c = chiavi.find(y => y.toLowerCase() === dove.toLowerCase());
+        if (String((x && x.peso) || 'grave').toLowerCase().startsWith('liev')) continue;
+        // "testo 2", "frase 1": vale la voce nominata. Con un testo solo, ogni errore grave riguarda quello.
+        const n = (dove.match(/\d+/) || [])[0], c = chiavi.find(y => y.toLowerCase() === dove.toLowerCase()) || (chiavi.length === 1 ? chiavi[0] : chiavi.find(y => y === n));
         if (!c) throw new Error(`"dove" non valido: ${dove}`);
-        if (String(x.peso || 'grave').toLowerCase().startsWith('liev')) continue;
         out[c] = String(x.perche || 'testo sbagliato').slice(0, 220);
       }
       return out;
